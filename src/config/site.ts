@@ -12,7 +12,23 @@ export const SITE = {
   publisher: 'LLC Field Guide',
   /** Days after which a state's `lastVerified` date is flagged as stale at build time. */
   staleAfterDays: 180,
+  /** Public contact address. Empty until the Zoho mailbox exists (launch weekend); pages show "coming soon". */
+  email: '',
 } as const;
+
+/**
+ * The person behind the site, shown on /about/. Leave `name` empty to hide the section.
+ * A real name (and ideally a photo in /public) is the strongest trust signal for a money/legal topic.
+ */
+export const OWNER = {
+  name: '',
+  /** One or two sentences, first person: who you are and why you built this. */
+  bio: '',
+  /** e.g. '/about/photo.jpg' (put the file in public/about/). Optional. */
+  photo: '',
+  /** Optional public profile, e.g. LinkedIn. */
+  link: '',
+};
 
 // Add '/non-resident/' and '/guides/' here once those sections have verified guides (no links to empty sections).
 export const NAV = [

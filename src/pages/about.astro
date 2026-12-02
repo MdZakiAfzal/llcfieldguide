@@ -1,19 +1,54 @@
 ---
-/** TODO(owner): replace with who runs the site and a real contact address before launch. Kept noindex until then. */
+/**
+ * About + contact. Fill OWNER and SITE.email in src/config/site.ts; the page stays noindex until OWNER.name is set.
+ */
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
-import { SITE } from '../config/site';
+import { SITE, OWNER } from '../config/site';
 ---
 
-<Base title="About" description={`About ${SITE.name}.`} noindex>
-  <PageHeader slot="hero" eyebrow="About" title={`About ${SITE.name}`} lede="Who runs this site and how to reach us." />
+<Base title="About" description={`Who runs ${SITE.name}, how we check our data and how we make money.`} noindex={!OWNER.name}>
+  <PageHeader slot="hero" eyebrow="About" title={`About ${SITE.name}`} lede="An independent guide to forming and running a US LLC, with every fact cited to the official source." />
   <article class="prose">
+    <h2 style="margin-top:0">Why this site exists</h2>
     <p>
-      {SITE.name} is an independent guide to forming and maintaining a US LLC, built for US founders and for founders
-      outside the US forming a US company. We focus on the facts people actually need (fees, forms, deadlines and
-      rules) and cite each one to the official government source. Read <a href="/methodology/">how we verify</a>.
+      LLC fees and deadlines are easy to get wrong. States change them, official pages contradict each other, and many
+      websites copy numbers from one another without checking. {SITE.name} takes each figure from the state's own
+      Secretary of State, revenue department or statutes (and the IRS or FinCEN for federal rules), cites it on the page,
+      and dates the check. It's written for US founders and for founders outside the US forming a US company.
     </p>
+
+    {OWNER.name && (
+      <>
+        <h2 id="who">Who's behind it</h2>
+        <div class="owner">
+          {OWNER.photo && <img src={OWNER.photo} alt={OWNER.name} width="96" height="96" loading="lazy" />}
+          <div>
+            <p><strong>{OWNER.name}</strong>{OWNER.link && <> · <a href={OWNER.link} rel="me noopener" target="_blank">Profile</a></>}</p>
+            <p>{OWNER.bio}</p>
+          </div>
+        </div>
+        <p class="muted">We're not lawyers or accountants, and nothing here is legal or tax advice. See our <a href="/disclaimer/">disclaimer</a>.</p>
+      </>
+    )}
+
+    <h2 id="method">How we check facts</h2>
+    <p>Official sources only, cited where they're used, conflicts shown, every page dated and re-checked. The details are on <a href="/methodology/">how we verify</a>.</p>
+
+    <h2 id="money">How we make money</h2>
+    <p>The site is free to read. Some links to formation and registered agent services are affiliate links, which pay us a commission at no extra cost to you. That never changes the official fees and rules we show. See our <a href="/disclosure/">affiliate disclosure</a>.</p>
+
     <h2 id="contact">Contact</h2>
-    <p>Corrections and questions: <em>contact address coming soon</em>.</p>
+    {SITE.email ? (
+      <p>Corrections, questions and outdated figures: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. We re-verify reported facts against the official source and update the page and its date.</p>
+    ) : (
+      <p>Corrections and questions: contact address coming soon.</p>
+    )}
   </article>
 </Base>
+
+<style>
+  .owner { display: flex; gap: 18px; align-items: flex-start; }
+  .owner img { border-radius: 50%; object-fit: cover; flex: none; }
+  .owner p { margin-bottom: 0.4em; }
+</style>
