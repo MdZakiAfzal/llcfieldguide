@@ -45,4 +45,4 @@ docs/                            ← research and plans (affiliates, keywords, a
 
 ## Deploy (Cloudflare, free)
 
-Build command `npm run build`, output directory `dist`. Set the real domain in `src/config/site.ts` first. It drives canonical URLs and the sitemap.
+Cloudflare Pages connected to the GitHub repo: framework preset Astro, build command `npm run build`, output directory `dist`, Node from `.node-version`. The domain is set in `src/config/site.ts` (drives canonical URLs, sitemap and share images). Step-by-step launch list: `docs/07-launch-checklist.md`.
