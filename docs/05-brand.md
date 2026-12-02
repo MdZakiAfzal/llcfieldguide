@@ -66,6 +66,6 @@ Tokens live in `src/styles/global.css` (`:root`). Every text/background pair pas
 ## Images
 
 - **Own diagrams and charts in this palette** (SVG or CSS), generated from the data where possible, e.g. the fee bar chart on the home page.
-- **Share images (1200×630):** generated at build with the wordmark and page title (to do).
+- **Share images (1200×630):** generated at build for every page type (`src/pages/og/[...path].png.ts`, `src/lib/og.ts`): ink background, bookmark mark, wordmark, eyebrow, Instrument Serif title and fee chips from the data.
 - **Free illustrations** only where they explain something, recoloured to ink/red/sand.
 - **No** stock photos of handshakes or laptops, and nothing that looks official (seals, flags, capitol buildings).

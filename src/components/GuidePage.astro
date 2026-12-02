@@ -56,7 +56,7 @@ const jsonLd = [
 ];
 ---
 
-<Base title={g.seoTitle ?? g.title} description={g.description} jsonLd={jsonLd} ogType="article" noindex={draft}>
+<Base title={g.seoTitle ?? g.title} description={g.description} jsonLd={jsonLd} ogType="article" noindex={draft} ogImage={`/og/${g.section}/${entry.id}.png`}>
   <PageHeader slot="hero" crumbs={crumbs} eyebrow={g.eyebrow ?? 'Guide'} title={g.title} lede={g.description}>
     <p class="meta">
       <span class={draft || stale ? 'badge stale' : 'badge'}>{draft ? 'Draft' : stale ? 'Re-verification due' : 'Verified'}</span>{' '}

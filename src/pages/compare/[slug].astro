@@ -105,6 +105,7 @@ const jsonLd = [
   description={`${names.join(', ').replace(/, ([^,]*)$/, ' and $1')} LLCs side by side: fee to form, yearly fees, deadlines, privacy and registered agent rules, each cited to the official source.`}
   jsonLd={jsonLd}
   ogType="article"
+  ogImage={`/og${Astro.url.pathname.replace(/\/$/, '')}.png`}
 >
   <PageHeader
     slot="hero"

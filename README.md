@@ -14,7 +14,8 @@ Hosted free on Cloudflare. No backend, no paid tools.
 | `npm run data:checklist wyoming` | Print a checklist of every fact in a state file plus the official URL to check it against |
 | `npm run icons` | Regenerate `favicon.ico` and `apple-touch-icon.png` from `public/favicon.svg` |
 
-Brand (colours, fonts, logo, voice): see `docs/05-brand.md`.
+Brand (colours, fonts, logo, voice): see `docs/05-brand.md`. Writing a guide: see `docs/06-guide-format.md`.
+Share images (`/og/...png`) are generated at build from the same data, so there's nothing to update by hand.
 
 ## Where things live
 
