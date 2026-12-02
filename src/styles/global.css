@@ -265,7 +265,7 @@ a.card:hover { border-color: var(--ink); color: var(--ink); transform: translate
 
 /* ================= guides ================= */
 .takeaways { background: var(--paper); border: 0; border-left: 3px solid var(--red); border-radius: 0 var(--radius) var(--radius) 0; }
-.takeaways strong { font-size: 0.74rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--red-text); }
+.takeaways > strong { font-size: 0.74rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--red-text); }
 .takeaways ul { margin: 8px 0 0; padding-left: 1.1em; }
 .guide-body h2 { scroll-margin-top: 20px; }
 .guide-body table { display: block; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); margin: 1em 0 1.4em; }

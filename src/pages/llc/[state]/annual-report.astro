@@ -1,0 +1,244 @@
+---
+/**
+ * TEMPLATE B: annual report and yearly fees — /llc/<state>/annual-report/
+ * Targets: "<state> llc annual report", "<state> llc annual fee", "<state> annual report due date".
+ * Built from `llc.recurring` in the state's data file. Includes a client-side calendar reminder (.ics).
+ */
+import type { GetStaticPaths } from 'astro';
+import { getCollection } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import PageHeader from '../../../components/PageHeader.astro';
+import Cite from '../../../components/Cite.astro';
+import SourceList from '../../../components/SourceList.astro';
+import Disclosure from '../../../components/Disclosure.astro';
+import { citer } from '../../../lib/cite';
+import { usd, longDate, monthYear, dueSummary, feeLabel, freqText, recurringSummary, isStale } from '../../../lib/format';
+import { SITE } from '../../../config/site';
+
+export const getStaticPaths = (async () => {
+  const states = await getCollection('states', (s) => s.data.status === 'verified');
+  return states.map((entry) => ({ params: { state: entry.data.slug }, props: { entry } }));
+}) satisfies GetStaticPaths;
+
+const { entry } = Astro.props;
+const s = entry.data;
+const llc = s.llc;
+const rec = llc.recurring;
+const cite = citer(s.sources);
+const year = s.lastVerified.slice(0, 4);
+const stale = isStale(s.lastVerified);
+const hasReport = rec.length > 0;
+const names = rec.map((o) => o.name);
+const reinstatement = llc.otherFees.filter((x) => /reinstat/i.test(x.item));
+
+const title = hasReport
+  ? `${s.name} LLC Annual Report (${year}): Fee, Due Date & How to File`
+  : `Does ${s.name} Require an LLC Annual Report? (${year})`;
+const h1 = hasReport ? `${s.name} LLC annual report and yearly fees (${year})` : `${s.name} LLC annual report (${year})`;
+const description = hasReport
+  ? `${s.name} LLCs owe ${recurringSummary(s)}: ${names.join(', ')}. Due dates, late penalties and how to file, from official ${s.name} sources, verified ${monthYear(s.lastVerified)}.`
+  : `${llc.recurringNote?.text ?? `${s.name} has no LLC annual report.`} Verified against official sources ${monthYear(s.lastVerified)}.`;
+
+// Data for the calendar reminder (only rules with a computable date).
+const reminders = rec
+  .filter((o) => o.due.type !== 'other')
+  .map((o) => ({ name: o.name, agency: o.agency, frequency: o.frequency, due: o.due, conditional: o.fee.basis === 'conditional' }));
+const needsFormationMonth = reminders.some((r) => r.due.type === 'anniversary-month');
+
+const url = new URL(Astro.url.pathname, Astro.site ?? SITE.url).href;
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'LLC by state', href: '/llc/' },
+  { label: s.name, href: `/llc/${s.slug}/` },
+  { label: 'Annual report', href: `/llc/${s.slug}/annual-report/` },
+];
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'Article', headline: title, description, dateModified: s.lastVerified, mainEntityOfPage: url, publisher: { '@type': 'Organization', name: SITE.publisher, url: SITE.url }, citation: s.sources.map((x) => x.url) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.label, item: new URL(c.href, SITE.url).href })) },
+];
+---
+
+<Base title={title} description={description} jsonLd={jsonLd} ogType="article" ogImage={`/og/llc/${s.slug}.png`}>
+  <PageHeader slot="hero" crumbs={crumbs} eyebrow={`${s.name} · Annual requirements`} title={h1}>
+    <p class="meta">
+      <span class={stale ? 'badge stale' : 'badge'}>{stale ? 'Re-verification due' : 'Verified'}</span>{' '}
+      Checked against official {s.name} sources on <time datetime={s.lastVerified}>{longDate(s.lastVerified)}</time>.
+    </p>
+  </PageHeader>
+
+  <div class="page has-toc">
+    <article class="prose">
+      <Disclosure />
+      <div class="box takeaways">
+        <strong>Short answer</strong>
+        {hasReport ? (
+          <ul>
+            {rec.map((o) => (
+              <li>
+                <strong>{o.name}</strong>:{' '}
+                {o.fee.basis === 'conditional'
+                  ? `${o.fee.amount ? `from ${usd(o.fee.amount)}` : 'amount varies'}, only if ${o.fee.appliesIf}`
+                  : o.fee.amount === 0
+                    ? `no fee, but you still file it ${o.frequency === 'biennial' ? 'every two years' : 'every year'}`
+                    : `${feeLabel(o)} ${freqText(o)}`}
+                . Due: {dueSummary(o)}.<Cite refs={cite(o.src)} />
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p>{llc.recurringNote?.text}{llc.recurringNote && <Cite refs={cite(llc.recurringNote.src)} />}</p>
+        )}
+      </div>
+
+      {rec.map((o) => (
+        <section>
+          <h2 id={o.id}>{o.name}</h2>
+          <dl class="facts">
+            <div><dt>Fee</dt><dd>{feeLabel(o)}<Cite refs={cite(o.src)} /></dd></div>
+            <div><dt>How often</dt><dd>{o.frequency === 'biennial' ? 'Every two years' : 'Every year'}{o.fee.basis === 'conditional' && ', if it applies'}</dd></div>
+            <div><dt>Due</dt><dd>{dueSummary(o)}</dd></div>
+            <div><dt>Filed with</dt><dd>{o.agency}</dd></div>
+          </dl>
+          {o.fee.appliesIf && <p><strong>Who owes it:</strong> only LLCs where {o.fee.appliesIf}.<Cite refs={cite(o.src)} /></p>}
+          {o.fee.formula && <p><strong>How the fee works:</strong> {o.fee.formula}<Cite refs={cite(o.src)} /></p>}
+          <p><strong>Due date:</strong> {o.dueText}<Cite refs={cite(o.src)} /></p>
+          {o.firstDue && <p><strong>Your first one:</strong> {o.firstDue}<Cite refs={cite(o.src)} /></p>}
+          {o.howToFile && (
+            <p>
+              <strong>How to file:</strong> {o.howToFile}<Cite refs={cite(o.src)} />
+              {o.filingUrl && <> <a href={o.filingUrl} rel="nofollow noopener" target="_blank">Official filing page</a>.</>}
+            </p>
+          )}
+          {o.late && <p><strong>If you're late:</strong> {o.late}<Cite refs={cite(o.src)} /></p>}
+          {o.consequence && <p><strong>If you don't file:</strong> {o.consequence}<Cite refs={cite(o.src)} /></p>}
+        </section>
+      ))}
+
+      {reinstatement.length > 0 && (
+        <>
+          <h2 id="reinstatement">Reinstating a dissolved LLC</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Filing</th><th class="num">State fee</th></tr></thead>
+              <tbody>
+                {reinstatement.map((x) => <tr><td>{x.item}{x.note && <><br /><small>{x.note}</small></>}<Cite refs={cite(x.src)} /></td><td class="num">{usd(x.amount)}</td></tr>)}
+              </tbody>
+            </table>
+          </div>
+        </>
+      )}
+
+      {reminders.length > 0 && (
+        <section class="remind" id="reminder" data-state={s.name} data-reminders={JSON.stringify(reminders)}>
+          <h2 id="calendar">Add the deadline to your calendar</h2>
+          <p>Download a calendar file that repeats {reminders.some((r) => r.frequency === 'biennial') ? 'on the right schedule' : 'every year'}, with a reminder 30 days before. It works with Google Calendar, Apple Calendar and Outlook.</p>
+          {needsFormationMonth && (
+            <label class="fld">
+              <span>Month your LLC was formed</span>
+              <select data-month>
+                {['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'].map((m, i) => <option value={i + 1}>{m}</option>)}
+              </select>
+            </label>
+          )}
+          <button type="button" class="btn" data-download>Download calendar file (.ics)</button>
+          <p class="muted">It starts at the next due date from today. Check when your first one is due (above): some states don't want the first report until the year after you form.</p>
+        </section>
+      )}
+
+      <h2 id="next">Related</h2>
+      <ul>
+        <li><a href={`/llc/${s.slug}/`}>How to form an LLC in {s.name}</a>: fees, steps and registered agent rules.</li>
+        <li><a href={`/tools/llc-cost-calculator/?state=${s.slug}`}>LLC cost calculator</a>: {s.name} fees over 1–5 years.</li>
+        <li><a href="/llc/">LLC fees by state</a>: compare yearly fees across states.</li>
+      </ul>
+
+      <SourceList sources={s.sources} lastVerified={s.lastVerified} stateName={s.name} />
+    </article>
+    <aside class="toc" aria-label="On this page">
+      <strong>On this page</strong>
+      <ol>
+        {rec.map((o) => <li><a href={`#${o.id}`}>{o.name}</a></li>)}
+        {reinstatement.length > 0 && <li><a href="#reinstatement">Reinstatement</a></li>}
+        {reminders.length > 0 && <li><a href="#calendar">Calendar reminder</a></li>}
+        <li><a href="#sources">Sources</a></li>
+      </ol>
+    </aside>
+  </div>
+</Base>
+
+<script>
+  type Due =
+    | { type: 'fixed'; month: number; day: number }
+    | { type: 'anniversary-month'; day: number | 'last' }
+    | { type: 'window'; start: { month: number; day: number }; end: { month: number; day: number } };
+  type R = { name: string; agency: string; frequency: 'annual' | 'biennial'; due: Due; conditional: boolean };
+
+  const pad = (n: number) => String(n).padStart(2, '0');
+  const ymd = (d: Date) => `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}`;
+  const lastDay = (y: number, m: number) => new Date(y, m, 0).getDate();
+
+  /** Next due date on or after today. Returns [date, RRULE]. */
+  function next(r: R, formationMonth: number): [Date, string] {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const interval = r.frequency === 'biennial' ? ';INTERVAL=2' : '';
+    const at = (y: number, m: number, d: number | 'last') => new Date(y, m - 1, d === 'last' ? lastDay(y, m) : Math.min(d, lastDay(y, m)));
+    let month: number, day: number | 'last', rule: string;
+    if (r.due.type === 'fixed') [month, day, rule] = [r.due.month, r.due.day, `FREQ=YEARLY${interval}`];
+    else if (r.due.type === 'window') [month, day, rule] = [r.due.end.month, r.due.end.day, `FREQ=YEARLY${interval}`];
+    else {
+      month = formationMonth;
+      day = r.due.day;
+      rule = `FREQ=YEARLY${interval};BYMONTH=${month};BYMONTHDAY=${day === 'last' ? -1 : day}`;
+    }
+    let d = at(today.getFullYear(), month, day);
+    if (d < today) d = at(today.getFullYear() + 1, month, day);
+    return [d, rule];
+  }
+
+  for (const box of document.querySelectorAll<HTMLElement>('section.remind')) {
+    const state = box.dataset.state ?? '';
+    const reminders: R[] = JSON.parse(box.dataset.reminders ?? '[]');
+    box.querySelector('[data-download]')?.addEventListener('click', () => {
+      const fm = Number(box.querySelector<HTMLSelectElement>('[data-month]')?.value ?? 1);
+      const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+      const events = reminders.map((r, i) => {
+        const [d, rule] = next(r, fm);
+        const end = new Date(d);
+        end.setDate(end.getDate() + 1);
+        const what = `${state} LLC: ${r.name}${r.conditional ? ' (if it applies)' : ''}`;
+        return [
+          'BEGIN:VEVENT',
+          `UID:${ymd(d)}-${i}-${state.toLowerCase().replace(/\s+/g, '-')}@llcfieldguide.me`,
+          `DTSTAMP:${stamp}`,
+          `DTSTART;VALUE=DATE:${ymd(d)}`,
+          `DTEND;VALUE=DATE:${ymd(end)}`,
+          `RRULE:${rule}`,
+          `SUMMARY:${what} due`,
+          `DESCRIPTION:Due to the ${r.agency}. Check the current fee and rules: ${location.href}`,
+          'BEGIN:VALARM',
+          'TRIGGER:-P30D',
+          'ACTION:DISPLAY',
+          `DESCRIPTION:${what} due in 30 days`,
+          'END:VALARM',
+          'END:VEVENT',
+        ].join('\r\n');
+      });
+      const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//LLC Field Guide//Deadlines//EN', 'CALSCALE:GREGORIAN', ...events, 'END:VCALENDAR'].join('\r\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+      a.download = `${state.toLowerCase().replace(/\s+/g, '-')}-llc-deadlines.ics`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    });
+  }
+</script>
+
+<style>
+  .remind { background: var(--paper); border-radius: var(--radius); padding: 4px 22px 14px; margin-top: 2em; }
+  .remind h2 { margin-top: 0.8em; }
+  .remind .fld { display: grid; gap: 6px; margin-bottom: 14px; max-width: 260px; }
+  .remind .fld span { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-2); }
+  .remind select { font: inherit; border: 1px solid var(--line); border-radius: var(--radius); padding: 9px 12px; background: var(--card); }
+  .remind .muted { font-size: 0.88rem; margin-top: 12px; }
+</style>

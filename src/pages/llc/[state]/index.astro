@@ -310,6 +310,7 @@ const jsonLd = [
       </ul>
 
       <h2 id="ongoing">Annual requirements and deadlines</h2>
+      <p><a href={`/llc/${s.slug}/annual-report/`}>{s.name} annual report guide, with a calendar reminder →</a></p>
       {llc.recurring.length === 0 && llc.recurringNote && <p>{llc.recurringNote.text}<Cite refs={cite(llc.recurringNote.src)} /></p>}
       {llc.recurring.map((o) => (
         <section>

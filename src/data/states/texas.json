@@ -341,13 +341,11 @@
         "howToFile": "File with the Comptroller online through Webfile, with approved software, or on paper (Form 05-102). The No Tax Due Report was discontinued for 2024 and later reports, so an LLC at or below the threshold files only this report.",
         "filingUrl": "https://comptroller.texas.gov/taxes/franchise/",
         "src": [
-          "tx-cpa-franchise",
-          "tx-cpa-ntd",
           "tx-cpa-pir",
-          "tx-cpa-filing-req",
+          "tx-cpa-franchise",
           "tx-cpa-faq-reports",
-          "tx-cpa-overview",
-          "tx-tax-ch171"
+          "tx-cpa-ntd",
+          "tx-cpa-filing-req"
         ]
       },
       {
@@ -373,12 +371,9 @@
         "filingUrl": "https://comptroller.texas.gov/taxes/franchise/",
         "src": [
           "tx-cpa-franchise",
-          "tx-cpa-ntd",
-          "tx-cpa-pir",
-          "tx-cpa-filing-req",
-          "tx-cpa-faq-reports",
           "tx-cpa-overview",
-          "tx-tax-ch171"
+          "tx-tax-ch171",
+          "tx-cpa-filing-req"
         ]
       }
     ],
