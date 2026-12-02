@@ -1,0 +1,18 @@
+---
+/** TODO(owner): replace with who runs the site and a real contact address before launch. Kept noindex until then. */
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config/site';
+---
+
+<Base title="About" description={`About ${SITE.name}.`} noindex>
+  <article class="prose">
+    <h1>About {SITE.name}</h1>
+    <p>
+      {SITE.name} is an independent guide to forming and maintaining a US LLC, built for US founders and for founders
+      outside the US forming a US company. We focus on the facts people actually need (fees, forms, deadlines and
+      rules) and cite each one to the official government source. Read <a href="/methodology/">how we verify</a>.
+    </p>
+    <h2 id="contact">Contact</h2>
+    <p>Corrections and questions: <em>contact address coming soon</em>.</p>
+  </article>
+</Base>

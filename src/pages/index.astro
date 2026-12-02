@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config/site';
+import { usd, formationFee } from '../lib/format';
+
+const states = (await getCollection('states', (s) => s.data.status === 'verified'))
+  .map((e) => e.data)
+  .sort((a, b) => a.name.localeCompare(b.name));
+
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: SITE.url, description: SITE.description },
+];
+---
+
+<Base title={`${SITE.name}: LLC fees, deadlines and rules by state`} description={SITE.description} jsonLd={jsonLd}>
+  <section class="prose">
+    <h1>LLC fees, deadlines and rules by state, from official sources</h1>
+    <p>
+      Every fee, form name and deadline here is copied from the state's own Secretary of State or revenue department,
+      cited on the page, and dated. No guesses, no recycled blog numbers. <a href="/methodology/">How we verify</a>.
+    </p>
+  </section>
+
+  <h2>Start with your state</h2>
+  <ul>
+    {states.map((s) => <li><a href={`/llc/${s.slug}/`}>How to form an LLC in {s.name}</a> <span class="muted">({usd(formationFee(s))} state filing fee)</span></li>)}
+  </ul>
+  <p><a href="/llc/">See all states in one table →</a></p>
+</Base>

@@ -1,0 +1,20 @@
+---
+/** TODO(owner): update when analytics or a newsletter is added. */
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config/site';
+---
+
+<Base title="Privacy" description={`Privacy policy for ${SITE.name}.`} noindex>
+  <article class="prose">
+    <h1>Privacy</h1>
+    <p>
+      {SITE.name} is a static website. We don't run user accounts, and our pages don't set cookies of their own. Our
+      host (Cloudflare) processes standard request data such as IP addresses to deliver and protect the site.
+    </p>
+    <p>
+      When you click an affiliate link, the company you visit may set its own cookies to credit the referral. Their
+      privacy policy applies on their site.
+    </p>
+    <p>If we add analytics or a newsletter, this page will be updated before they go live.</p>
+  </article>
+</Base>

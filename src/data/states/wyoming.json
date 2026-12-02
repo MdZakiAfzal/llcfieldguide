@@ -1,0 +1,338 @@
+{
+  "slug": "wyoming",
+  "name": "Wyoming",
+  "abbr": "WY",
+  "status": "verified",
+  "lastVerified": "2026-12-02",
+  "sources": [
+    {
+      "id": "wy-fee-schedule",
+      "title": "Business Division Filing Fee Schedule (effective July 1, 2026)",
+      "publisher": "Wyoming Secretary of State",
+      "url": "https://sos.wyo.gov/Business/docs/BusinessFees.pdf",
+      "accessed": "2026-12-02",
+      "kind": "fee-schedule"
+    },
+    {
+      "id": "wy-articles-form",
+      "title": "Limited Liability Company Articles of Organization (form and instructions)",
+      "publisher": "Wyoming Secretary of State",
+      "url": "https://sos.wyo.gov/Forms/Business/LLC/LLC-ArticlesOrganization.pdf",
+      "accessed": "2026-12-02",
+      "kind": "form"
+    },
+    {
+      "id": "wy-wyobiz-instructions",
+      "title": "WyoBiz: Business Entity Registration Instructions",
+      "publisher": "Wyoming Secretary of State",
+      "url": "https://wyobiz.wyo.gov/Business/RegistrationInstr.aspx",
+      "accessed": "2026-12-02",
+      "kind": "instructions"
+    },
+    {
+      "id": "wy-how-to-create",
+      "title": "How to Create a Wyoming Company",
+      "publisher": "Wyoming Secretary of State",
+      "url": "https://sos.wyo.gov/Business/docs/HowToCreateAWyomingCompany.pdf",
+      "accessed": "2026-12-02",
+      "kind": "instructions"
+    },
+    {
+      "id": "wy-expedite",
+      "title": "How to Request an Expedited Filing",
+      "publisher": "Wyoming Secretary of State",
+      "url": "https://sos.wyo.gov/Business/Docs/HowToRequestAnExpeditedFiling.pdf",
+      "accessed": "2026-12-02",
+      "kind": "instructions"
+    },
+    {
+      "id": "wy-name-reservation",
+      "title": "Limited Liability Company Application for Reservation of Name",
+      "publisher": "Wyoming Secretary of State",
+      "url": "https://sos.wyo.gov/Forms/Business/General/LLC/LLC-NameReservation.pdf",
+      "accessed": "2026-12-02",
+      "kind": "form"
+    },
+    {
+      "id": "wy-ra-guide",
+      "title": "How to Find (or Become) a Registered Agent",
+      "publisher": "Wyoming Secretary of State",
+      "url": "https://sos.wyo.gov/Business/Docs/HowToFindOrBecomeARegisteredAgent.pdf",
+      "accessed": "2026-12-02",
+      "kind": "instructions"
+    },
+    {
+      "id": "wy-faq",
+      "title": "Business Division FAQs",
+      "publisher": "Wyoming Secretary of State",
+      "url": "https://sos.wyo.gov/FAQS.aspx?root=BUS",
+      "accessed": "2026-12-02",
+      "kind": "faq"
+    },
+    {
+      "id": "wy-foreign-form",
+      "title": "Foreign Limited Liability Company Application for Certificate of Authority (form and instructions)",
+      "publisher": "Wyoming Secretary of State",
+      "url": "https://sos.wyo.gov/Forms/Business/FLLC/FLLC-CertificateAuthority.pdf",
+      "accessed": "2026-12-02",
+      "kind": "form"
+    },
+    {
+      "id": "wy-expedite-release",
+      "title": "Secretary of State press release on expedited filing service (June 12, 2026)",
+      "publisher": "Wyoming Secretary of State",
+      "url": "https://sos.wyo.gov/Media/2026/SoS_Release_2026-06-12-2.pdf",
+      "accessed": "2026-12-02",
+      "kind": "agency-page"
+    },
+    {
+      "id": "wy-statute",
+      "title": "Wyoming Statutes, Title 17 (Corporations, Partnerships and Associations)",
+      "publisher": "Wyoming Legislature",
+      "url": "https://wyoleg.gov/statutes/compress/title17.pdf",
+      "accessed": "2026-12-02",
+      "kind": "statute"
+    }
+  ],
+  "agency": {
+    "name": "Wyoming Secretary of State",
+    "url": "https://sos.wyo.gov/Business/Default.aspx",
+    "onlineFilingUrl": "https://wyobiz.wyo.gov/Business/RegistrationInstr.aspx",
+    "businessSearchUrl": "https://wyobiz.wyo.gov/Business/FilingSearch.aspx",
+    "src": [
+      "wy-wyobiz-instructions",
+      "wy-how-to-create"
+    ]
+  },
+  "llc": {
+    "statute": {
+      "citation": "Wyoming Limited Liability Company Act, W.S. 17-29-101 to 17-29-1105",
+      "url": "https://wyoleg.gov/statutes/compress/title17.pdf",
+      "src": [
+        "wy-statute"
+      ]
+    },
+    "formation": {
+      "document": "Articles of Organization",
+      "formUrl": "https://sos.wyo.gov/Forms/Business/LLC/LLC-ArticlesOrganization.pdf",
+      "methods": [
+        "online",
+        "mail"
+      ],
+      "fees": [
+        {
+          "method": "online",
+          "amount": 100,
+          "note": "Plus a card processing fee of 2.4% of the filing fee (minimum $1)",
+          "src": [
+            "wy-fee-schedule",
+            "wy-wyobiz-instructions"
+          ]
+        },
+        {
+          "method": "mail",
+          "amount": 100,
+          "note": "Pay by check or money order",
+          "src": [
+            "wy-fee-schedule",
+            "wy-articles-form"
+          ]
+        }
+      ],
+      "processing": [
+        {
+          "method": "online",
+          "time": "Active as soon as the online filing is completed",
+          "src": [
+            "wy-how-to-create"
+          ]
+        },
+        {
+          "method": "mail",
+          "time": "Up to 15 business days, processed in the order received",
+          "src": [
+            "wy-how-to-create"
+          ]
+        }
+      ],
+      "expedite": [],
+      "notes": [
+        {
+          "text": "Wyoming's paid expedited service (from July 1, 2026) doesn't cover new LLC formations, because they can be filed online.",
+          "src": [
+            "wy-expedite"
+          ]
+        },
+        {
+          "text": "Names that begin with the letter \"A\" (for example \"A Red Wagon LLC\") can't be filed online. The state requires a paper filing so it can review the name manually.",
+          "src": [
+            "wy-wyobiz-instructions"
+          ]
+        }
+      ],
+      "src": [
+        "wy-articles-form",
+        "wy-how-to-create"
+      ]
+    },
+    "nameReservation": {
+      "available": true,
+      "fee": 60,
+      "duration": "120 days",
+      "src": [
+        "wy-name-reservation"
+      ]
+    },
+    "registeredAgent": {
+      "physicalAddressRequired": true,
+      "whoMayServe": "Your registered agent can be an individual who lives in Wyoming or a business entity authorized to do business in Wyoming. Either way, the agent needs a physical Wyoming address, not a PO box, drop box, mail-forwarding service or UPS store.",
+      "canBeOwnAgent": true,
+      "ownAgentConditions": "if you're at least 18, live in Wyoming and have a physical Wyoming address",
+      "notes": [
+        {
+          "text": "If you don't qualify, the Secretary of State publishes a roster of Wyoming commercial registered agents.",
+          "src": [
+            "wy-ra-guide"
+          ]
+        }
+      ],
+      "statute": "W.S. 17-28-101 et seq. (Registered Offices and Agents Act)",
+      "src": [
+        "wy-ra-guide",
+        "wy-statute"
+      ]
+    },
+    "recurring": [
+      {
+        "id": "annual-report",
+        "name": "Annual Report and License Tax",
+        "agency": "Wyoming Secretary of State",
+        "frequency": "annual",
+        "fee": {
+          "amount": 60,
+          "basis": "minimum",
+          "formula": "The tax is $60 or $0.0002 per dollar of the LLC's assets located and employed in Wyoming, whichever is greater. An LLC with $300,000 or less in Wyoming assets pays $60."
+        },
+        "due": {
+          "type": "anniversary-month",
+          "day": 1
+        },
+        "dueText": "Due every year on the first day of the month your LLC was formed. For example, an LLC formed on January 15 files by January 1 each year.",
+        "howToFile": "Online with the WyoBiz Annual Report Wizard (Visa or Mastercard; the payment processor adds a convenience fee) or on paper. If the tax is more than $500, you can't file online.",
+        "filingUrl": "https://wyobiz.wyo.gov/Business/AnnualReport.aspx",
+        "consequence": "Your LLC becomes delinquent on the second day of the month after the due date. If the report still isn't filed within 60 days of the due date, the state administratively dissolves the LLC. Reinstatement after a tax dissolution costs $100 plus the taxes owed.",
+        "src": [
+          "wy-faq",
+          "wy-fee-schedule"
+        ]
+      }
+    ],
+    "privacy": {
+      "membersListedInFormation": false,
+      "details": "The Articles of Organization only have to state the LLC's name and its registered agent and office, so members and managers aren't listed. Everything entered on the form, including all signatures, becomes public, so the organizer who signs is on the record.",
+      "src": [
+        "wy-statute",
+        "wy-how-to-create"
+      ]
+    },
+    "publication": {
+      "required": false,
+      "details": "Wyoming's LLC Act doesn't require new LLCs to publish a notice in a newspaper.",
+      "src": [
+        "wy-statute"
+      ]
+    },
+    "operatingAgreement": {
+      "requiredByStatute": false,
+      "details": "Under Wyoming's LLC Act an operating agreement can be oral, in a record, implied, or any combination of these.",
+      "src": [
+        "wy-statute"
+      ]
+    },
+    "foreignRegistration": {
+      "document": "Application for Certificate of Authority",
+      "fee": 150,
+      "src": [
+        "wy-foreign-form",
+        "wy-fee-schedule"
+      ]
+    },
+    "otherFees": [
+      {
+        "item": "Certificate of good standing (online)",
+        "amount": 0,
+        "note": "Free to download from WyoBiz",
+        "src": [
+          "wy-fee-schedule"
+        ]
+      },
+      {
+        "item": "Certificate of good standing (paper)",
+        "amount": 20,
+        "src": [
+          "wy-fee-schedule"
+        ]
+      },
+      {
+        "item": "Amendment, dissolution or other filing",
+        "amount": 60,
+        "src": [
+          "wy-fee-schedule"
+        ]
+      },
+      {
+        "item": "Reinstatement after dissolution for unpaid tax",
+        "amount": 100,
+        "note": "Plus the license taxes owed",
+        "src": [
+          "wy-fee-schedule"
+        ]
+      },
+      {
+        "item": "Reinstatement after dissolution for no registered agent",
+        "amount": 350,
+        "src": [
+          "wy-fee-schedule"
+        ]
+      },
+      {
+        "item": "Trade name (DBA) registration",
+        "amount": 100,
+        "note": "Optional: Wyoming doesn't require you to register a DBA",
+        "src": [
+          "wy-fee-schedule",
+          "wy-faq"
+        ]
+      },
+      {
+        "item": "Expedited service for paper filings, next business day",
+        "amount": 700,
+        "note": "Not available for new formations or anything that can be filed online",
+        "src": [
+          "wy-fee-schedule",
+          "wy-expedite"
+        ]
+      },
+      {
+        "item": "Expedited service for paper filings, same business day",
+        "amount": 1400,
+        "note": "Not available for new formations or anything that can be filed online",
+        "src": [
+          "wy-fee-schedule",
+          "wy-expedite"
+        ]
+      }
+    ]
+  },
+  "changes": [
+    {
+      "date": "2026-07-01",
+      "summary": "Wyoming added paid expedited service for paper filings: $700 for next business day and $1,400 for same business day. New LLC formations aren't eligible because they can be filed online. Other LLC fees didn't change.",
+      "src": [
+        "wy-fee-schedule",
+        "wy-expedite",
+        "wy-expedite-release"
+      ]
+    }
+  ]
+}

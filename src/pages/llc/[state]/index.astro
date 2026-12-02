@@ -1,0 +1,320 @@
+---
+/**
+ * TEMPLATE: State LLC formation guide — /llc/<state>/
+ * Targets: "how to form an llc in <state>", "<state> llc cost", "how much does an llc cost in <state>",
+ * "<state> llc filing fee", "<state> llc requirements".
+ * Everything state-specific comes from src/data/states/<slug>.json; optional hand-written notes from
+ * src/content/state-notes/<slug>.md.
+ */
+import type { GetStaticPaths } from 'astro';
+import { getCollection, getEntry, render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import Cite from '../../../components/Cite.astro';
+import SourceList from '../../../components/SourceList.astro';
+import Disclosure from '../../../components/Disclosure.astro';
+import { citer, noteParts } from '../../../lib/cite';
+import { usd, longDate, monthYear, dueSummary, feeLabel, formationFee, yearlyStateCost, isStale, methodLabel } from '../../../lib/format';
+import { FEDERAL_SOURCES, EIN } from '../../../data/federal';
+import { SITE } from '../../../config/site';
+
+export const getStaticPaths = (async () => {
+  const states = await getCollection('states', (s) => s.data.status === 'verified');
+  return states.map((entry) => ({ params: { state: entry.data.slug }, props: { entry } }));
+}) satisfies GetStaticPaths;
+
+const { entry } = Astro.props;
+const s = entry.data;
+const llc = s.llc;
+const f = llc.formation;
+const ra = llc.registeredAgent;
+
+// Citations: state sources first, then the federal ones this template uses.
+const sources = [...s.sources, FEDERAL_SOURCES.irsEin, FEDERAL_SOURCES.irsSs4];
+const cite = citer(sources);
+
+const notesEntry = await getEntry('stateNotes', s.slug);
+const Notes = notesEntry ? (await render(notesEntry)).Content : null;
+const faq = notesEntry?.data.faq ?? [];
+
+const year = s.lastVerified.slice(0, 4);
+const fee = formationFee(s);
+const perYear = yearlyStateCost(s);
+const feesDiffer = new Set(f.fees.map((x) => x.amount)).size > 1;
+// Most specific citation available for each fact; falls back to the group's sources.
+const cheapest = f.fees.reduce((a, b) => (b.amount < a.amount ? b : a));
+const feeSrc = cheapest.src ?? f.src;
+const allFeeSrc = f.fees.flatMap((x) => x.src ?? f.src);
+const procSrc = f.processing.flatMap((p) => p.src ?? f.src);
+const formationNotes = f.notes.map((n) => noteParts(n, f.src));
+const raNotes = ra.notes.map((n) => noteParts(n, ra.src));
+const lcFirst = (x: string) => x.charAt(0).toLowerCase() + x.slice(1);
+const primary = llc.recurring[0];
+const stale = isStale(s.lastVerified);
+
+const title = `How to Form an LLC in ${s.name} (${year}): Fees, Steps & Annual Costs`;
+const description =
+  `${s.name} charges ${usd(fee)} to file ${f.document.startsWith('Articles') ? 'Articles' : 'a ' + f.document}` +
+  (primary ? `, then ${feeLabel(primary).replace(' minimum', '+')} per year for the ${primary.name.toLowerCase()}` : ', with no annual report') +
+  `. Official fees, forms, deadlines and registered agent rules, verified ${monthYear(s.lastVerified)}.`;
+
+const url = new URL(Astro.url.pathname, Astro.site ?? SITE.url).href;
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'LLC by state', href: '/llc/' },
+  { label: s.name, href: `/llc/${s.slug}/` },
+];
+
+const toc = [
+  ['quick-facts', 'Quick facts'],
+  ['cost', `What a ${s.name} LLC costs`],
+  ['steps', 'Step-by-step'],
+  ['registered-agent', 'Registered agent rules'],
+  ['ongoing', 'Annual requirements'],
+  ['privacy', 'Privacy, publication & operating agreement'],
+  ...(llc.otherFees.length ? [['other-fees', 'Other filing fees']] : []),
+  ...(Notes ? [['notes', 'Practical notes']] : []),
+  ...(faq.length ? [['faq', 'FAQ']] : []),
+  ['sources', 'Sources'],
+] as const;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: title,
+    description,
+    dateModified: s.lastVerified,
+    mainEntityOfPage: url,
+    publisher: { '@type': 'Organization', name: SITE.publisher, url: SITE.url },
+    citation: s.sources.map((x) => x.url),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.label, item: new URL(c.href, SITE.url).href })),
+  },
+  ...(faq.length
+    ? [{
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: faq.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })),
+      }]
+    : []),
+];
+---
+
+<Base title={title} description={description} jsonLd={jsonLd} ogType="article">
+  <Breadcrumbs items={crumbs} />
+  <div class="page has-toc">
+    <article class="prose">
+      <h1>How to Form an LLC in {s.name} ({year})</h1>
+      <p class="meta">
+        <span class={stale ? 'badge stale' : 'badge'}>{stale ? 'Re-verification due' : 'Verified'}</span>
+        Fees and rules checked against official {s.name} sources on <time datetime={s.lastVerified}>{longDate(s.lastVerified)}</time>.
+      </p>
+      <Disclosure />
+
+      <p>
+        To form an LLC in {s.name}, you file <strong>{f.document}</strong> with the {s.agency.name}.{' '}
+        The state fee is <strong>{usd(fee)}</strong>{feesDiffer && ' (lowest filing method)'}.<Cite refs={cite(feeSrc)} />{' '}
+        {primary ? (
+          <>
+            After that, the state charges <strong>{feeLabel(primary)}</strong> {primary.frequency === 'biennial' ? 'every two years' : 'per year'} for the {primary.name.toLowerCase()}.<Cite refs={cite(primary.src)} />
+          </>
+        ) : (
+          llc.recurringNote && <>{llc.recurringNote.text}<Cite refs={cite(llc.recurringNote.src)} /></>
+        )}
+        {' '}You also need a registered agent with a physical {s.name} address.<Cite refs={cite(ra.src)} />
+      </p>
+
+      <h2 id="quick-facts">Quick facts</h2>
+      <dl class="facts">
+        <div><dt>State filing fee</dt><dd>{usd(fee)}<Cite refs={cite(feeSrc)} /></dd></div>
+        <div><dt>Formation document</dt><dd>{f.document}{f.formId && ` (${f.formId})`}</dd></div>
+        <div>
+          <dt>Yearly state fee</dt>
+          <dd>{primary ? <>{feeLabel(primary)}<Cite refs={cite(primary.src)} /></> : <>None<Cite refs={cite(llc.recurringNote?.src ?? f.src)} /></>}</dd>
+        </div>
+        {primary && <div><dt>{primary.name} due</dt><dd>{dueSummary(primary.due)}</dd></div>}
+        <div><dt>Registered agent</dt><dd>Required, {s.name} street address<Cite refs={cite(ra.src)} /></dd></div>
+        <div><dt>Owners named in public filing?</dt><dd>{llc.privacy.membersListedInFormation ? 'Yes' : 'No'}<Cite refs={cite(llc.privacy.src)} /></dd></div>
+        {f.processing[0] && <div><dt>Processing ({methodLabel[f.processing[0].method].toLowerCase()})</dt><dd>{f.processing[0].time}<Cite refs={cite(f.processing[0].src ?? f.src)} /></dd></div>}
+        <div><dt>Newspaper publication</dt><dd>{llc.publication.required ? 'Required' : 'Not required'}<Cite refs={cite(llc.publication.src)} /></dd></div>
+      </dl>
+
+      <h2 id="cost">What a {s.name} LLC costs</h2>
+      <p>These are the state's own fees. They don't include optional extras like a formation service or a paid registered agent.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Fee</th><th>When</th><th class="num">Amount</th></tr></thead>
+          <tbody>
+            {f.fees.map((x) => (
+              <tr><td>{f.document} — {methodLabel[x.method].toLowerCase()}{x.note && <><br /><small>{x.note}</small></>}<Cite refs={cite(x.src ?? f.src)} /></td><td class="nowrap">Once, to form</td><td class="num">{usd(x.amount)}</td></tr>
+            ))}
+            {llc.recurring.map((o) => (
+              <tr>
+                <td>{o.name}{o.fee.formula && <><br /><small>{o.fee.formula}</small></>}<Cite refs={cite(o.src)} /></td>
+                <td class="nowrap">{o.frequency === 'biennial' ? 'Every 2 years' : 'Every year'}</td>
+                <td class="num">{feeLabel(o)}</td>
+              </tr>
+            ))}
+            {llc.nameReservation?.available && llc.nameReservation.fee !== undefined && (
+              <tr><td>Name reservation (optional){llc.nameReservation.duration && <><br /><small>Holds the name for {llc.nameReservation.duration}</small></>}<Cite refs={cite(llc.nameReservation.src)} /></td><td>Optional</td><td class="num">{usd(llc.nameReservation.fee)}</td></tr>
+            )}
+            {f.expedite.map((x) => (
+              <tr><td>{x.label} (optional)<br /><small>{x.time}</small><Cite refs={cite(x.src ?? f.src)} /></td><td>Optional</td><td class="num">{usd(x.amount)}</td></tr>
+            ))}
+          </tbody>
+          <tfoot>
+            <tr><td colspan="2">Minimum state fees</td><td class="num">{usd(fee)} to form{perYear > 0 ? `, then ${usd(perYear)}+/yr` : ''}</td></tr>
+          </tfoot>
+        </table>
+      </div>
+      <p class="muted">
+        Registered agent: $0 if you (or someone you trust) serve as your own agent at a {s.name} street address. Otherwise
+        a commercial registered agent charges a yearly fee set by the company, not the state.
+      </p>
+
+      <h2 id="steps">Step-by-step: forming an LLC in {s.name}</h2>
+      <ol class="steps">
+        <li>
+          <h3>Pick a name and check it's available</h3>
+          <p>
+            Search existing business names
+            {s.agency.businessSearchUrl ? <> on the <a href={s.agency.businessSearchUrl} rel="nofollow noopener" target="_blank">{s.agency.name} business search</a></> : <> with the {s.agency.name}</>}.{' '}
+            {llc.nameReservation?.available && llc.nameReservation.fee !== undefined && (
+              <>If you aren't ready to file, you can reserve a name for {usd(llc.nameReservation.fee)}{llc.nameReservation.duration && ` (holds it for ${llc.nameReservation.duration})`}.<Cite refs={cite(llc.nameReservation.src)} /></>
+            )}
+          </p>
+        </li>
+        <li>
+          <h3>Appoint a registered agent</h3>
+          <p>{ra.whoMayServe}<Cite refs={cite(ra.src)} /> {ra.canBeOwnAgent ? `You can be your own registered agent${ra.ownAgentConditions ? ` ${ra.ownAgentConditions}` : ''}.` : 'You cannot act as your own registered agent.'}</p>
+        </li>
+        <li>
+          <h3>File the {f.document}</h3>
+          <p>
+            File {f.methods.map((m) => methodLabel[m].toLowerCase()).join(' or ')} with the {s.agency.name}
+            {s.agency.onlineFilingUrl && <> (online filing: <a href={s.agency.onlineFilingUrl} rel="nofollow noopener" target="_blank">official portal</a>)</>}.
+            The fee is {f.fees.map((x) => `${usd(x.amount)} ${methodLabel[x.method].toLowerCase()}`).join(', ')}.<Cite refs={cite(allFeeSrc)} />
+            {f.formUrl && <>{' '}Paper form: <a href={f.formUrl} rel="nofollow noopener" target="_blank">{f.formId ?? f.document} (official PDF)</a>.</>}
+          </p>
+          {f.processing.length > 0 && (
+            <p>Processing time: {f.processing.map((p) => `${methodLabel[p.method].toLowerCase()}, ${lcFirst(p.time)}`).join('; ')}.<Cite refs={cite(procSrc)} /></p>
+          )}
+          {formationNotes.map((n) => <p>{n.text}<Cite refs={cite(n.src)} /></p>)}
+        </li>
+        <li>
+          <h3>Write an operating agreement</h3>
+          <p>
+            {llc.operatingAgreement.requiredByStatute
+              ? `${s.name} law requires an operating agreement.`
+              : `${s.name} law doesn't require you to file an operating agreement with the state, but having one in writing helps with banks and disputes between members.`}
+            {llc.operatingAgreement.details && ` ${llc.operatingAgreement.details}`}<Cite refs={cite(llc.operatingAgreement.src)} />
+          </p>
+        </li>
+        <li>
+          <h3>Get an EIN from the IRS</h3>
+          <p>
+            An EIN is your LLC's federal tax ID. Banks and payment processors ask for it. The IRS doesn't charge for it.<Cite refs={cite(['irs-ein'])} />{' '}
+            You can apply online if you have {EIN.onlineRequires}.<Cite refs={cite(['irs-ein'])} />{' '}
+            If you don't, for example as an owner living outside the US with no SSN or ITIN, you apply by fax, mail or phone
+            using Form SS-4. By fax the IRS says you'll generally get the EIN {EIN.international.faxTurnaround}.<Cite refs={cite(['irs-ss4'])} />
+          </p>
+        </li>
+        <li>
+          <h3>{primary ? `Calendar your ${primary.name.toLowerCase()}` : 'Keep your records current'}</h3>
+          {primary ? (
+            <p>{primary.dueText}{primary.firstDue && ` ${primary.firstDue}`}<Cite refs={cite(primary.src)} /> Missing it can cost you your LLC's good standing; details below.</p>
+          ) : (
+            <p>{llc.recurringNote?.text} Keep your registered agent and address details current with the state.{llc.recurringNote && <Cite refs={cite(llc.recurringNote.src)} />}</p>
+          )}
+        </li>
+      </ol>
+
+      <h2 id="registered-agent">Registered agent rules in {s.name}</h2>
+      <ul>
+        <li>Physical {s.name} street address required: <strong>{ra.physicalAddressRequired ? 'Yes' : 'No'}</strong>.<Cite refs={cite(ra.src)} /></li>
+        <li>Who can serve: {ra.whoMayServe}<Cite refs={cite(ra.src)} /></li>
+        <li>Can you be your own agent? <strong>{ra.canBeOwnAgent ? 'Yes' : 'No'}</strong>{ra.ownAgentConditions && `, ${ra.ownAgentConditions}`}.<Cite refs={cite(ra.src)} /></li>
+        {raNotes.map((n) => <li>{n.text}<Cite refs={cite(n.src)} /></li>)}
+        {ra.statute && <li>Law: {ra.statute}</li>}
+      </ul>
+
+      <h2 id="ongoing">Annual requirements and deadlines</h2>
+      {llc.recurring.length === 0 && llc.recurringNote && <p>{llc.recurringNote.text}<Cite refs={cite(llc.recurringNote.src)} /></p>}
+      {llc.recurring.map((o) => (
+        <section>
+          <h3>{o.name} ({o.agency})</h3>
+          <ul>
+            <li>Fee: <strong>{feeLabel(o)}</strong>{o.fee.formula && <>. {o.fee.formula}</>}<Cite refs={cite(o.src)} /></li>
+            <li>Due: {o.dueText}<Cite refs={cite(o.src)} /></li>
+            {o.firstDue && <li>First one: {o.firstDue}</li>}
+            {o.howToFile && <li>How to file: {o.howToFile}{o.filingUrl && <> (<a href={o.filingUrl} rel="nofollow noopener" target="_blank">official filing page</a>)</>}</li>}
+            {o.late && <li>Late: {o.late}<Cite refs={cite(o.src)} /></li>}
+            {o.consequence && <li>If you don't file: {o.consequence}<Cite refs={cite(o.src)} /></li>}
+          </ul>
+        </section>
+      ))}
+
+      <h2 id="privacy">Privacy, publication and operating agreement</h2>
+      <ul>
+        <li><strong>Owner privacy:</strong> {llc.privacy.details}<Cite refs={cite(llc.privacy.src)} /></li>
+        <li><strong>Publication:</strong> {llc.publication.details ?? (llc.publication.required ? 'Required.' : `${s.name} has no newspaper publication requirement for new LLCs.`)}<Cite refs={cite(llc.publication.src)} /></li>
+        <li><strong>Operating agreement:</strong> {llc.operatingAgreement.requiredByStatute ? 'Required by statute.' : 'Not filed with the state.'}{llc.operatingAgreement.details && ` ${llc.operatingAgreement.details}`}<Cite refs={cite(llc.operatingAgreement.src)} /></li>
+      </ul>
+
+      {llc.otherFees.length > 0 && (
+        <>
+          <h2 id="other-fees">Other {s.name} LLC filing fees</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Filing</th><th class="num">State fee</th></tr></thead>
+              <tbody>
+                {llc.foreignRegistration && (
+                  <tr><td>{llc.foreignRegistration.document} (out-of-state LLC registering in {s.name}){llc.foreignRegistration.note && <><br /><small>{llc.foreignRegistration.note}</small></>}<Cite refs={cite(llc.foreignRegistration.src)} /></td><td class="num">{usd(llc.foreignRegistration.fee)}</td></tr>
+                )}
+                {llc.otherFees.map((x) => (
+                  <tr><td>{x.item}{x.note && <><br /><small>{x.note}</small></>}<Cite refs={cite(x.src)} /></td><td class="num">{usd(x.amount)}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
+      )}
+
+      {s.changes.length > 0 && (
+        <div class="box note">
+          <strong>Recent changes</strong>
+          <ul>{s.changes.map((c) => <li>{longDate(c.date)}: {c.summary}<Cite refs={cite(c.src)} /></li>)}</ul>
+        </div>
+      )}
+
+      {Notes && (
+        <section>
+          <h2 id="notes">Practical notes</h2>
+          <Notes />
+        </section>
+      )}
+
+      {faq.length > 0 && (
+        <section>
+          <h2 id="faq">{s.name} LLC FAQ</h2>
+          {faq.map((x) => <details><summary>{x.q}</summary><p>{x.a}</p></details>)}
+        </section>
+      )}
+
+      <p class="muted">
+        {s.name} LLC law: <a href={llc.statute.url} rel="nofollow noopener" target="_blank">{llc.statute.citation}</a>.<Cite refs={cite(llc.statute.src)} />
+      </p>
+
+      <SourceList sources={sources} lastVerified={s.lastVerified} stateName={s.name} />
+    </article>
+
+    <aside class="toc" aria-label="On this page">
+      <strong>On this page</strong>
+      <ol>{toc.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}</ol>
+    </aside>
+  </div>
+</Base>

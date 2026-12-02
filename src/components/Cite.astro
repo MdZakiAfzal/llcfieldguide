@@ -1,0 +1,17 @@
+---
+/**
+ * Superscript citation marker, e.g. [1, 4], each number linking to the source list on the page.
+ * Build `refs` with `citer(sources)` from src/lib/cite.ts.
+ */
+import type { CiteRef } from '../lib/cite';
+interface Props {
+  refs: CiteRef[];
+}
+const { refs } = Astro.props;
+---
+
+{refs.length > 0 && (
+  <sup class="cite">[{refs.map((r, i) => (
+    <>{i > 0 && ', '}<a href={`#src-${r.id}`} title={r.title} aria-label={`Source ${r.n}: ${r.title}`}>{r.n}</a></>
+  ))}]</sup>
+)}

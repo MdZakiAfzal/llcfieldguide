@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config/site';
+---
+
+<Base title="Affiliate disclosure" description={`How ${SITE.name} makes money and how that does and doesn't affect what we publish.`}>
+  <article class="prose">
+    <h1>Affiliate disclosure</h1>
+    <p>
+      {SITE.name} is free to read. We pay for it through affiliate commissions: when you click certain links (for
+      example, to a business formation or registered agent service) and buy something, the company may pay us a
+      commission. You don't pay more because of it.
+    </p>
+    <h2>What this does not affect</h2>
+    <ul>
+      <li><strong>Official data.</strong> State fees, forms, deadlines and rules come only from government sources and are shown the same whether or not we earn anything.</li>
+      <li><strong>Comparison data.</strong> Provider prices and features come from each provider's public pricing page, with the date we checked it. We include providers we don't earn from when they're relevant.</li>
+      <li><strong>Your options.</strong> Where you can file directly with the state yourself, we say so and show you how.</li>
+    </ul>
+    <h2>How to spot affiliate links</h2>
+    <p>
+      Affiliate links go through a <code>/go/</code> address on this site and are marked as sponsored. Pages that
+      contain them say so near the top.
+    </p>
+    <h2>Current affiliate relationships</h2>
+    <p>We'll list every program we take part in here. As of this page's last update, there are none.</p>
+  </article>
+</Base>

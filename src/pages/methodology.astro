@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config/site';
+---
+
+<Base title="How we verify fees, forms and deadlines" description={`How ${SITE.name} sources, cites and re-checks every state fee, form name and deadline.`}>
+  <article class="prose">
+    <h1>How we verify our data</h1>
+    <p>
+      Fees and deadlines for LLCs are easy to get wrong. States change them, and many websites copy each other's
+      numbers. Here is exactly how we keep ours accurate.
+    </p>
+
+    <h2>1. Official sources only</h2>
+    <p>
+      Every state fee, form name, deadline and rule comes from an official government source: the state's Secretary
+      of State (or equivalent business filing office), its revenue department, the state's published statutes, or the
+      IRS for federal steps. We don't use formation-company blogs, forums or other guides as sources.
+    </p>
+
+    <h2>2. Cited where it's stated</h2>
+    <p>
+      Each fact carries a numbered citation that jumps to the source list at the bottom of the page. The list shows the
+      exact official page or document and the date we accessed it.
+    </p>
+
+    <h2>3. One dataset, checked automatically</h2>
+    <p>
+      All state facts live in a single structured dataset. Our build process rejects the dataset if any required fact
+      is missing or if a citation doesn't point to a listed source. A state only gets pages once every fact has been
+      checked against its source.
+    </p>
+
+    <h2>4. Dated and re-checked</h2>
+    <p>
+      Every state page shows when it was last verified. After {SITE.staleAfterDays} days the page automatically shows
+      "Re-verification due" until we check it again. We re-check states that change fees at the start of the year or
+      fiscal year first.
+    </p>
+
+    <h2>5. What we don't do</h2>
+    <ul>
+      <li>We don't invent reviews, ratings, testimonials or personal experiences.</li>
+      <li>We don't let affiliate relationships change official fees, rules or our comparison data. See our <a href="/disclosure/">affiliate disclosure</a>.</li>
+      <li>We don't give legal or tax advice. See our <a href="/disclaimer/">disclaimer</a>.</li>
+    </ul>
+
+    <h2>Found an error?</h2>
+    <p>Tell us via the <a href="/about/#contact">contact details on our About page</a>. We re-verify reported facts against the official source and update the page and its verification date.</p>
+  </article>
+</Base>

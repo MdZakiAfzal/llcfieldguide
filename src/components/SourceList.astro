@@ -1,0 +1,34 @@
+---
+import type { Source } from '../content.config';
+import { longDate } from '../lib/format';
+
+interface Props {
+  sources: Source[];
+  lastVerified: string;
+  stateName: string;
+}
+const { sources, lastVerified, stateName } = Astro.props;
+---
+
+<section aria-labelledby="sources">
+  <h2 id="sources">Sources and verification</h2>
+  <p class="muted">
+    Every fee, form name and deadline on this page comes from an official government source listed below: the
+    {stateName} state agencies and statutes, and the IRS for federal steps.
+    We last checked them on <strong>{longDate(lastVerified)}</strong>. States change fees without much notice, so open
+    the official page before you file. Found something out of date? <a href="/about/#contact">Tell us</a> and we'll
+    re-verify it.
+  </p>
+  <ol class="sources">
+    {
+      sources.map((s) => (
+        <li id={`src-${s.id}`}>
+          <a href={s.url} rel="nofollow noopener" target="_blank">
+            {s.title}
+          </a>{' '}
+          — {s.publisher}. Accessed {longDate(s.accessed)}.
+        </li>
+      ))
+    }
+  </ol>
+</section>

@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLC Field Guide: pick a look</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Instrument+Serif&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font: 16px/1.5 Inter, system-ui, sans-serif; background: #e9e9e6; color: #1b1b1b; padding: 40px 24px 80px; }
+  .board { max-width: 1280px; margin: 0 auto; }
+  .board > header h1 { font: 800 34px/1.1 'Bricolage Grotesque', sans-serif; letter-spacing: -.02em; }
+  .board > header p { color: #555; margin-top: 8px; max-width: 70ch; }
+
+  /* ---------- per-direction tokens ---------- */
+  .A { --bg:#F7F3EA; --bg2:#EFE8D9; --ink:#17241F; --ink2:#55625C; --line:#DDD4C2; --brand:#123F34; --brand2:#1E6B57; --accent:#F2B33D; --accentInk:#17241F; --hero:#0F3A30; --heroInk:#F7F3EA; --heroInk2:#BFD3C9; --tile:#1B4D40; --tileInk:#9FBFB3;
+        --head: 'Fraunces', Georgia, serif; --headW: 700; --track: -.02em; }
+  .B { --bg:#FFFFFF; --bg2:#F1F4FB; --ink:#0B1530; --ink2:#556080; --line:#DFE4F0; --brand:#2F54EB; --brand2:#1D3BC2; --accent:#C6F35E; --accentInk:#0B1530; --hero:#0B1530; --heroInk:#FFFFFF; --heroInk2:#AAB6D6; --tile:#18264A; --tileInk:#7F8DB5;
+        --head: 'Bricolage Grotesque', system-ui, sans-serif; --headW: 800; --track: -.03em; }
+  .C { --bg:#FBFAF6; --bg2:#F1EDE4; --ink:#141414; --ink2:#5E5A53; --line:#E3DED3; --brand:#141414; --brand2:#C7381F; --accent:#E2492F; --accentInk:#FFFFFF; --hero:#141414; --heroInk:#FBFAF6; --heroInk2:#B9B3A8; --tile:#2A2A2A; --tileInk:#8A857C;
+        --head: 'Instrument Serif', Georgia, serif; --headW: 400; --track: -.01em; }
+
+  section.dir { margin-top: 48px; background: #fff; border-radius: 20px; padding: 28px; box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 30px rgba(0,0,0,.06); }
+  .dir-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+  .dir-letter { font: 800 15px/1 Inter; background: #1b1b1b; color: #fff; border-radius: 999px; padding: 6px 11px; }
+  .dir-head h2 { font: 800 26px/1.1 'Bricolage Grotesque'; letter-spacing: -.02em; }
+  .dir-head .rec { font: 600 12px/1 Inter; text-transform: uppercase; letter-spacing: .06em; color: #0b7a4b; background: #e3f5ec; padding: 6px 9px; border-radius: 6px; }
+  .dir-head p { flex-basis: 100%; color: #555; margin-top: 4px; }
+  .grid { display: grid; grid-template-columns: 360px 1fr; gap: 28px; margin-top: 22px; }
+  @media (max-width: 1000px) { .grid { grid-template-columns: 1fr; } }
+
+  .panel { border: 1px solid #e6e6e1; border-radius: 14px; padding: 18px; }
+  .panel + .panel { margin-top: 14px; }
+  .label { font: 600 11px/1 Inter; text-transform: uppercase; letter-spacing: .08em; color: #888; margin-bottom: 12px; }
+  .logo-row { display: flex; align-items: center; gap: 10px; padding: 16px; border-radius: 10px; }
+  .logo-row + .logo-row { margin-top: 10px; }
+  .logo-row.light { background: var(--bg); }
+  .logo-row.dark { background: var(--hero); }
+  .wordmark { font-family: var(--head); font-weight: var(--headW); letter-spacing: var(--track); font-size: 24px; color: var(--ink); line-height: 1; display: flex; align-items: center; gap: 8px; }
+  .dark .wordmark { color: var(--heroInk); }
+  .C .wordmark { font-size: 28px; }
+  .wordmark .tag { font: 700 10px/1 Inter; letter-spacing: .08em; padding: 4px 5px; border-radius: 4px; background: var(--accent); color: var(--accentInk); }
+  .favs { display: flex; align-items: end; gap: 14px; margin-top: 14px; }
+  .favs span { font-size: 12px; color: #888; }
+  .swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .sw { border-radius: 8px; height: 54px; display: flex; align-items: end; padding: 6px; font: 500 10px/1 Inter; border: 1px solid rgba(0,0,0,.06); }
+  .sw.dk { color: #fff; }
+  .type-sample .h { font-family: var(--head); font-weight: var(--headW); letter-spacing: var(--track); font-size: 30px; line-height: 1.05; color: #1b1b1b; }
+  .C .type-sample .h { font-size: 36px; }
+  .type-sample p { font-size: 14px; color: #555; margin-top: 6px; }
+
+  /* ---------- mock page ---------- */
+  .mock { border-radius: 14px; overflow: hidden; border: 1px solid #ddd; background: var(--bg); color: var(--ink); }
+  .chrome { background: #ececec; padding: 9px 12px; display: flex; gap: 6px; align-items: center; }
+  .chrome i { width: 10px; height: 10px; border-radius: 50%; background: #cfcfcf; display: block; }
+  .chrome .url { margin-left: 12px; font-size: 12px; color: #666; background: #fff; border-radius: 6px; padding: 3px 10px; flex: 1; max-width: 320px; }
+  .m-nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 28px; background: var(--hero); }
+  .m-nav .wordmark { font-size: 19px; color: var(--heroInk); }
+  .C .m-nav .wordmark { font-size: 22px; }
+  .m-nav nav { display: flex; gap: 20px; font-size: 13px; color: var(--heroInk2); align-items: center; }
+  .m-nav nav b { background: var(--accent); color: var(--accentInk); padding: 7px 12px; border-radius: 8px; font-weight: 600; }
+  .C .m-nav nav b { border-radius: 999px; }
+  .m-hero { background: var(--hero); color: var(--heroInk); padding: 34px 28px 30px; display: grid; grid-template-columns: 1.05fr 1fr; gap: 28px; align-items: center; }
+  .m-hero h3 { font-family: var(--head); font-weight: var(--headW); letter-spacing: var(--track); font-size: 38px; line-height: 1.04; }
+  .C .m-hero h3 { font-size: 46px; line-height: .98; }
+  .m-hero h3 em { font-style: normal; background: linear-gradient(transparent 62%, color-mix(in srgb, var(--accent) 70%, transparent) 62%); padding: 0 2px; }
+  .B .m-hero h3 em { background: none; color: var(--accent); }
+  .C .m-hero h3 em { font-style: italic; background: none; color: var(--accent); }
+  .m-hero p { color: var(--heroInk2); font-size: 14px; margin-top: 12px; max-width: 44ch; }
+  .search { margin-top: 18px; display: flex; background: #fff; border-radius: 10px; padding: 5px; max-width: 400px; }
+  .C .search { border-radius: 999px; }
+  .search span { flex: 1; padding: 8px 10px; font-size: 14px; color: #888; }
+  .search b { background: var(--accent); color: var(--accentInk); border-radius: 7px; padding: 8px 14px; font-size: 14px; font-weight: 600; }
+  .B .search b { background: var(--brand); color: #fff; }
+  .C .search b { border-radius: 999px; }
+  .trust { display: flex; gap: 16px; margin-top: 16px; font-size: 12px; color: var(--heroInk2); flex-wrap: wrap; }
+  .trust span::before { content: '✓ '; color: var(--accent); font-weight: 700; }
+  .tiles { display: grid; grid-template-columns: repeat(11, 1fr); gap: 4px; }
+  .tiles div { aspect-ratio: 1; border-radius: 5px; background: var(--tile); color: var(--tileInk); font: 600 9px/1 Inter; display: flex; align-items: center; justify-content: center; }
+  .C .tiles div { border-radius: 2px; }
+  .tiles div.on { background: var(--accent); color: var(--accentInk); }
+  .tiles div.blank { background: transparent; }
+  .legend { display: flex; gap: 14px; margin-top: 10px; font-size: 11px; color: var(--heroInk2); }
+  .legend i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+  .m-body { padding: 26px 28px 30px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+  .C .card { border-radius: 4px; background: var(--bg); }
+  .card .st { font-family: var(--head); font-weight: var(--headW); letter-spacing: var(--track); font-size: 20px; }
+  .C .card .st { font-size: 24px; }
+  .card .badge { display: inline-block; font: 600 10px/1 Inter; text-transform: uppercase; letter-spacing: .06em; color: var(--brand2); background: var(--bg2); padding: 4px 6px; border-radius: 4px; margin-top: 6px; }
+  .B .card .badge { color: #0B1530; background: var(--accent); }
+  .card dl { display: grid; grid-template-columns: 1fr auto; gap: 6px 10px; margin-top: 12px; font-size: 13px; }
+  .card dt { color: var(--ink2); }
+  .card dd { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .cite { font-size: 10px; vertical-align: super; color: var(--brand2); font-weight: 600; margin-left: 2px; }
+  .B .cite { color: var(--brand); }
+  .card a { display: inline-block; margin-top: 12px; font-size: 13px; font-weight: 600; color: var(--brand2); }
+  .B .card a { color: var(--brand); }
+  .why { margin-top: 14px; font-size: 14px; color: #444; }
+  .why b { color: #1b1b1b; }
+  footer.note { margin-top: 40px; color: #666; font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="board">
+  <header>
+    <h1>LLC Field Guide: pick a look</h1>
+    <p>Three complete directions. Each one changes the logo, colours, fonts and page style. You can also mix them, e.g. "logo from A, colours from B". The mock shows the new home page: a dark hero with state search, a 50-state tile map (verified states lit up), and state cards with cited numbers.</p>
+  </header>
+
+  <!-- ===================== A ===================== -->
+  <section class="dir A">
+    <div class="dir-head">
+      <span class="dir-letter">A</span><h2>Trailhead</h2><span class="rec">My pick</span>
+      <p>Field-guide feel: deep forest green, marigold, warm paper. Trustworthy like a park ranger's handbook, and no competitor looks like this. Logo: a compass whose needle is a check mark ("we checked the route").</p>
+    </div>
+    <div class="grid">
+      <div>
+        <div class="panel">
+          <div class="label">Logo</div>
+          <div class="logo-row light"><span class="mark" data-mark="A" data-size="40"></span><span class="wordmark">LLC Field Guide</span></div>
+          <div class="logo-row dark"><span class="mark" data-mark="A" data-size="40"></span><span class="wordmark">LLC Field Guide</span></div>
+          <div class="favs"><span class="mark" data-mark="A" data-size="32"></span><span class="mark" data-mark="A" data-size="20"></span><span class="mark" data-mark="A" data-size="16"></span><span>favicon sizes</span></div>
+        </div>
+        <div class="panel">
+          <div class="label">Colours</div>
+          <div class="swatches">
+            <div class="sw dk" style="background:#123F34">Forest #123F34</div>
+            <div class="sw" style="background:#F2B33D">Marigold #F2B33D</div>
+            <div class="sw" style="background:#F7F3EA">Paper #F7F3EA</div>
+            <div class="sw dk" style="background:#17241F">Ink #17241F</div>
+          </div>
+        </div>
+        <div class="panel type-sample">
+          <div class="label">Fonts</div>
+          <div class="h">Form your LLC, the right way</div>
+          <p>Headings: Fraunces (warm, bookish serif). Body: Inter.</p>
+        </div>
+      </div>
+      <div class="mock"><div class="chrome"><i></i><i></i><i></i><span class="url">llcfieldguide.me</span></div><div class="mock-inner"></div></div>
+    </div>
+  </section>
+
+  <!-- ===================== B ===================== -->
+  <section class="dir B">
+    <div class="dir-head">
+      <span class="dir-letter">B</span><h2>Night Map</h2>
+      <p>Modern fintech feel (think Ramp or Mercury): midnight navy, electric blue, lime highlighter. Sharp and young, and it appeals to tech founders and non-residents. Logo: a folded map with a lime check.</p>
+    </div>
+    <div class="grid">
+      <div>
+        <div class="panel">
+          <div class="label">Logo</div>
+          <div class="logo-row light"><span class="mark" data-mark="B" data-size="40"></span><span class="wordmark">LLC Field Guide</span></div>
+          <div class="logo-row dark"><span class="mark" data-mark="B" data-size="40"></span><span class="wordmark">LLC Field Guide</span></div>
+          <div class="favs"><span class="mark" data-mark="B" data-size="32"></span><span class="mark" data-mark="B" data-size="20"></span><span class="mark" data-mark="B" data-size="16"></span><span>favicon sizes</span></div>
+        </div>
+        <div class="panel">
+          <div class="label">Colours</div>
+          <div class="swatches">
+            <div class="sw dk" style="background:#0B1530">Midnight #0B1530</div>
+            <div class="sw dk" style="background:#2F54EB">Electric #2F54EB</div>
+            <div class="sw" style="background:#C6F35E">Lime #C6F35E</div>
+            <div class="sw" style="background:#F1F4FB">Mist #F1F4FB</div>
+          </div>
+        </div>
+        <div class="panel type-sample">
+          <div class="label">Fonts</div>
+          <div class="h">Form your LLC, the right way</div>
+          <p>Headings: Bricolage Grotesque (bold, modern). Body: Inter.</p>
+        </div>
+      </div>
+      <div class="mock"><div class="chrome"><i></i><i></i><i></i><span class="url">llcfieldguide.me</span></div><div class="mock-inner"></div></div>
+    </div>
+  </section>
+
+  <!-- ===================== C ===================== -->
+  <section class="dir C">
+    <div class="dir-head">
+      <span class="dir-letter">C</span><h2>Editorial</h2>
+      <p>Premium magazine feel (think Wirecutter or Stripe Press): black ink, warm white, a red-pen accent, big elegant serif. Feels like serious journalism. Logo: a bookmark with a north star.</p>
+    </div>
+    <div class="grid">
+      <div>
+        <div class="panel">
+          <div class="label">Logo</div>
+          <div class="logo-row light"><span class="mark" data-mark="C" data-size="40"></span><span class="wordmark">LLC Field Guide</span></div>
+          <div class="logo-row dark"><span class="mark" data-mark="C" data-size="40"></span><span class="wordmark">LLC Field Guide</span></div>
+          <div class="favs"><span class="mark" data-mark="C" data-size="32"></span><span class="mark" data-mark="C" data-size="20"></span><span class="mark" data-mark="C" data-size="16"></span><span>favicon sizes</span></div>
+        </div>
+        <div class="panel">
+          <div class="label">Colours</div>
+          <div class="swatches">
+            <div class="sw dk" style="background:#141414">Ink #141414</div>
+            <div class="sw dk" style="background:#E2492F">Red pen #E2492F</div>
+            <div class="sw" style="background:#FBFAF6">Warm white #FBFAF6</div>
+            <div class="sw" style="background:#F1EDE4">Sand #F1EDE4</div>
+          </div>
+        </div>
+        <div class="panel type-sample">
+          <div class="label">Fonts</div>
+          <div class="h">Form your LLC, the right way</div>
+          <p>Headings: Instrument Serif (elegant, high-contrast). Body: Inter.</p>
+        </div>
+      </div>
+      <div class="mock"><div class="chrome"><i></i><i></i><i></i><span class="url">llcfieldguide.me</span></div><div class="mock-inner"></div></div>
+    </div>
+  </section>
+
+  <footer class="note">Numbers in the mock cards are the real verified figures from the site's data (Wyoming, Delaware, New Mexico). Fonts are free (Open Font License) and will be self-hosted on the real site.</footer>
+</div>
+
+<template id="mock">
+  <div class="m-nav"><span class="wordmark"><span class="mark" data-size="26"></span>LLC Field Guide</span><nav><span>States</span><span>Non-resident</span><span>Tools</span><span>How we verify</span><b>Compare states</b></nav></div>
+  <div class="m-hero">
+    <div>
+      <h3>Form your LLC in any state, with the <em>official</em> numbers.</h3>
+      <p>Fees, deadlines and rules for every state, each one cited to the state's own website and re-checked on a schedule.</p>
+      <div class="search"><span>Which state? e.g. Wyoming</span><b>Show me</b></div>
+      <div class="trust"><span>Cited to official sources</span><span>Dated checks</span><span>No paid rankings</span></div>
+    </div>
+    <div><div class="tiles"></div><div class="legend"><span><i style="background:var(--accent)"></i>Verified guide</span><span><i style="background:var(--tile)"></i>Coming soon</span></div></div>
+  </div>
+  <div class="m-body">
+    <div class="card"><div class="st">Wyoming</div><span class="badge">Verified Dec 2, 2026</span>
+      <dl><dt>Formation fee</dt><dd>$100<span class="cite">[1]</span></dd><dt>Yearly minimum</dt><dd>$60<span class="cite">[2]</span></dd><dt>Due</dt><dd>Anniversary month</dd></dl><a>Read the guide →</a></div>
+    <div class="card"><div class="st">Delaware</div><span class="badge">Verified Dec 2, 2026</span>
+      <dl><dt>Formation fee</dt><dd>$110<span class="cite">[1]</span></dd><dt>Annual tax</dt><dd>$400<span class="cite">[3]</span></dd><dt>Due</dt><dd>June 1</dd></dl><a>Read the guide →</a></div>
+    <div class="card"><div class="st">New Mexico</div><span class="badge">Verified Dec 2, 2026</span>
+      <dl><dt>Formation fee</dt><dd>$50<span class="cite">[1]</span></dd><dt>Annual report</dt><dd>None<span class="cite">[2]</span></dd><dt>Filing</dt><dd>Online only</dd></dl><a>Read the guide →</a></div>
+  </div>
+</template>
+
+<script>
+  const MARKS = {
+    // A: compass ring with cardinal ticks; the needle is a check mark
+    A: `<svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#123F34"/>
+         <circle cx="20" cy="20" r="12.5" fill="none" stroke="#F7F3EA" stroke-width="2"/>
+         <path d="M20 5.5v3.2M20 31.3v3.2M5.5 20h3.2M31.3 20h3.2" stroke="#F7F3EA" stroke-width="2" stroke-linecap="round"/>
+         <path d="M13.6 20.4l4.4 4.4 9.2-11" fill="none" stroke="#F2B33D" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    // B: three-panel folded map with a lime check across it
+    B: `<svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#2F54EB"/>
+         <path d="M8 11.5l8-3v22l-8 3z" fill="#fff" opacity=".95"/>
+         <path d="M16 8.5l8 3v22l-8-3z" fill="#fff" opacity=".7"/>
+         <path d="M24 11.5l8-3v22l-8 3z" fill="#fff" opacity=".95"/>
+         <path d="M12.5 21l5 5 10-12" fill="none" stroke="#0B1530" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+         <path d="M12.5 21l5 5 10-12" fill="none" stroke="#C6F35E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    // C: bookmark ribbon with a four-point north star
+    C: `<svg viewBox="0 0 40 40"><rect width="40" height="40" rx="9" fill="#141414"/>
+         <path d="M12 6h16v28l-8-6.2-8 6.2z" fill="#E2492F"/>
+         <path d="M20 10.5l1.7 4.8 4.8 1.7-4.8 1.7-1.7 4.8-1.7-4.8-4.8-1.7 4.8-1.7z" fill="#FBFAF6"/></svg>`,
+  };
+  const TILES = [['AK',0,0],['ME',0,10],['VT',1,9],['NH',1,10],
+    ['WA',2,0],['ID',2,1],['MT',2,2],['ND',2,3],['MN',2,4],['IL',2,5],['WI',2,6],['MI',2,7],['NY',2,8],['RI',2,9],['MA',2,10],
+    ['OR',3,0],['NV',3,1],['WY',3,2],['SD',3,3],['IA',3,4],['IN',3,5],['OH',3,6],['PA',3,7],['NJ',3,8],['CT',3,9],
+    ['CA',4,0],['UT',4,1],['CO',4,2],['NE',4,3],['MO',4,4],['KY',4,5],['WV',4,6],['VA',4,7],['MD',4,8],['DE',4,9],
+    ['AZ',5,1],['NM',5,2],['KS',5,3],['AR',5,4],['TN',5,5],['NC',5,6],['SC',5,7],['DC',5,8],
+    ['OK',6,3],['LA',6,4],['MS',6,5],['AL',6,6],['GA',6,7],['HI',7,0],['TX',7,3],['FL',7,8]];
+  const ON = new Set(['WY','DE','NM']);
+
+  document.querySelectorAll('section.dir').forEach((sec) => {
+    const letter = [...sec.classList].find((c) => MARKS[c]);
+    sec.querySelector('.mock-inner').appendChild(document.getElementById('mock').content.cloneNode(true));
+    sec.querySelectorAll('.mark').forEach((m) => {
+      const s = m.dataset.size || 40;
+      m.innerHTML = MARKS[m.dataset.mark || letter];
+      const svg = m.firstElementChild; svg.setAttribute('width', s); svg.setAttribute('height', s);
+      m.style.display = 'inline-flex';
+    });
+    const grid = sec.querySelector('.tiles');
+    const cells = Array.from({ length: 8 * 11 }, () => { const d = document.createElement('div'); d.className = 'blank'; return d; });
+    TILES.forEach(([ab, r, c]) => { const d = cells[r * 11 + c]; d.className = ON.has(ab) ? 'on' : ''; d.textContent = ab; });
+    cells.forEach((d) => grid.appendChild(d));
+  });
+</script>
+</body>
+</html>

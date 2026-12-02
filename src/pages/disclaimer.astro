@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config/site';
+---
+
+<Base title="Not legal or tax advice" description={`${SITE.name} publishes general information, not legal or tax advice.`}>
+  <article class="prose">
+    <h1>Not legal or tax advice</h1>
+    <p>
+      {SITE.name} publishes general information about forming and maintaining US business entities. We are not a law
+      firm, an accounting firm or a government agency, and nothing on this site is legal, tax or financial advice.
+      Reading this site doesn't create an attorney-client or accountant-client relationship.
+    </p>
+    <p>
+      Fees, forms and deadlines change. We cite official sources and date every check, but always confirm with the
+      official agency before filing. For decisions that depend on your situation (tax classification, foreign-owner
+      reporting, multi-state operations), talk to a licensed attorney or tax professional.
+    </p>
+  </article>
+</Base>

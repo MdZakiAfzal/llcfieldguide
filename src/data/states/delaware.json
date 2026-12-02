@@ -1,0 +1,391 @@
+{
+  "slug": "delaware",
+  "name": "Delaware",
+  "abbr": "DE",
+  "status": "verified",
+  "lastVerified": "2026-12-02",
+  "sources": [
+    {
+      "id": "de-fee-schedule",
+      "title": "Division of Corporations Fee Schedule (revised August 1, 2026)",
+      "publisher": "Delaware Division of Corporations",
+      "url": "https://corpfiles.delaware.gov/Fee_Schedule/AugustFee2026.pdf",
+      "accessed": "2026-12-02",
+      "kind": "fee-schedule"
+    },
+    {
+      "id": "de-formation-form",
+      "title": "Certificate of Formation of Limited Liability Company (form)",
+      "publisher": "Delaware Division of Corporations",
+      "url": "https://corpfiles.delaware.gov/LLC_Forms/LLC%20Formation.pdf",
+      "accessed": "2026-12-02",
+      "kind": "form"
+    },
+    {
+      "id": "de-how-to-form",
+      "title": "How to Form a New Business Entity",
+      "publisher": "Delaware Division of Corporations",
+      "url": "https://corp.delaware.gov/howtoform/",
+      "accessed": "2026-12-02",
+      "kind": "agency-page"
+    },
+    {
+      "id": "de-faq",
+      "title": "Frequently Asked Questions",
+      "publisher": "Delaware Division of Corporations",
+      "url": "https://corp.delaware.gov/faqs/",
+      "accessed": "2026-12-02",
+      "kind": "faq"
+    },
+    {
+      "id": "de-expedited",
+      "title": "Expedited Services",
+      "publisher": "Delaware Division of Corporations",
+      "url": "https://corp.delaware.gov/expserv/",
+      "accessed": "2026-12-02",
+      "kind": "agency-page"
+    },
+    {
+      "id": "de-efiling",
+      "title": "Electronic Filing and Certificate Request Service",
+      "publisher": "Delaware Division of Corporations",
+      "url": "https://icis.corp.delaware.gov/ecorp2/services/e-filing",
+      "accessed": "2026-12-02",
+      "kind": "agency-page"
+    },
+    {
+      "id": "de-tax-instructions",
+      "title": "LLC/LP/GP Franchise Tax Instructions",
+      "publisher": "Delaware Division of Corporations",
+      "url": "https://corp.delaware.gov/alt-entitytaxinstructions/",
+      "accessed": "2026-12-02",
+      "kind": "instructions"
+    },
+    {
+      "id": "de-foreign-form",
+      "title": "Certificate of Registration of Foreign Limited Liability Company (form)",
+      "publisher": "Delaware Division of Corporations",
+      "url": "https://corpfiles.delaware.gov/LLC_Forms/Foreign%20LLC.pdf",
+      "accessed": "2026-12-02",
+      "kind": "form"
+    },
+    {
+      "id": "de-onestop-tradenames",
+      "title": "Register a Trade Name",
+      "publisher": "Delaware One Stop (Delaware Division of Revenue)",
+      "url": "https://onestop.delaware.gov/operate_tradenames",
+      "accessed": "2026-12-02",
+      "kind": "agency-page"
+    },
+    {
+      "id": "de-hb400",
+      "title": "House Bill 400 (2026), as enacted",
+      "publisher": "Delaware General Assembly (posted by the Division of Corporations)",
+      "url": "https://corpfiles.delaware.gov/2026_Legislation/House_Bill_400.pdf",
+      "accessed": "2026-12-02",
+      "kind": "statute"
+    },
+    {
+      "id": "de-code-ch18",
+      "title": "6 Del. C. Chapter 18, Limited Liability Company Act",
+      "publisher": "Delaware General Assembly",
+      "url": "https://delcode.delaware.gov/title6/c018/index.html",
+      "accessed": "2026-12-02",
+      "kind": "statute"
+    },
+    {
+      "id": "de-code-sc01",
+      "title": "6 Del. C. Chapter 18, Subchapter I (General Provisions, incl. § 18-101 and § 18-104)",
+      "publisher": "Delaware General Assembly",
+      "url": "https://delcode.delaware.gov/title6/c018/sc01/index.html",
+      "accessed": "2026-12-02",
+      "kind": "statute"
+    },
+    {
+      "id": "de-code-sc02",
+      "title": "6 Del. C. Chapter 18, Subchapter II (Formation; Certificate of Formation, § 18-201)",
+      "publisher": "Delaware General Assembly",
+      "url": "https://delcode.delaware.gov/title6/c018/sc02/index.html",
+      "accessed": "2026-12-02",
+      "kind": "statute"
+    },
+    {
+      "id": "de-code-sc11",
+      "title": "6 Del. C. Chapter 18, Subchapter XI (Miscellaneous, incl. annual tax § 18-1107 and cancellation § 18-1108)",
+      "publisher": "Delaware General Assembly",
+      "url": "https://delcode.delaware.gov/title6/c018/sc11/index.html",
+      "accessed": "2026-12-02",
+      "kind": "statute"
+    }
+  ],
+  "agency": {
+    "name": "Delaware Division of Corporations",
+    "url": "https://corp.delaware.gov/",
+    "onlineFilingUrl": "https://icis.corp.delaware.gov/ecorp2/services/e-filing",
+    "businessSearchUrl": "https://icis.corp.delaware.gov/Ecorp/EntitySearch/NameSearch.aspx",
+    "src": [
+      "de-how-to-form",
+      "de-efiling"
+    ]
+  },
+  "llc": {
+    "statute": {
+      "citation": "Delaware Limited Liability Company Act, 6 Del. C. Chapter 18",
+      "url": "https://delcode.delaware.gov/title6/c018/index.html",
+      "src": [
+        "de-code-ch18"
+      ]
+    },
+    "formation": {
+      "document": "Certificate of Formation",
+      "formUrl": "https://corpfiles.delaware.gov/LLC_Forms/LLC%20Formation.pdf",
+      "methods": [
+        "online",
+        "mail"
+      ],
+      "fees": [
+        {
+          "method": "online",
+          "amount": 110,
+          "note": "Upload the completed form through the Division's document filing service",
+          "src": [
+            "de-fee-schedule",
+            "de-efiling"
+          ]
+        },
+        {
+          "method": "mail",
+          "amount": 110,
+          "src": [
+            "de-fee-schedule",
+            "de-how-to-form"
+          ]
+        }
+      ],
+      "processing": [],
+      "expedite": [
+        {
+          "label": "24-hour service",
+          "amount": 50,
+          "time": "Completed the next business day; must be received by 7:00 p.m. Eastern",
+          "src": [
+            "de-fee-schedule",
+            "de-expedited"
+          ]
+        },
+        {
+          "label": "Same-day service",
+          "amount": 100,
+          "time": "Must be received before 2:00 p.m. Eastern",
+          "src": [
+            "de-fee-schedule",
+            "de-expedited"
+          ]
+        },
+        {
+          "label": "2-hour service",
+          "amount": 500,
+          "time": "Processed within two hours; must be received by 7:00 p.m. Eastern",
+          "src": [
+            "de-fee-schedule",
+            "de-expedited"
+          ]
+        },
+        {
+          "label": "1-hour service",
+          "amount": 1000,
+          "time": "Processed within one hour; must be received by 9:00 p.m. Eastern",
+          "src": [
+            "de-fee-schedule",
+            "de-expedited"
+          ]
+        }
+      ],
+      "notes": [
+        {
+          "text": "Delaware's online service isn't a fill-in form. You complete the PDF Certificate of Formation and upload it, or mail it with a cover sheet.",
+          "src": [
+            "de-how-to-form",
+            "de-efiling"
+          ]
+        },
+        {
+          "text": "The Division doesn't publish a standard processing time. It says regular (non-expedited) work depends on how much it has received.",
+          "src": [
+            "de-faq"
+          ]
+        },
+        {
+          "text": "In-person visits to the Division are by appointment only.",
+          "src": [
+            "de-faq"
+          ]
+        }
+      ],
+      "src": [
+        "de-formation-form",
+        "de-how-to-form"
+      ]
+    },
+    "nameReservation": {
+      "available": true,
+      "fee": 75,
+      "duration": "120 days",
+      "src": [
+        "de-how-to-form"
+      ]
+    },
+    "registeredAgent": {
+      "physicalAddressRequired": true,
+      "whoMayServe": "Your registered agent must have a physical street address in Delaware. Under the LLC Act it can be the LLC itself, an individual who lives in Delaware, or a business entity formed in or authorized to do business in Delaware.",
+      "canBeOwnAgent": true,
+      "ownAgentConditions": "if you live in Delaware",
+      "notes": [
+        {
+          "text": "The LLC itself can act as its registered agent, but it still needs a registered office at a physical Delaware street address.",
+          "src": [
+            "de-code-sc01",
+            "de-how-to-form"
+          ]
+        },
+        {
+          "text": "The Division of Corporations publishes a list of Delaware registered agents.",
+          "src": [
+            "de-how-to-form"
+          ]
+        }
+      ],
+      "statute": "6 Del. C. § 18-104",
+      "src": [
+        "de-how-to-form",
+        "de-code-sc01"
+      ]
+    },
+    "recurring": [
+      {
+        "id": "annual-tax",
+        "name": "Annual LLC Tax",
+        "agency": "Delaware Division of Corporations",
+        "frequency": "annual",
+        "fee": {
+          "amount": 400,
+          "basis": "flat"
+        },
+        "due": {
+          "type": "fixed",
+          "month": 6,
+          "day": 1
+        },
+        "dueText": "Due on or before June 1 each year, for the previous calendar year. Delaware LLCs don't file an annual report; they only pay this tax.",
+        "howToFile": "Pay online through the Division of Corporations by ACH or credit card.",
+        "filingUrl": "https://corp.delaware.gov/alt-entitytaxinstructions/",
+        "late": "$200 penalty, plus interest of 1.5% per month on the tax and penalty.",
+        "consequence": "The LLC stops being in good standing. If the tax goes unpaid for 3 years from its due date, the LLC's certificate of formation is cancelled.",
+        "src": [
+          "de-tax-instructions",
+          "de-code-sc11"
+        ]
+      }
+    ],
+    "privacy": {
+      "membersListedInFormation": false,
+      "details": "The Certificate of Formation only needs the LLC's name and its registered office and agent. Delaware says LLCs and other alternative entities aren't required to list members or managers.",
+      "src": [
+        "de-faq",
+        "de-code-sc02"
+      ]
+    },
+    "publication": {
+      "required": false,
+      "details": "Delaware's LLC Act doesn't require new LLCs to publish a notice in a newspaper.",
+      "src": [
+        "de-code-sc02",
+        "de-how-to-form"
+      ]
+    },
+    "operatingAgreement": {
+      "requiredByStatute": true,
+      "details": "The LLC Act says an LLC agreement must be entered into or otherwise exist, but it can be written, oral or implied. It's kept by the LLC and never filed with the Division of Corporations.",
+      "src": [
+        "de-code-sc01",
+        "de-code-sc02",
+        "de-faq"
+      ]
+    },
+    "foreignRegistration": {
+      "document": "Certificate of Registration of Foreign Limited Liability Company",
+      "fee": 200,
+      "src": [
+        "de-foreign-form",
+        "de-fee-schedule"
+      ]
+    },
+    "otherFees": [
+      {
+        "item": "Certificate of good standing (short form)",
+        "amount": 50,
+        "src": [
+          "de-fee-schedule"
+        ]
+      },
+      {
+        "item": "Certificate of good standing (long form)",
+        "amount": 175,
+        "src": [
+          "de-fee-schedule"
+        ]
+      },
+      {
+        "item": "Certificate of Amendment",
+        "amount": 220,
+        "src": [
+          "de-fee-schedule"
+        ]
+      },
+      {
+        "item": "Change of registered agent only",
+        "amount": 50,
+        "src": [
+          "de-fee-schedule"
+        ]
+      },
+      {
+        "item": "Certificate of Cancellation (closing the LLC)",
+        "amount": 220,
+        "note": "Plus all annual taxes owed",
+        "src": [
+          "de-fee-schedule"
+        ]
+      },
+      {
+        "item": "Trade name (DBA)",
+        "amount": 25,
+        "note": "One-time fee per name. Since February 2, 2026 it's filed with the Division of Revenue through Delaware One Stop, and you need a valid Delaware business license.",
+        "src": [
+          "de-onestop-tradenames",
+          "de-faq"
+        ]
+      }
+    ]
+  },
+  "changes": [
+    {
+      "date": "2026-05-21",
+      "summary": "House Bill 400 raised the annual LLC tax from $300 to $400, effective January 1, 2026. Some Division of Corporations pages, including How to Form a New Business Entity, still show $300; the statute and the tax instructions page show $400.",
+      "src": [
+        "de-hb400",
+        "de-code-sc11",
+        "de-tax-instructions",
+        "de-how-to-form"
+      ]
+    },
+    {
+      "date": "2026-02-02",
+      "summary": "Trade names (DBAs) moved from the Division of Corporations to the Division of Revenue.",
+      "src": [
+        "de-faq",
+        "de-onestop-tradenames"
+      ]
+    }
+  ]
+}

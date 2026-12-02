@@ -1,0 +1,197 @@
+{
+  "slug": "new-mexico",
+  "name": "New Mexico",
+  "abbr": "NM",
+  "status": "verified",
+  "lastVerified": "2026-12-02",
+  "sources": [
+    {
+      "id": "nm-business-services",
+      "title": "Business Services",
+      "publisher": "New Mexico Secretary of State",
+      "url": "https://www.sos.nm.gov/business-services/",
+      "accessed": "2026-12-02",
+      "kind": "agency-page"
+    },
+    {
+      "id": "nm-user-guides",
+      "title": "Business Services User Guides (Business Online Filing Help)",
+      "publisher": "New Mexico Secretary of State",
+      "url": "https://www.sos.nm.gov/business-services/user-guides/",
+      "accessed": "2026-12-02",
+      "kind": "instructions"
+    },
+    {
+      "id": "nm-resources",
+      "title": "Business Services Resources (Registered Agent Statement of Acceptance)",
+      "publisher": "New Mexico Secretary of State",
+      "url": "https://www.sos.nm.gov/business-services/resources/",
+      "accessed": "2026-12-02",
+      "kind": "form"
+    },
+    {
+      "id": "nm-trd-franchise",
+      "title": "Corporate Income and Franchise Tax",
+      "publisher": "New Mexico Taxation and Revenue Department",
+      "url": "https://www.tax.newmexico.gov/businesses/corporate-income-franchise-tax/",
+      "accessed": "2026-12-02",
+      "kind": "agency-page"
+    },
+    {
+      "id": "nm-statute",
+      "title": "NMSA 1978, Chapter 53, Article 19 (Limited Liability Company Act)",
+      "publisher": "New Mexico Compilation Commission",
+      "url": "https://nmonesource.com/nmos/nmsa/en/item/4400/index.do#a19",
+      "accessed": "2026-12-02",
+      "kind": "statute"
+    }
+  ],
+  "agency": {
+    "name": "New Mexico Secretary of State",
+    "url": "https://www.sos.nm.gov/business-services/",
+    "onlineFilingUrl": "https://enterprise.sos.nm.gov/",
+    "src": [
+      "nm-business-services"
+    ]
+  },
+  "llc": {
+    "statute": {
+      "citation": "New Mexico Limited Liability Company Act, NMSA 1978 §§ 53-19-1 to 53-19-74",
+      "url": "https://nmonesource.com/nmos/nmsa/en/item/4400/index.do#a19",
+      "src": [
+        "nm-statute"
+      ]
+    },
+    "formation": {
+      "document": "Articles of Organization",
+      "methods": [
+        "online"
+      ],
+      "fees": [
+        {
+          "method": "online",
+          "amount": 50,
+          "note": "Card payments carry a convenience fee; the SOS doesn't publish the amount",
+          "src": [
+            "nm-statute",
+            "nm-user-guides"
+          ]
+        }
+      ],
+      "processing": [],
+      "expedite": [],
+      "notes": [
+        {
+          "text": "New Mexico takes business filings online only. The Secretary of State no longer accepts paper filings for any business application.",
+          "src": [
+            "nm-business-services"
+          ]
+        },
+        {
+          "text": "You file through the SOS portal (enterprise.sos.nm.gov) after creating an account. The forms are under the \"Forms\" tab once you're logged in.",
+          "src": [
+            "nm-business-services"
+          ]
+        },
+        {
+          "text": "Filing fees aren't refundable. A rejected filing has to be resubmitted with a new fee.",
+          "src": [
+            "nm-user-guides"
+          ]
+        }
+      ],
+      "src": [
+        "nm-statute",
+        "nm-business-services"
+      ]
+    },
+    "nameReservation": {
+      "available": true,
+      "fee": 20,
+      "duration": "120 days",
+      "src": [
+        "nm-statute"
+      ]
+    },
+    "registeredAgent": {
+      "physicalAddressRequired": true,
+      "whoMayServe": "Your registered agent can be an individual who lives in New Mexico, or a corporation, LLC or partnership that has a New Mexico place of business at the same address as the registered office. The Articles of Organization must give the registered office's street address.",
+      "canBeOwnAgent": true,
+      "ownAgentConditions": "if you live in New Mexico",
+      "notes": [
+        {
+          "text": "When you file online you upload a Registered Agent Statement of Acceptance signed by your agent (PDF).",
+          "src": [
+            "nm-user-guides",
+            "nm-resources"
+          ]
+        }
+      ],
+      "statute": "NMSA 1978 § 53-19-5",
+      "src": [
+        "nm-statute"
+      ]
+    },
+    "recurring": [],
+    "recurringNote": {
+      "text": "New Mexico's LLC Act doesn't require LLCs to file annual reports, and the state charges no yearly LLC filing fee. An LLC that chooses to be taxed as a corporation falls under New Mexico's corporate income and franchise tax instead.",
+      "src": [
+        "nm-statute",
+        "nm-trd-franchise"
+      ]
+    },
+    "privacy": {
+      "membersListedInFormation": false,
+      "details": "New Mexico's LLC Act doesn't require the Articles of Organization to name members or managers. They state the LLC's name, registered office and agent, and principal place of business, plus whether the LLC is manager-managed or may operate with a single member.",
+      "src": [
+        "nm-statute"
+      ]
+    },
+    "publication": {
+      "required": false,
+      "details": "New Mexico's LLC Act doesn't require new LLCs to publish a notice in a newspaper.",
+      "src": [
+        "nm-statute"
+      ]
+    },
+    "operatingAgreement": {
+      "requiredByStatute": false,
+      "details": "No section of New Mexico's LLC Act requires one.",
+      "src": [
+        "nm-statute"
+      ]
+    },
+    "foreignRegistration": {
+      "document": "Application for Registration as a Foreign Limited Liability Company",
+      "fee": 100,
+      "src": [
+        "nm-statute"
+      ]
+    },
+    "otherFees": [
+      {
+        "item": "Certificate (for example good standing)",
+        "amount": 25,
+        "note": "Statutory fee for any certificate not otherwise specified",
+        "src": [
+          "nm-statute"
+        ]
+      },
+      {
+        "item": "Articles of Dissolution",
+        "amount": 25,
+        "src": [
+          "nm-statute"
+        ]
+      },
+      {
+        "item": "Change of registered office or agent",
+        "amount": 20,
+        "src": [
+          "nm-statute"
+        ]
+      }
+    ]
+  },
+  "changes": []
+}
