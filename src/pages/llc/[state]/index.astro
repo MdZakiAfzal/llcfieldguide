@@ -14,7 +14,7 @@ import Cite from '../../../components/Cite.astro';
 import SourceList from '../../../components/SourceList.astro';
 import Disclosure from '../../../components/Disclosure.astro';
 import { citer, noteParts } from '../../../lib/cite';
-import { usd, longDate, monthYear, dueSummary, feeLabel, formationFee, yearlyStateCost, isStale, methodLabel } from '../../../lib/format';
+import { usd, longDate, monthYear, dueSummary, feeLabel, formationFee, yearlyStateCost, yearlyLabel, shortDue, isStale, methodLabel } from '../../../lib/format';
 import { FEDERAL_SOURCES, EIN } from '../../../data/federal';
 import { SITE } from '../../../config/site';
 
@@ -105,14 +105,42 @@ const jsonLd = [
 ---
 
 <Base title={title} description={description} jsonLd={jsonLd} ogType="article">
-  <Breadcrumbs items={crumbs} />
-  <div class="page has-toc">
-    <article class="prose">
+  <header slot="hero" class="page-head">
+    <div class="wrap">
+      <Breadcrumbs items={crumbs} />
+      <p class="eyebrow">{s.name} · LLC formation guide</p>
       <h1>How to Form an LLC in {s.name} ({year})</h1>
       <p class="meta">
-        <span class={stale ? 'badge stale' : 'badge'}>{stale ? 'Re-verification due' : 'Verified'}</span>
+        <span class={stale ? 'badge stale' : 'badge'}>{stale ? 'Re-verification due' : 'Verified'}</span>{' '}
         Fees and rules checked against official {s.name} sources on <time datetime={s.lastVerified}>{longDate(s.lastVerified)}</time>.
       </p>
+      <dl class="stats">
+        <div>
+          <dt>State filing fee</dt>
+          <dd>{usd(fee)}<Cite refs={cite(feeSrc)} /></dd>
+          <p>{f.document}{feesDiffer && ', cheapest filing method'}</p>
+        </div>
+        <div>
+          <dt>Yearly state fee</dt>
+          <dd>{yearlyLabel(s)}<Cite refs={cite(primary ? llc.recurring.flatMap((o) => o.src) : (llc.recurringNote?.src ?? f.src))} /></dd>
+          <p>{primary ? (llc.recurring.length > 1 ? llc.recurring.map((o) => o.name).join(' + ') : primary.name) : 'No annual report or yearly LLC fee'}</p>
+        </div>
+        <div>
+          <dt>{primary ? 'Due' : 'Annual report'}</dt>
+          <dd class="words">{primary ? shortDue(primary.due) : 'Not required'}</dd>
+          <p>{primary ? dueSummary(primary.due) : `${s.name} has no annual report for LLCs`}</p>
+        </div>
+        <div>
+          <dt>How to file</dt>
+          <dd class="words">{f.methods.map((m) => methodLabel[m]).join(' or ').replace(' or By', ' or by')}</dd>
+          <p>{f.processing[0] ? `${methodLabel[f.processing[0].method]}: ${lcFirst(f.processing[0].time)}` : `Filed with the ${s.agency.name}`}</p>
+        </div>
+      </dl>
+    </div>
+  </header>
+
+  <div class="page has-toc">
+    <article class="prose">
       <Disclosure />
 
       <p>

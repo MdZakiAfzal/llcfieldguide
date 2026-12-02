@@ -6,17 +6,26 @@ import { SITE } from './src/config/site.ts';
 // https://astro.build/config
 export default defineConfig({
   site: SITE.url,
-  // Heading font. Downloaded at build time and self-hosted from /_astro (no third-party requests for visitors).
-  // Astro generates metric-matched fallbacks so the swap doesn't shift layout. Body text uses system fonts.
+  // Brand fonts (direction C "Editorial"). Downloaded at build time and self-hosted from /_astro, so visitors make
+  // no third-party requests. Astro generates metric-matched fallbacks so the swap doesn't shift layout.
   fonts: [
     {
       provider: fontProviders.fontsource(),
-      name: 'Source Serif 4',
+      name: 'Instrument Serif', // headings, wordmark, big numbers
       cssVariable: '--font-serif',
-      weights: [600],
-      styles: ['normal'],
+      weights: [400],
+      styles: ['normal', 'italic'],
       subsets: ['latin'],
       fallbacks: ['Georgia', 'serif'],
+    },
+    {
+      provider: fontProviders.fontsource(),
+      name: 'Inter', // body, UI, tables
+      cssVariable: '--font-sans',
+      weights: [400, 600],
+      styles: ['normal'],
+      subsets: ['latin'],
+      fallbacks: ['system-ui', 'sans-serif'],
     },
   ],
   // Fully static output: Cloudflare serves /dist as static assets, no adapter or backend.

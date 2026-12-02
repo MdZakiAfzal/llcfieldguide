@@ -5,8 +5,9 @@
  */
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import Breadcrumbs from '../../components/Breadcrumbs.astro';
-import { usd, formationFee, yearlyStateCost, dueSummary, longDate } from '../../lib/format';
+import PageHeader from '../../components/PageHeader.astro';
+import TileMap from '../../components/TileMap.astro';
+import { usd, formationFee, yearlyLabel, dueSummary, longDate } from '../../lib/format';
 
 const states = (await getCollection('states', (s) => s.data.status === 'verified'))
   .map((e) => e.data)
@@ -23,13 +24,22 @@ const crumbs = [
   title="LLC Filing Fees and Annual Fees by State"
   description="State filing fee, yearly state fee and annual report due date for forming an LLC, by state, with links to each state's official sources."
 >
-  <Breadcrumbs items={crumbs} />
-  <h1>LLC fees by state</h1>
-  <p class="prose">
-    What each state charges to form an LLC and to keep it in good standing each year. Every figure links through to a
-    state page with the official sources. {newest && <>Most recent verification: {longDate(newest)}.</>}
-  </p>
-  <p class="muted">Showing {states.length} verified state{states.length === 1 ? '' : 's'}. More states are added after each one is checked against official sources.</p>
+  <PageHeader
+    slot="hero"
+    crumbs={crumbs}
+    eyebrow="All states"
+    title="LLC fees by state"
+    lede="What each state charges to form an LLC and to keep it in good standing each year. Every figure links through to a state guide with the official sources."
+  >
+    {newest && <p class="meta"><span class="badge">Latest check {longDate(newest)}</span></p>}
+  </PageHeader>
+
+  <div class="hub-map">
+    <TileMap verified={states.map((s) => s.slug)} variant="light" />
+  </div>
+
+  <h2 id="fees">Fees for {states.length} verified state{states.length === 1 ? '' : 's'}</h2>
+  <p class="muted">More states are added after each one is checked against official sources.</p>
   <div class="table-wrap">
     <table>
       <thead>
@@ -42,9 +52,9 @@ const crumbs = [
             <tr>
               <th scope="row"><a href={`/llc/${s.slug}/`}>{s.name}</a></th>
               <td class="num">{usd(formationFee(s))}</td>
-              <td class="num">{s.llc.recurring.length ? `${usd(yearlyStateCost(s))}${s.llc.recurring.some((r) => r.fee.basis === 'minimum') ? '+' : ''}` : '$0'}</td>
+              <td class="num">{yearlyLabel(s)}</td>
               <td>{o ? dueSummary(o.due) : 'No annual report'}</td>
-              <td>{longDate(s.lastVerified)}</td>
+              <td class="nowrap">{longDate(s.lastVerified)}</td>
             </tr>
           );
         })}
@@ -53,3 +63,7 @@ const crumbs = [
   </div>
   <p class="muted">"+" means the fee is a minimum and can be higher (for example, when it's based on assets).</p>
 </Base>
+
+<style>
+  .hub-map { max-width: 560px; }
+</style>

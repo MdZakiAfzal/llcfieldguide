@@ -14,8 +14,12 @@ export const SITE = {
   staleAfterDays: 180,
 } as const;
 
-// Add '/non-resident/' and '/tools/' here once those sections have pages (no links to pages that don't exist).
+// Add '/non-resident/', '/guides/' and '/tools/' here once those sections have pages (no links to pages that don't exist).
 export const NAV = [
-  { href: '/llc/', label: 'LLC by state' },
+  { href: '/llc/', label: 'States' },
   { href: '/methodology/', label: 'How we verify' },
+  { href: '/about/', label: 'About' },
 ] as const;
+
+/** Header call-to-action (the red pill). */
+export const NAV_CTA = { href: '/llc/', label: 'Compare fees' } as const;

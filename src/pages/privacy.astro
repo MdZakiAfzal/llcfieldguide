@@ -1,12 +1,13 @@
 ---
 /** TODO(owner): update when analytics or a newsletter is added. */
 import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
 import { SITE } from '../config/site';
 ---
 
 <Base title="Privacy" description={`Privacy policy for ${SITE.name}.`} noindex>
+  <PageHeader slot="hero" eyebrow="Legal" title="Privacy" />
   <article class="prose">
-    <h1>Privacy</h1>
     <p>
       {SITE.name} is a static website. We don't run user accounts, and our pages don't set cookies of their own. Our
       host (Cloudflare) processes standard request data such as IP addresses to deliver and protect the site.

@@ -27,7 +27,7 @@ src/pages/llc/[state]/index.astro← state formation guide template (one page pe
 src/pages/llc/index.astro        ← all-states table
 src/lib/format.ts                ← money/date/due-date formatting, cost helpers
 src/config/site.ts               ← brand name, domain, nav
-docs/                            ← research and plans (affiliates, keywords, architecture, 90-day plan)
+docs/                            ← research and plans (affiliates, keywords, architecture, launch plan, brand)
 ```
 
 ## Adding or re-verifying a state

@@ -60,3 +60,22 @@ export const methodLabel: Record<string, string> = {
   fax: 'By fax',
   email: 'By email',
 };
+
+/** Compact due date for cards and stat tiles: "June 1", "Anniversary month", "Jan 1 – May 1". */
+export function shortDue(rule: DueRule): string {
+  const mon = (m: number) => MONTHS[m - 1].slice(0, 3);
+  switch (rule.type) {
+    case 'fixed':
+      return `${MONTHS[rule.month - 1]} ${rule.day}`;
+    case 'anniversary-month':
+      return 'Anniversary month';
+    case 'window':
+      return `${mon(rule.start.month)} ${rule.start.day} – ${mon(rule.end.month)} ${rule.end.day}`;
+    case 'other':
+      return 'See guide';
+  }
+}
+
+/** Yearly state cost as shown in tables/cards: "$60+", "$400", "$0". "+" marks a minimum that can be higher. */
+export const yearlyLabel = (s: StateData) =>
+  s.llc.recurring.length ? `${usd(yearlyStateCost(s))}${s.llc.recurring.some((r) => r.fee.basis === 'minimum') ? '+' : ''}` : '$0';

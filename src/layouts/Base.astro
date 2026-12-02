@@ -1,8 +1,9 @@
 ---
 import '../styles/global.css';
 import { Font } from 'astro:assets';
+import { getCollection } from 'astro:content';
 import LogoMark from '../components/LogoMark.astro';
-import { SITE, NAV } from '../config/site';
+import { SITE, NAV, NAV_CTA } from '../config/site';
 
 interface Props {
   title: string;
@@ -18,6 +19,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? SITE.url).href;
 const fullTitle = title.includes(SITE.name) ? title : `${title} | ${SITE.name}`;
 const path = Astro.url.pathname;
 const year = new Date().getFullYear();
+const footerStates = (await getCollection('states', (s) => s.data.status === 'verified'))
+  .map((e) => e.data)
+  .sort((a, b) => a.name.localeCompare(b.name));
 ---
 
 <!doctype html>
@@ -29,7 +33,9 @@ const year = new Date().getFullYear();
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta name="theme-color" content="#141414" />
     <Font cssVariable="--font-serif" preload />
+    <Font cssVariable="--font-sans" preload />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -50,21 +56,41 @@ const year = new Date().getFullYear();
         <a class="brand" href="/"><LogoMark />{SITE.name}</a>
         <nav class="nav" aria-label="Main">
           {NAV.map((n) => <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
+          <a class="nav-cta" href={NAV_CTA.href}>{NAV_CTA.label}</a>
         </nav>
       </div>
     </header>
-    <main id="main" class="wrap">
-      <slot />
+    <main id="main">
+      <slot name="hero" />
+      <div class="wrap main-body">
+        <slot />
+      </div>
     </main>
     <footer class="site-footer">
-      <div class="wrap">
-        <nav aria-label="Footer">
-          <a href="/about/">About</a>
-          <a href="/methodology/">How we verify data</a>
-          <a href="/disclosure/">Affiliate disclosure</a>
-          <a href="/disclaimer/">Not legal advice</a>
-          <a href="/privacy/">Privacy</a>
+      <div class="wrap footer-grid">
+        <div>
+          <a class="brand" href="/"><LogoMark />{SITE.name}</a>
+          <p>{SITE.description}</p>
+        </div>
+        <nav aria-labelledby="f-states">
+          <h2 id="f-states">State guides</h2>
+          <ul>
+            <li><a href="/llc/">LLC fees by state</a></li>
+            {footerStates.map((s) => <li><a href={`/llc/${s.slug}/`}>{s.name} LLC</a></li>)}
+          </ul>
         </nav>
+        <nav aria-labelledby="f-about">
+          <h2 id="f-about">About</h2>
+          <ul>
+            <li><a href="/about/">About us</a></li>
+            <li><a href="/methodology/">How we verify data</a></li>
+            <li><a href="/disclosure/">Affiliate disclosure</a></li>
+            <li><a href="/disclaimer/">Not legal advice</a></li>
+            <li><a href="/privacy/">Privacy</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="wrap footer-legal">
         <p>
           {SITE.name} is an independent publisher, not a government agency or law firm. Information is for general
           education only and is not legal or tax advice. Always confirm fees and deadlines with the official state

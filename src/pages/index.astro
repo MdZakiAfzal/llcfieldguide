@@ -1,12 +1,20 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import TileMap from '../components/TileMap.astro';
+import StateSearch from '../components/StateSearch.astro';
 import { SITE } from '../config/site';
-import { usd, formationFee } from '../lib/format';
+import { usd, formationFee, yearlyStateCost, yearlyLabel, shortDue, longDate } from '../lib/format';
 
 const states = (await getCollection('states', (s) => s.data.status === 'verified'))
   .map((e) => e.data)
   .sort((a, b) => a.name.localeCompare(b.name));
+const slugs = states.map((s) => s.slug);
+
+// Bar chart: cheapest to form first. Bars are scaled to the largest single fee shown.
+const byCost = [...states].sort((a, b) => formationFee(a) - formationFee(b) || yearlyStateCost(a) - yearlyStateCost(b));
+const max = Math.max(1, ...states.flatMap((s) => [formationFee(s), yearlyStateCost(s)]));
+const pct = (n: number) => `${((n / max) * 100).toFixed(1)}%`;
 
 const jsonLd = [
   { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: SITE.url, description: SITE.description },
@@ -14,17 +22,126 @@ const jsonLd = [
 ---
 
 <Base title={`${SITE.name}: LLC fees, deadlines and rules by state`} description={SITE.description} jsonLd={jsonLd}>
-  <section class="prose">
-    <h1>LLC fees, deadlines and rules by state, from official sources</h1>
-    <p>
-      Every fee, form name and deadline here is copied from the state's own Secretary of State or revenue department,
-      cited on the page, and dated. No guesses, no recycled blog numbers. <a href="/methodology/">How we verify</a>.
+  <section slot="hero" class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Independent guide · cited to official sources</p>
+        <h1>Form your LLC in any state, with the <em>official</em> numbers.</h1>
+        <p class="lede">
+          Fees, deadlines and rules for each state, every one cited to the state's own website and dated. No guesses, no
+          recycled blog numbers.
+        </p>
+        <StateSearch verified={slugs} />
+        <ul class="ticks">
+          <li>Cited to official sources</li>
+          <li>Dated checks</li>
+          <li>No paid rankings</li>
+        </ul>
+      </div>
+      <TileMap verified={slugs} />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="guides">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">State guides</p>
+        <h2 id="guides">Verified so far</h2>
+      </div>
+      <p class="muted">Every figure is cited to the official source on its guide.</p>
+    </div>
+    <div class="cards">
+      {
+        states.map((s) => {
+          const o = s.llc.recurring[0];
+          return (
+            <a class="card" href={`/llc/${s.slug}/`}>
+              <h3>{s.name}</h3>
+              <span class="badge">Verified {longDate(s.lastVerified)}</span>
+              <dl>
+                <dt>Formation fee</dt>
+                <dd>{usd(formationFee(s))}</dd>
+                <dt>Yearly state fee</dt>
+                <dd>{yearlyLabel(s)}</dd>
+                <dt>{o ? 'Yearly fee due' : 'Annual report'}</dt>
+                <dd>{o ? shortDue(o.due) : 'Not required'}</dd>
+              </dl>
+              <span class="go">Read the {s.name} guide →</span>
+            </a>
+          );
+        })
+      }
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="glance">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">At a glance</p>
+        <h2 id="glance">What each state charges you</h2>
+      </div>
+      <a href="/llc/">Full fee table →</a>
+    </div>
+    <div class="bars">
+      {
+        byCost.map((s) => (
+          <div class="bar-row">
+            <a href={`/llc/${s.slug}/`}>{s.name}</a>
+            <div>
+              <div class="bar-line">
+                <span class="bar form" style={`--w:${pct(formationFee(s))}`} />
+                <span>{usd(formationFee(s))} to form</span>
+              </div>
+              <div class="bar-line">
+                <span class={yearlyStateCost(s) ? 'bar year' : 'bar zero'} style={`--w:${pct(yearlyStateCost(s))}`} />
+                <span>{yearlyLabel(s)} per year after</span>
+              </div>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+    <p class="bars-legend">
+      <span><i style="background:var(--ink)"></i>One-time state filing fee</span>
+      <span><i style="background:var(--red)"></i>Yearly state fee</span>
+      <span>"+" = minimum, can be higher</span>
     </p>
   </section>
 
-  <h2>Start with your state</h2>
-  <ul>
-    {states.map((s) => <li><a href={`/llc/${s.slug}/`}>How to form an LLC in {s.name}</a> <span class="muted">({usd(formationFee(s))} state filing fee)</span></li>)}
-  </ul>
-  <p><a href="/llc/">See all states in one table →</a></p>
+  <section class="section" aria-labelledby="how">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Why trust these numbers</p>
+        <h2 id="how">How we verify every figure</h2>
+      </div>
+      <a href="/methodology/">Our full method →</a>
+    </div>
+    <div class="how">
+      <div>
+        <div class="n">01</div>
+        <h3>Official sources only</h3>
+        <p>Fees, forms and deadlines come from the state's Secretary of State, its revenue department, its statutes, or the IRS. Never from other guides.</p>
+      </div>
+      <div>
+        <div class="n">02</div>
+        <h3>Cited where it's stated</h3>
+        <p>Each number carries a small citation that jumps to the exact official page or PDF, with the date we read it.</p>
+      </div>
+      <div>
+        <div class="n">03</div>
+        <h3>Dated and re-checked</h3>
+        <p>Every guide shows when it was last verified. After {SITE.staleAfterDays} days it's flagged until we check it again.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="cta-band">
+      <div>
+        <h2>Not sure which state to pick?</h2>
+        <p>Compare formation and yearly fees for every verified state side by side.</p>
+      </div>
+      <a class="btn" href="/llc/">Compare state fees</a>
+    </div>
+  </section>
 </Base>

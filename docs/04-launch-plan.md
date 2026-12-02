@@ -22,23 +22,34 @@ So one verified state = 3 pages, and the topic guides are written alongside the 
 
 ## Phase 0: decisions and setup (now → Sunday, Dec 6)
 
-| Who | Task |
-|---|---|
-| **You** | Pick the look (A, B or C on `design/brand-options.html`, or a mix) |
-| **You** | Search USPTO for "LLC Field Guide" (free: tmsearch.uspto.gov). Then register **llcfieldguide.me** through the GitHub Student Pack → Namecheap offer (nc.me). Free, 1 year |
-| **You** | Create free accounts: Cloudflare and GitHub (private repo for the code) |
-| **You** | Decide what goes on the About page: your real name and photo (strongest trust signal for a money/legal topic and for affiliate approvals), or first name + a short bio |
-| **Claude** | Apply the chosen look site-wide: one fixed theme (no automatic light/dark switching), logo, favicons, fonts, new home page (hero, state search, 50-state tile map, cards), redesigned state page, share images |
-| **Claude** | Review and publish the 6 states being researched now: Florida, Texas, Nevada, California, New York, Georgia |
+| Who | Task | Status |
+|---|---|---|
+| **You** | Pick the look | Done: C "Editorial" |
+| **Claude** | Set up git (local repository, first commits) | Done |
+| **Claude** | Apply the look site-wide: one fixed theme, logo, favicons, fonts, new home page (hero, state search, 50-state tile map, cards, fee chart), redesigned state guide and hub | Done (Dec 3) |
+| **Claude** | Review and publish the 6 states being researched now: Florida, Texas, Nevada, California, New York, Georgia | In progress |
+| **You** | Create an empty **private** GitHub repo (no README) and send me its URL. I push the code so there's an off-machine backup; Cloudflare deploys from it later | Any time this week |
+| **You** | Decide what goes on the About page: your real name and photo (strongest trust signal for a money/legal topic and for affiliate approvals), or first name + a short bio | Before Dec 10 |
 
-## Phase 1: build to launch (Mon Dec 7 → Sun Dec 13)
+## Phase 1: build the launch set (Mon Dec 7 → Fri Dec 11)
 
 | Day | Claude builds | You do |
 |---|---|---|
-| Mon–Tue | Guide template (markdown guides with the same citation system), `/non-resident/` hub, `/guides/` index, contact page | Point the domain's nameservers to Cloudflare |
+| Mon–Tue | Guide template (markdown guides with the same citation system), `/non-resident/` hub, `/guides/` index, contact page | Review the 6 new state guides |
 | Tue–Thu | 6 launch guides (below) with diagrams | Read every guide before it goes live (30–45 min each). This is a YMYL site, so you're the publisher |
-| Fri | LLC cost calculator v1 (`/tools/llc-cost-calculator/`), "Cheapest state to form an LLC" (generated from verified data) | Write your About page text (Claude can draft it from your notes) |
-| Sat–Sun | Deploy to Cloudflare on the real domain; final checks (links, speed, mobile, structured data) | Set up hello@llcfieldguide.me with Cloudflare Email Routing (free, forwards to your Gmail) |
+| Fri | LLC cost calculator v1 (`/tools/llc-cost-calculator/`), "Cheapest state to form an LLC" (generated from verified data), share images | Write your About page text (Claude can draft it from your notes) |
+
+## Launch weekend: domain and email (Sat Dec 12 → Sun Dec 13)
+
+Everything that touches the domain happens here, after the site is complete.
+
+| Who | Task |
+|---|---|
+| **You** | Free trademark search for "LLC Field Guide" (tmsearch.uspto.gov) |
+| **You** | Register **llcfieldguide.me** free through the GitHub Student Pack → Namecheap offer (nc.me) |
+| **You** | Create a free Cloudflare account, add the domain, and switch Namecheap's nameservers to the two Cloudflare gives you |
+| **Claude** | Connect Cloudflare to the GitHub repo (auto-deploy on every push), set the custom domain, check HTTPS, redirects, sitemap, robots, speed and mobile |
+| **You** | Zoho Mail free plan: add the domain, create hello@llcfieldguide.me. Claude gives you the exact MX/SPF/DKIM records to paste into Cloudflare DNS |
 
 **Launch set of guides** (all cite IRS or other official sources):
 1. How to form a US LLC as a non-resident (pillar)
@@ -49,6 +60,16 @@ So one verified state = 3 pages, and the topic guides are written alongside the 
 6. Cheapest state to form an LLC (data-driven)
 
 **Pages at launch (~25):** 9 state guides, 6 topic guides, 4 hubs (home, all states, non-resident, guides), 1 tool, 6 trust pages (about, how we verify, disclosure, not legal advice, privacy, contact).
+
+## Publishing pace: launch a strong core, then add pages weekly
+
+Don't hold the launch until all 75 pages exist. Launch the core (~25 pages), then publish 10–15 pages a week:
+
+- **Google doesn't penalise publishing many pages at once.** It penalises thin, mass-produced pages however they're published. Ours are data-backed and verified, so pace is not the risk.
+- **The clock only starts when the site is live.** Crawling, indexing and the first links all begin at launch. A month spent building offline is a month of ranking time lost.
+- **Search Console tells you what to build next.** After 2–3 weeks live you see which pages get impressions and which queries you're missing. Building all 75 blind wastes effort on pages nobody searches for.
+- **Verification is the bottleneck.** Every state and guide needs checking, and you need to read the guides. 10–15 a week keeps quality high; 75 at once means rushed checks on a money/legal site.
+- **A steady flow of new pages gets crawled more often.** Each batch updates the sitemap and gives Google a reason to come back.
 
 ## Launch day: Monday, Dec 14
 

@@ -1,0 +1,41 @@
+---
+/**
+ * 50-state + DC tile map. States with a verified guide are lit (red) and link to their guide;
+ * the rest are shown as "coming soon" and hidden from screen readers (the linked cards/table carry the same info).
+ */
+import { US_STATES, MAP_COLS, MAP_ROWS } from '../data/us-states';
+
+interface Props {
+  /** Slugs of states that have a verified guide. */
+  verified: string[];
+  variant?: 'dark' | 'light';
+}
+const { verified, variant = 'dark' } = Astro.props;
+const on = new Set(verified);
+const bySlot = new Map(US_STATES.map((s) => [s.row * MAP_COLS + s.col, s]));
+const cells = Array.from({ length: MAP_COLS * MAP_ROWS }, (_, i) => bySlot.get(i));
+---
+
+<figure class={`tilemap ${variant}`}>
+  <div class="tiles">
+    {
+      cells.map((s) =>
+        !s ? (
+          <span class="t blank" aria-hidden="true" />
+        ) : on.has(s.slug) ? (
+          <a class="t on" href={`/llc/${s.slug}/`} title={`${s.name} LLC guide`} aria-label={`${s.name} LLC guide`}>
+            {s.abbr}
+          </a>
+        ) : (
+          <span class="t" title={`${s.name}: coming soon`} aria-hidden="true">
+            {s.abbr}
+          </span>
+        ),
+      )
+    }
+  </div>
+  <figcaption>
+    <span><i class="on"></i>Verified guide ({verified.length})</span>
+    <span><i></i>Coming soon</span>
+  </figcaption>
+</figure>

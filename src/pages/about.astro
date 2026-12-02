@@ -1,12 +1,13 @@
 ---
 /** TODO(owner): replace with who runs the site and a real contact address before launch. Kept noindex until then. */
 import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
 import { SITE } from '../config/site';
 ---
 
 <Base title="About" description={`About ${SITE.name}.`} noindex>
+  <PageHeader slot="hero" eyebrow="About" title={`About ${SITE.name}`} lede="Who runs this site and how to reach us." />
   <article class="prose">
-    <h1>About {SITE.name}</h1>
     <p>
       {SITE.name} is an independent guide to forming and maintaining a US LLC, built for US founders and for founders
       outside the US forming a US company. We focus on the facts people actually need (fees, forms, deadlines and

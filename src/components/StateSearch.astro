@@ -1,0 +1,55 @@
+---
+/**
+ * "Which state?" box. Without JavaScript it submits to the all-states page; with JavaScript it jumps straight
+ * to the state's guide, or says plainly that the state hasn't been verified yet.
+ */
+import { US_STATES } from '../data/us-states';
+
+interface Props {
+  verified: string[];
+}
+const { verified } = Astro.props;
+---
+
+<form class="state-search" action="/llc/" method="get" data-verified={verified.join(',')}>
+  <label for="state-q" class="sr-only">Find your state</label>
+  <div class="field">
+    <input id="state-q" name="q" list="state-list" placeholder="Which state? e.g. Wyoming" autocomplete="off" />
+    <button type="submit">Show me</button>
+  </div>
+  <datalist id="state-list">{US_STATES.map((s) => <option value={s.name} />)}</datalist>
+  <p class="search-msg" role="status" aria-live="polite"></p>
+</form>
+
+<script>
+  import { US_STATES } from '../data/us-states';
+
+  for (const form of document.querySelectorAll<HTMLFormElement>('form.state-search')) {
+    const verified = new Set((form.dataset.verified ?? '').split(',').filter(Boolean));
+    const input = form.querySelector('input')!;
+    const msg = form.querySelector<HTMLElement>('.search-msg')!;
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const q = input.value.trim().toLowerCase();
+      if (!q) return input.focus();
+      const exact = US_STATES.find((s) => s.name.toLowerCase() === q || s.abbr.toLowerCase() === q);
+      const starts = US_STATES.filter((s) => s.name.toLowerCase().startsWith(q));
+      const match = exact ?? (starts.length === 1 ? starts[0] : undefined);
+      msg.textContent = '';
+      if (!match) {
+        msg.textContent = `No state matches “${input.value.trim()}”. Try the full name, for example Wyoming.`;
+        return;
+      }
+      if (verified.has(match.slug)) {
+        window.location.href = `/llc/${match.slug}/`;
+        return;
+      }
+      msg.append(`We haven't verified ${match.name} yet. It's on the list. `);
+      const a = document.createElement('a');
+      a.href = '/llc/';
+      a.textContent = 'See the states we have checked';
+      msg.append(a, '.');
+    });
+  }
+</script>

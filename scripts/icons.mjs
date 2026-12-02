@@ -26,7 +26,7 @@ header.writeUInt32LE(22, 18); // image offset
 writeFileSync(new URL('favicon.ico', pub), Buffer.concat([header, png32]));
 
 // apple-touch-icon: iOS rounds corners itself and turns transparency black, so render square.
-const square = svg.replace('rx="7"', 'rx="0"');
-await sharp(Buffer.from(square), { density: 1200 }).resize(180, 180).flatten({ background: '#0b5e70' }).png().toFile(new URL('apple-touch-icon.png', pub).pathname);
+const square = svg.replace('rx="9"', 'rx="0"');
+await sharp(Buffer.from(square), { density: 1200 }).resize(180, 180).flatten({ background: '#141414' }).png().toFile(new URL('apple-touch-icon.png', pub).pathname);
 
 console.log('Wrote public/favicon.ico and public/apple-touch-icon.png');

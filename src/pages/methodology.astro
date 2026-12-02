@@ -1,17 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
 import { SITE } from '../config/site';
 ---
 
 <Base title="How we verify fees, forms and deadlines" description={`How ${SITE.name} sources, cites and re-checks every state fee, form name and deadline.`}>
+  <PageHeader slot="hero" eyebrow="Our method" title="How we verify our data" lede="Fees and deadlines for LLCs are easy to get wrong. States change them, and many websites copy each other’s numbers. Here is exactly how we keep ours accurate." />
   <article class="prose">
-    <h1>How we verify our data</h1>
-    <p>
-      Fees and deadlines for LLCs are easy to get wrong. States change them, and many websites copy each other's
-      numbers. Here is exactly how we keep ours accurate.
-    </p>
-
-    <h2>1. Official sources only</h2>
+    <h2 style="margin-top:0">1. Official sources only</h2>
     <p>
       Every state fee, form name, deadline and rule comes from an official government source: the state's Secretary
       of State (or equivalent business filing office), its revenue department, the state's published statutes, or the

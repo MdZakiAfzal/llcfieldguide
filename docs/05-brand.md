@@ -1,54 +1,71 @@
-# Brand guide
+# Brand guide: LLC Field Guide
 
-## Idea: "the cited record"
+**Domain:** llcfieldguide.me · **Direction:** C "Editorial" (chosen December 3, 2026 from `design/brand-options.html`)
 
-The site's edge is that every fact traces back to an official source, with a date. The look is meant to feel like a well-kept reference book: ink on paper, one calm accent colour, and an amber highlighter that marks citations and notes. It should not look like a SaaS landing page, and it must **not look like a government site**. That means no seals, eagles, flags, state outlines in red-white-blue, or ".gov-style" banners. Looking official while being an affiliate site is a trust problem and arguably deceptive.
+## Idea
+
+A premium, magazine-style reference: black ink on warm paper, one red-pen accent, a big elegant serif. It should feel like serious journalism (Wirecutter, Stripe Press), not a SaaS landing page, and it must **not look like a government site**. No seals, eagles, flags, red-white-blue state outlines or ".gov-style" banners. Looking official while being an affiliate site is a trust problem and arguably deceptive.
+
+The site's edge is that every fact traces back to an official source, with a date. The design makes that visible: red citation markers, "Verified" badges, and dated checks.
+
+## One fixed theme
+
+The site looks the same for every visitor. There is no automatic light/dark switching (`color-scheme: light`). Dark "night" bands (header, home hero, footer, call-to-action) give contrast instead.
 
 ## Voice
 
-- Plain and specific: "$100, or $60/yr after that", not "affordable fees".
+- Plain and specific: "$100, then $60/yr", not "affordable fees".
 - Every number cites a source. If we don't know something, we say so ("the state doesn't publish this").
 - No hype, no fake urgency, no "best ever", no invented experience or ratings.
 - Second person ("you file…"), short sentences, US spelling.
 
 ## Colour
 
-All text/background pairs pass WCAG AA; most pass AAA. The tokens live in `src/styles/global.css` (`:root`). Dark mode switches automatically with the visitor's system setting.
+Tokens live in `src/styles/global.css` (`:root`). Every text/background pair passes WCAG AA.
 
-| Token | Light | Dark | Use |
-|---|---|---|---|
-| `--ink` | `#14202a` | `#e6eaed` | Body text, headings |
-| `--ink-2` | `#4c5a66` | `#a3afb9` | Secondary text, captions |
-| `--bg` | `#ffffff` | `#10161b` | Page |
-| `--bg-2` ("paper") | `#f6f4ef` | `#161e25` | Footer, table heads, subtle boxes |
-| `--line` | `#e2ded5` | `#29343d` | Borders, rules |
-| `--accent` (petrol) | `#0b5e70` | `#6cc6d8` | Links, step numbers, buttons, header rule |
-| `--mark` (amber highlighter) | `#fff1b8` | `#3b3214` | Notes, "recent changes", highlighted source |
-| `--ok` / `--ok-bg` | `#146b45` / `#e4f2ea` | `#7fd8a6` / `#12301f` | "Verified" badge |
-| `--warn` / `--warn-bg` | `#8f4400` / `#fcefdc` | `#f3b46a` / `#372613` | "Re-verification due" badge |
-
-Why petrol: competitors use purple (ZenBusiness), orange (LegalZoom, Bizee) and green (Northwest). Petrol is trustworthy without copying any of them, and it isn't a flag colour.
+| Token | Hex | Use |
+|---|---|---|
+| `--ink` | `#141414` | Body text, headings |
+| `--ink-2` | `#5e5a53` | Secondary text, captions, table headers |
+| `--bg` (warm white) | `#fbfaf6` | Page |
+| `--paper` (sand) | `#f1ede4` | Page header bands, table heads, note boxes |
+| `--card` | `#ffffff` | Cards, tables, stat tiles |
+| `--line` | `#e3ded3` | Borders, rules |
+| `--red` (red pen) | `#e2492f` | Buttons, step numerals, lit map tiles, large italic accents. **Not for small text on light backgrounds** |
+| `--red-text` | `#b8361f` | Links, eyebrows, citation markers (small red text on light backgrounds) |
+| `--red-soft` | `#fbe6e0` | Highlighted source (`:target`), selection, citation hover |
+| `--night` | `#141414` | Header, hero, footer, CTA band |
+| `--on-night` / `--on-night-2` | `#fbfaf6` / `#b9b3a8` | Text on night |
+| `--red-on-night` | `#f0836b` | Small red text on night (eyebrows, ticks) |
+| `--warn` / `--warn-bg` | `#6b4a00` / `#fbe3a6` | "Re-verification due" badge |
 
 ## Typography
 
-- **Headings and wordmark:** Source Serif 4, weight 600 only (Open Font License, free). It's downloaded at build time and self-hosted, so visitors make no third-party requests. That's one 21 KB file, preloaded, with metric-matched fallbacks so nothing jumps when it loads. Configured in `astro.config.mjs` → `fonts`.
-- **Body:** the visitor's system UI font (San Francisco, Segoe UI, Roboto…). There's nothing to download, and it's the fastest option for Core Web Vitals.
-- **Numbers** in tables and fact boxes use tabular figures, so columns line up.
+- **Headings, wordmark, big numbers:** Instrument Serif 400 (normal + italic). Italic red is reserved for one emphasised word in a headline ("the *official* numbers").
+- **Body, UI, tables, h3:** Inter 400 and 600. Bold is 600.
+- Both are Open Font License, downloaded at build time and self-hosted (no third-party requests): four woff2 files, about 91 KB total, preloaded with metric-matched fallbacks. Configured in `astro.config.mjs` → `fonts`.
+- **Numbers** in tables, cards and stat tiles use tabular figures so columns line up.
 
 ## Logo
 
-- **Mark:** a petrol rounded square holding a white page with an amber folded corner and a check mark. It reads as "verified record". It has no lettering, so renaming the brand doesn't touch it.
-- **Wordmark:** the brand name set in Source Serif 4 600, beside the mark. Change the name in `src/config/site.ts`, and the header, titles, footer and JSON-LD all update.
-- **Files:** `src/components/LogoMark.astro` (inline, header), `public/favicon.svg` (master), `public/favicon.ico` and `public/apple-touch-icon.png` (generated with `npm run icons`).
-- **Don'ts:** don't recolour the mark per page, don't add state shapes or flags, and don't put it inside other companies' logos.
+- **Mark:** a red-pen bookmark with a four-point north star cut into it, on an ink rounded square. It reads as "the page you marked in the guide" and "the direction to go". It has no lettering, so a rename only touches `SITE.name`.
+- **On dark backgrounds** the ink square disappears into the background, leaving the bookmark. On light backgrounds and as an app icon, the square frames it.
+- **Wordmark:** "LLC Field Guide" in Instrument Serif, beside the mark.
+- **Files:** `src/components/LogoMark.astro` (inline, header and footer), `public/favicon.svg` (master), `public/favicon.ico` and `public/apple-touch-icon.png` (generate with `npm run icons`).
+- **Don'ts:** don't recolour the mark per page, don't add state shapes or flags, don't put it inside other companies' logos.
 
 ## Signature details
 
-- **Citations:** a superscript `[1, 4]` links each number to the source list, and the cited source lights up in amber. This is the brand's most visible detail, so keep it on every fact.
-- **Verified badge + date** under every H1.
-- **Amber note boxes** for changes and gotchas. Use them sparingly.
+- **Citations:** a red superscript `[1, 4]` links each number to the source list; the cited source lights up in soft red. Keep it on every fact.
+- **Verified badge + date** in every guide's header band.
+- **Stat tiles** in the header band answer the money question before the reader scrolls.
+- **Big red serif step numerals** (01, 02, 03) for step-by-step sections.
+- **50-state tile map:** verified states lit red and linked. It updates automatically as states are verified.
+- **Sand note boxes with a red left rule** for changes and gotchas. Use them sparingly.
 
-## Still to do (after the name is final)
+## Images
 
-- Default social share image (1200×630) with the wordmark. Generate it with the same `sharp` script so it stays in sync.
-- Per-state social images (optional, later).
+- **Own diagrams and charts in this palette** (SVG or CSS), generated from the data where possible, e.g. the fee bar chart on the home page.
+- **Share images (1200×630):** generated at build with the wordmark and page title (to do).
+- **Free illustrations** only where they explain something, recoloured to ink/red/sand.
+- **No** stock photos of handshakes or laptops, and nothing that looks official (seals, flags, capitol buildings).

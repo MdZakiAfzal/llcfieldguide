@@ -1,0 +1,22 @@
+---
+/** Sand header band used at the top of content pages: breadcrumbs, eyebrow, H1, lede, plus anything slotted in. */
+import Breadcrumbs, { type Crumb } from './Breadcrumbs.astro';
+
+interface Props {
+  title: string;
+  eyebrow?: string;
+  lede?: string;
+  crumbs?: Crumb[];
+}
+const { title, eyebrow, lede, crumbs } = Astro.props;
+---
+
+<header class="page-head">
+  <div class="wrap">
+    {crumbs ? <Breadcrumbs items={crumbs} /> : <div class="crumbs" aria-hidden="true" />}
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <h1>{title}</h1>
+    {lede && <p class="lede">{lede}</p>}
+    <slot />
+  </div>
+</header>
