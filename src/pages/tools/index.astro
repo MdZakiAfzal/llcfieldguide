@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Tools', href: '/tools/' },
+];
+---
+
+<Base title="Free LLC Tools" description="Free tools for planning a US LLC, built on state fees verified against official sources.">
+  <PageHeader slot="hero" crumbs={crumbs} eyebrow="Tools" title="LLC tools" lede="Free planning tools built on our verified state data." />
+  <div class="cards">
+    <a class="card" href="/tools/llc-cost-calculator/">
+      <h3>LLC cost calculator</h3>
+      <p class="muted" style="margin:8px 0 0;font-size:.92rem">State fee to form, yearly fees and your own costs, totalled over 1–5 years.</p>
+      <span class="go">Open the calculator →</span>
+    </a>
+    <a class="card" href="/llc/cheapest-states/">
+      <h3>Cheapest states ranking</h3>
+      <p class="muted" style="margin:8px 0 0;font-size:.92rem">Every verified state ranked by the fee to form and the yearly fee.</p>
+      <span class="go">See the ranking →</span>
+    </a>
+  </div>
+</Base>

@@ -5,7 +5,8 @@ import { longDate } from '../lib/format';
 interface Props {
   sources: Source[];
   lastVerified: string;
-  stateName: string;
+  /** State pages: names the state in the intro. Guides leave it out. */
+  stateName?: string;
 }
 const { sources, lastVerified, stateName } = Astro.props;
 ---
@@ -13,8 +14,11 @@ const { sources, lastVerified, stateName } = Astro.props;
 <section aria-labelledby="sources">
   <h2 id="sources">Sources and verification</h2>
   <p class="muted">
-    Every fee, form name and deadline on this page comes from an official government source listed below: the
-    {stateName} state agencies and statutes, and the IRS for federal steps.
+    {stateName ? (
+      <>Every fee, form name and deadline on this page comes from an official government source listed below: the {stateName} state agencies and statutes, and the IRS for federal steps.</>
+    ) : (
+      <>Every fact on this page comes from the official sources listed below (government agencies and statutes, or a company's own page for that company's terms).</>
+    )}
     We last checked them on <strong>{longDate(lastVerified)}</strong>. States change fees without much notice, so open
     the official page before you file. Found something out of date? <a href="/about/#contact">Tell us</a> and we'll
     re-verify it.

@@ -1,0 +1,144 @@
+---
+/**
+ * Data-driven ranking: "cheapest state to form an llc", "which state has the lowest llc fees".
+ * Only verified states are ranked; every fee cites the state's official source.
+ */
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import Cite from '../../components/Cite.astro';
+import SourceList from '../../components/SourceList.astro';
+import { citer } from '../../lib/cite';
+import { sourceCollector, formationFeeSrc, recurringSrc } from '../../lib/multi';
+import { usd, formationFee, yearlyStateCost, yearlyLabel, recurringBreakdown, longDate } from '../../lib/format';
+
+const states = (await getCollection('states', (s) => s.data.status === 'verified')).map((e) => e.data);
+const col = sourceCollector();
+const rows = states.map((s) => ({
+  s,
+  form: formationFee(s),
+  yearly: yearlyStateCost(s),
+  threeYear: formationFee(s) + yearlyStateCost(s) * 3,
+  formSrc: col.add(s, formationFeeSrc(s)),
+  yearSrc: col.add(s, recurringSrc(s)),
+  rb: recurringBreakdown(s),
+}));
+const conditionalRows = rows.filter((r) => r.rb.conditional.length).map((r) => ({ ...r, condSrc: col.add(r.s, r.rb.conditional.flatMap((o) => o.src.slice(0, 1))) }));
+const pubRows = rows.filter((r) => r.s.llc.publication.required).map((r) => ({ ...r, pubSrc: col.add(r.s, r.s.llc.publication.src.slice(0, 2)) }));
+const raRows = rows.map((r) => ({ ...r, raSrc: col.add(r.s, r.s.llc.registeredAgent.src.slice(0, 1)) }));
+const raOptional = raRows.filter((r) => !r.s.llc.registeredAgent.physicalAddressRequired).map((r) => r.s.name);
+const sources = col.list();
+const cite = citer(sources);
+
+const byForm = [...rows].sort((a, b) => a.form - b.form || a.yearly - b.yearly);
+const byYear = [...rows].sort((a, b) => a.yearly - b.yearly || a.form - b.form);
+const byThree = [...rows].sort((a, b) => a.threeYear - b.threeYear);
+const newest = states.map((s) => s.lastVerified).sort().at(-1)!;
+const year = newest.slice(0, 4);
+const cheapest = byForm[0];
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'LLC by state', href: '/llc/' },
+  { label: 'Cheapest states', href: '/llc/cheapest-states/' },
+];
+---
+
+<Base
+  title={`Cheapest States to Form an LLC (${year}): Fees Ranked`}
+  description={`The ${states.length} states we've verified, ranked by the state's own LLC filing fee and yearly fee. Every number cites the official source.`}
+>
+  <PageHeader
+    slot="hero"
+    crumbs={crumbs}
+    eyebrow="Compare states"
+    title={`Cheapest states to form an LLC (${year})`}
+    lede={`Ranked by what the state itself charges, using the ${states.length} states we've verified against official sources so far. Every fee links to its source.`}
+  >
+    <p class="meta"><span class="badge">Latest check {longDate(newest)}</span></p>
+  </PageHeader>
+
+  <div class="prose">
+    <p>
+      Of the states we've verified, <a href={`/llc/${cheapest.s.slug}/`}>{cheapest.s.name}</a> has the lowest state fee to
+      form an LLC: <strong>{usd(cheapest.form)}</strong>.<Cite refs={cite(cheapest.formSrc)} /> But the fee to form is
+      paid once. The yearly fee is what you pay for as long as the LLC exists, so look at both.
+    </p>
+  </div>
+
+  <h2 id="to-form">Ranked by the fee to form</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th class="num">#</th><th>State</th><th class="num">Fee to form</th><th class="num">Yearly state fee</th></tr></thead>
+      <tbody>
+        {byForm.map((r, i) => (
+          <tr>
+            <td class="num">{i + 1}</td>
+            <th scope="row"><a href={`/llc/${r.s.slug}/`}>{r.s.name}</a></th>
+            <td class="num">{usd(r.form)}<Cite refs={cite(r.formSrc)} /></td>
+            <td class="num">{yearlyLabel(r.s)}<Cite refs={cite(r.yearSrc)} /></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="yearly">Ranked by the yearly fee</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th class="num">#</th><th>State</th><th class="num">Yearly state fee</th><th class="num">Fee to form</th></tr></thead>
+      <tbody>
+        {byYear.map((r, i) => (
+          <tr>
+            <td class="num">{i + 1}</td>
+            <th scope="row"><a href={`/llc/${r.s.slug}/`}>{r.s.name}</a></th>
+            <td class="num">{yearlyLabel(r.s)}<Cite refs={cite(r.yearSrc)} /></td>
+            <td class="num">{usd(r.form)}<Cite refs={cite(r.formSrc)} /></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="three-years">Fee to form plus three years of yearly fees</h2>
+  <p class="prose muted">A simple comparison figure: the fee to form, plus three times the minimum yearly state fee. When each state's first yearly fee falls due varies; see each state's guide for the exact timing.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th class="num">#</th><th>State</th><th class="num">Form + 3 years</th></tr></thead>
+      <tbody>
+        {byThree.map((r, i) => (
+          <tr><td class="num">{i + 1}</td><th scope="row"><a href={`/llc/${r.s.slug}/`}>{r.s.name}</a></th><td class="num">{usd(r.threeYear)}{r.rb.canBeHigher && '+'}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="prose">
+    <h2 id="left-out">What these numbers leave out</h2>
+    <ul>
+      <li>
+        <strong>Registered agent.</strong>{' '}
+        {raOptional.length ? `Every state on this list except ${raOptional.join(' and ')} requires` : 'Every state on this list requires'} one with
+        an in-state street address.<Cite refs={cite(raRows.flatMap((r) => r.raSrc))} /> You can often serve as your own agent if
+        you live there; otherwise a commercial agent charges a yearly fee set by the company, not the state.
+      </li>
+      {conditionalRows.length > 0 && (
+        <li>
+          <strong>Fees that apply in some cases.</strong>{' '}
+          {conditionalRows.map((r, i) => (
+            <>{i > 0 && ' '}{r.s.name}: {r.rb.conditional.map((o) => `the ${o.name} applies only if ${o.fee.appliesIf}`).join('; ')}.<Cite refs={cite(r.condSrc)} /></>
+          ))}
+        </li>
+      )}
+      {pubRows.length > 0 && (
+        <li>
+          <strong>Newspaper publication.</strong>{' '}
+          {pubRows.map((r) => <>{r.s.name} requires new LLCs to publish a notice in newspapers, at prices the newspapers set.<Cite refs={cite(r.pubSrc)} /> </>)}
+        </li>
+      )}
+      <li><strong>Where you do business.</strong> Forming in one state and operating in another can mean registering there too, with its own fees. Each state guide lists its fee for registering an out-of-state LLC.</li>
+      <li><strong>Taxes.</strong> These are filing fees and state LLC taxes only, not income tax.</li>
+    </ul>
+    <p class="muted">"+" means the cost can be higher (a minimum fee, or extra fees in some cases). Fees due every two years are counted per year. We only rank states we've verified; more are added as they're checked. This is general information, not legal or tax advice.</p>
+    <SourceList sources={sources} lastVerified={newest} />
+  </div>
+</Base>

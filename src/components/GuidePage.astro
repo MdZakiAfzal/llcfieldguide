@@ -1,0 +1,95 @@
+---
+/**
+ * TEMPLATE E: long-form guide (non-resident topics, EIN, Form 5472, explainers).
+ * Content: src/content/guides/<slug>.md. Citations in the body are [[source-id]] tokens.
+ */
+import type { CollectionEntry } from 'astro:content';
+import type { MarkdownHeading } from 'astro';
+import Base from '../layouts/Base.astro';
+import PageHeader from './PageHeader.astro';
+import Disclosure from './Disclosure.astro';
+import SourceList from './SourceList.astro';
+import type { Crumb } from './Breadcrumbs.astro';
+import { citer } from '../lib/cite';
+import { withCitations, stripCitations, escapeHtml } from '../lib/guide';
+import { longDate, isStale } from '../lib/format';
+import { SITE } from '../config/site';
+
+interface Props {
+  entry: CollectionEntry<'guides'>;
+  crumbs: Crumb[];
+}
+const { entry, crumbs } = Astro.props;
+const g = entry.data;
+const draft = g.status === 'draft';
+const stale = isStale(g.lastVerified);
+const cite = (ids: string[]) => citer(g.sources)(ids);
+const body = withCitations(entry.rendered?.html ?? '', cite);
+const headings = (entry.rendered?.metadata?.headings ?? []) as MarkdownHeading[];
+const toc = headings.filter((h) => h.depth === 2);
+const rich = (text: string) => withCitations(escapeHtml(text), cite);
+const url = new URL(Astro.url.pathname, Astro.site ?? SITE.url).href;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: g.title,
+    description: g.description,
+    dateModified: g.lastVerified,
+    mainEntityOfPage: url,
+    publisher: { '@type': 'Organization', name: SITE.publisher, url: SITE.url },
+    citation: g.sources.map((s) => s.url),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.label, item: new URL(c.href, SITE.url).href })),
+  },
+  ...(g.faq.length
+    ? [{
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: g.faq.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: stripCitations(x.a) } })),
+      }]
+    : []),
+];
+---
+
+<Base title={g.seoTitle ?? g.title} description={g.description} jsonLd={jsonLd} ogType="article" noindex={draft}>
+  <PageHeader slot="hero" crumbs={crumbs} eyebrow={g.eyebrow ?? 'Guide'} title={g.title} lede={g.description}>
+    <p class="meta">
+      <span class={draft || stale ? 'badge stale' : 'badge'}>{draft ? 'Draft' : stale ? 'Re-verification due' : 'Verified'}</span>{' '}
+      Checked against official sources on <time datetime={g.lastVerified}>{longDate(g.lastVerified)}</time>.
+    </p>
+  </PageHeader>
+
+  <div class="page has-toc">
+    <article class="prose">
+      {draft && <div class="box note"><strong>Draft.</strong> Only visible on the local dev server until it's verified.</div>}
+      <Disclosure />
+      {g.takeaways.length > 0 && (
+        <div class="box takeaways">
+          <strong>Key points</strong>
+          <ul>{g.takeaways.map((t) => <li set:html={rich(t)} />)}</ul>
+        </div>
+      )}
+      <div class="guide-body" set:html={body} />
+      {g.faq.length > 0 && (
+        <section>
+          <h2 id="faq">Frequently asked questions</h2>
+          {g.faq.map((x) => <details><summary>{x.q}</summary><p set:html={rich(x.a)} /></details>)}
+        </section>
+      )}
+      <SourceList sources={g.sources} lastVerified={g.lastVerified} />
+    </article>
+    <aside class="toc" aria-label="On this page">
+      <strong>On this page</strong>
+      <ol>
+        {toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
+        {g.faq.length > 0 && <li><a href="#faq">FAQ</a></li>}
+        <li><a href="#sources">Sources</a></li>
+      </ol>
+    </aside>
+  </div>
+</Base>

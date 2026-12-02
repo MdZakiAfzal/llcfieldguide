@@ -1,0 +1,19 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection } from 'astro:content';
+import GuidePage from '../../components/GuidePage.astro';
+
+export const getStaticPaths = (async () => {
+  const guides = await getCollection('guides', (g) => g.data.section === 'non-resident' && (g.data.status === 'verified' || import.meta.env.DEV));
+  return guides.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}) satisfies GetStaticPaths;
+
+const { entry } = Astro.props;
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Non-resident founders', href: '/non-resident/' },
+  { label: entry.data.title.replace(/\s*\(\d{4}\)$/, ''), href: `/non-resident/${entry.id}/` },
+];
+---
+
+<GuidePage entry={entry} crumbs={crumbs} />

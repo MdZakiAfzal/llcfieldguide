@@ -1,0 +1,65 @@
+---
+/** HUB: forming and running a US LLC from outside the US. Lists the non-resident guides and the verified states. */
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { usd, formationFee, yearlyLabel } from '../../lib/format';
+
+const guides = (await getCollection('guides', (g) => g.data.section === 'non-resident' && (g.data.status === 'verified' || import.meta.env.DEV)))
+  .sort((a, b) => a.data.order - b.data.order);
+const states = (await getCollection('states', (s) => s.data.status === 'verified')).map((e) => e.data).sort((a, b) => formationFee(a) - formationFee(b));
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Non-resident founders', href: '/non-resident/' },
+];
+---
+
+<Base
+  title="Forming a US LLC as a Non-Resident"
+  description="Guides for founders outside the US: forming the LLC, getting an EIN without an SSN, Form 5472 and the state fees that apply, cited to official sources."
+>
+  <PageHeader
+    slot="hero"
+    crumbs={crumbs}
+    eyebrow="Non-resident founders"
+    title="Forming a US LLC from outside the US"
+    lede="What you file, what you get from the IRS, and what you owe each year, with every fact cited to the IRS, FinCEN or the state."
+  />
+
+  {guides.length > 0 && (
+    <section aria-labelledby="g">
+      <h2 id="g" style="margin-top:0">Guides</h2>
+      <div class="cards">
+        {guides.map((e) => (
+          <a class="card" href={`/non-resident/${e.id}/`}>
+            <h3>{e.data.title.replace(/\s*\(\d{4}\)$/, '')}</h3>
+            {e.data.status === 'draft' && <span class="badge stale">Draft</span>}
+            <p class="muted" style="margin:10px 0 0;font-size:.92rem">{e.data.description}</p>
+            <span class="go">Read the guide →</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <section class="section" aria-labelledby="st">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">State fees</p>
+        <h2 id="st">Verified states, cheapest to form first</h2>
+      </div>
+      <a href="/llc/">Full fee table →</a>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>State</th><th class="num">Formation fee</th><th class="num">Yearly state fee</th></tr></thead>
+        <tbody>
+          {states.map((s) => (
+            <tr><th scope="row"><a href={`/llc/${s.slug}/`}>{s.name}</a></th><td class="num">{usd(formationFee(s))}</td><td class="num">{yearlyLabel(s)}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="muted">State fees only. "+" = can be higher; fees due every two years are shown per year. Every state lets you form an LLC without living in the US; the residency rules that matter are for registered agents, covered on each state's guide.</p>
+  </section>
+</Base>

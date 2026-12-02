@@ -1,0 +1,198 @@
+---
+/**
+ * TOOL: LLC cost calculator. Client-side only; state fees come from the verified dataset at build time,
+ * so the calculator updates itself whenever a state is added or re-verified.
+ */
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { recurringBreakdown, methodLabel, longDate, dueSummary } from '../../lib/format';
+
+const states = (await getCollection('states', (s) => s.data.status === 'verified')).map((e) => e.data).sort((a, b) => a.name.localeCompare(b.name));
+const data = states.map((s) => {
+  const rb = recurringBreakdown(s);
+  return {
+    slug: s.slug,
+    name: s.name,
+    fees: s.llc.formation.fees.map((f) => ({ method: methodLabel[f.method], amount: f.amount, note: f.note ?? '' })),
+    annual: rb.annual,
+    annualIsMinimum: rb.fixed.some((o) => o.fee.basis === 'minimum' && o.frequency === 'annual'),
+    biennial: rb.biennial,
+    annualNames: rb.fixed.filter((o) => o.frequency === 'annual').map((o) => o.name),
+    biennialNames: rb.fixed.filter((o) => o.frequency === 'biennial').map((o) => o.name),
+    firstDue: s.llc.recurring[0] ? dueSummary(s.llc.recurring[0]) : '',
+    conditional: rb.conditional.map((o) => ({ name: o.name, appliesIf: o.fee.appliesIf ?? '', amount: o.fee.amount })),
+    publication: s.llc.publication.required,
+    raRequired: s.llc.registeredAgent.physicalAddressRequired,
+    verified: longDate(s.lastVerified),
+  };
+});
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Tools', href: '/tools/' },
+  { label: 'LLC cost calculator', href: '/tools/llc-cost-calculator/' },
+];
+---
+
+<Base
+  title="LLC Cost Calculator: State Fees Over 1–5 Years"
+  description="Estimate what an LLC costs in each state: the state's fee to form, its yearly fees, plus your registered agent and service costs. State fees come from official sources."
+>
+  <PageHeader
+    slot="hero"
+    crumbs={crumbs}
+    eyebrow="Tool"
+    title="LLC cost calculator"
+    lede="Pick a state and see the state's fee to form, its yearly fees, and the total over the years you choose. Add your own registered agent or service costs if you use them."
+  />
+
+  <div class="calc" id="calc">
+    <form class="calc-form" onsubmit="return false">
+      <label class="fld">
+        <span>State</span>
+        <select id="c-state">{data.map((d) => <option value={d.slug} selected={d.slug === 'wyoming'}>{d.name}</option>)}</select>
+      </label>
+      <fieldset class="fld">
+        <legend>How you'll file</legend>
+        <div id="c-methods" class="radios"></div>
+      </fieldset>
+      <label class="fld">
+        <span>Years to estimate</span>
+        <select id="c-years">{[1, 2, 3, 4, 5].map((n) => <option value={n} selected={n === 3}>{n} year{n > 1 ? 's' : ''}</option>)}</select>
+      </label>
+      <fieldset class="fld">
+        <legend>Registered agent</legend>
+        <div class="radios">
+          <label><input type="radio" name="ra" value="self" checked /> I'll be my own agent ($0)</label>
+          <label><input type="radio" name="ra" value="paid" /> A commercial agent</label>
+        </div>
+        <label class="money" id="c-ra-wrap" hidden><span>Agent's yearly price</span><span class="in">$<input id="c-ra" type="number" min="0" step="1" inputmode="numeric" placeholder="from the provider's site" /></span></label>
+      </fieldset>
+      <label class="money"><span>Formation service fee (optional, one time)</span><span class="in">$<input id="c-svc" type="number" min="0" step="1" inputmode="numeric" placeholder="0" /></span></label>
+      <label class="money" id="c-pub-wrap" hidden><span>Newspaper publication (enter the quotes you get)</span><span class="in">$<input id="c-pub" type="number" min="0" step="1" inputmode="numeric" placeholder="0" /></span></label>
+      <label class="money"><span>Other yearly costs (optional, e.g. a mailing address)</span><span class="in">$<input id="c-other" type="number" min="0" step="1" inputmode="numeric" placeholder="0" /></span></label>
+    </form>
+
+    <div class="calc-out" aria-live="polite">
+      <p class="eyebrow" id="o-title">Wyoming</p>
+      <div class="total"><span id="o-total">$0</span><small id="o-years">over 3 years</small></div>
+      <table>
+        <tbody id="o-rows"></tbody>
+      </table>
+      <ul id="o-notes" class="notes"></ul>
+      <a id="o-link" class="btn" href="/llc/wyoming/">Read the Wyoming guide</a>
+    </div>
+  </div>
+  <noscript><p class="box note">The calculator needs JavaScript. You can still see every state's fees on <a href="/llc/">LLC fees by state</a>.</p></noscript>
+
+  <div class="prose">
+    <h2 id="how">How this is calculated</h2>
+    <ul>
+      <li><strong>State fees</strong> come from our verified state data, where each fee cites the official source. Open the state's guide to see the sources and the date we checked them.</li>
+      <li><strong>Total</strong> = fee to form + one-time costs + (yearly state fees + registered agent + other yearly costs) × years, plus fees due every two years once per two full years.</li>
+      <li><strong>Timing is simplified.</strong> Some states charge the first yearly fee at formation, others in the following year. The total is a planning estimate, not a bill.</li>
+      <li><strong>Not included:</strong> fees that only apply in some cases (listed under the result), income taxes, and fees from any other state you register in.</li>
+    </ul>
+    <p class="muted">General information, not legal or tax advice.</p>
+  </div>
+
+  <script type="application/json" id="calc-data" set:html={JSON.stringify(data)} />
+</Base>
+
+<script>
+  type Fee = { method: string; amount: number; note: string };
+  type S = {
+    slug: string; name: string; fees: Fee[]; annual: number; annualIsMinimum: boolean; biennial: number; annualNames: string[]; biennialNames: string[];
+    firstDue: string; conditional: { name: string; appliesIf: string; amount: number }[]; publication: boolean; raRequired: boolean; verified: string;
+  };
+  const data: S[] = JSON.parse(document.getElementById('calc-data')!.textContent || '[]');
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const usd = (n: number) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: n % 1 ? 2 : 0 }).format(n);
+  const num = (id: string) => Math.max(0, Number(($(id) as HTMLInputElement).value) || 0);
+  const esc = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+
+  const stateSel = $<HTMLSelectElement>('c-state');
+  const methods = $('c-methods');
+
+  function renderMethods() {
+    const s = data.find((d) => d.slug === stateSel.value)!;
+    methods.innerHTML = s.fees
+      .map((f, i) => `<label><input type="radio" name="method" value="${i}" ${i === 0 ? 'checked' : ''}/> ${esc(f.method)}: ${usd(f.amount)}</label>`)
+      .join('');
+  }
+
+  function update() {
+    const s = data.find((d) => d.slug === stateSel.value)!;
+    const years = Number($<HTMLSelectElement>('c-years').value);
+    const mi = Number((document.querySelector('input[name="method"]:checked') as HTMLInputElement | null)?.value ?? 0);
+    const fee = s.fees[mi] ?? s.fees[0];
+    const paid = (document.querySelector('input[name="ra"]:checked') as HTMLInputElement).value === 'paid';
+    $('c-ra-wrap').hidden = !paid;
+    $('c-pub-wrap').hidden = !s.publication;
+    const ra = paid ? num('c-ra') : 0;
+    const svc = num('c-svc');
+    const pub = s.publication ? num('c-pub') : 0;
+    const other = num('c-other');
+    const biennialTimes = Math.floor(years / 2);
+    const rows: [string, number, string][] = [
+      [`State fee to form (${fee.method.toLowerCase()})`, fee.amount, 'once'],
+      ...(svc ? [['Formation service', svc, 'once'] as [string, number, string]] : []),
+      ...(pub ? [['Newspaper publication', pub, 'once'] as [string, number, string]] : []),
+      ...(s.annual || !s.biennial ? [[`Yearly state fees${s.annualNames.length ? ` (${s.annualNames.join(', ')})` : ''}`, s.annual * years, `${usd(s.annual)}${s.annualIsMinimum ? ' minimum' : ''} × ${years}`] as [string, number, string]] : []),
+      ...(s.biennial ? [[`Every two years (${s.biennialNames.join(', ')})`, s.biennial * biennialTimes, `${usd(s.biennial)} × ${biennialTimes}`] as [string, number, string]] : []),
+      ...(ra ? [['Registered agent', ra * years, `${usd(ra)} × ${years}`] as [string, number, string]] : []),
+      ...(other ? [['Other yearly costs', other * years, `${usd(other)} × ${years}`] as [string, number, string]] : []),
+    ];
+    const total = rows.reduce((n, r) => n + r[1], 0);
+    $('o-title').textContent = s.name;
+    $('o-total').textContent = usd(total) + (s.annualIsMinimum || s.conditional.length ? '+' : '');
+    $('o-years').textContent = `over ${years} year${years > 1 ? 's' : ''}`;
+    $('o-rows').innerHTML = rows.map(([label, amt, how]) => `<tr><th scope="row">${esc(label)}<small>${esc(how)}</small></th><td>${usd(amt)}</td></tr>`).join('');
+    const notes: string[] = [];
+    if (fee.note) notes.push(esc(fee.note));
+    if (s.annualIsMinimum) notes.push('The yearly fee shown is the minimum; it can be higher.');
+    s.conditional.forEach((c) => notes.push(`Not included: the ${esc(c.name)}, which applies only if ${esc(c.appliesIf)}${c.amount ? ` (from ${usd(c.amount)})` : ''}.`));
+    if (s.publication) notes.push(`${esc(s.name)} requires newspaper publication; newspapers set their own prices.`);
+    if (!s.raRequired) notes.push(`A registered agent is optional in ${esc(s.name)}.`);
+    if (s.firstDue) notes.push(`Filing due: ${esc(s.firstDue)}.`);
+    notes.push(`State fees verified ${esc(s.verified)}.`);
+    $('o-notes').innerHTML = notes.map((n) => `<li>${n}</li>`).join('');
+    const link = $<HTMLAnchorElement>('o-link');
+    link.href = `/llc/${s.slug}/`;
+    link.textContent = `Read the ${s.name} guide`;
+  }
+
+  stateSel.addEventListener('change', () => { renderMethods(); update(); });
+  document.getElementById('calc')!.addEventListener('input', update);
+  document.getElementById('calc')!.addEventListener('change', update);
+  const fromUrl = new URLSearchParams(location.search).get('state');
+  if (fromUrl && data.some((d) => d.slug === fromUrl)) stateSel.value = fromUrl;
+  renderMethods();
+  update();
+</script>
+
+<style is:global>
+  .calc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; margin-bottom: 48px; }
+  @media (max-width: 860px) { .calc { grid-template-columns: 1fr; } }
+  .calc-form { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; display: grid; gap: 18px; }
+  .fld, .money { display: grid; gap: 6px; border: 0; padding: 0; margin: 0; }
+  .fld > span, .fld > legend, .money > span:first-child { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-2); padding: 0; }
+  select, .in { font: inherit; border: 1px solid var(--line); border-radius: var(--radius); padding: 9px 12px; background: var(--bg); color: var(--ink); }
+  .in { display: flex; align-items: center; gap: 6px; }
+  .in input { border: 0; background: transparent; font: inherit; width: 100%; color: var(--ink); }
+  .in input:focus { outline: none; }
+  .in:focus-within, select:focus { outline: 3px solid var(--red-soft); border-color: var(--red); }
+  .radios { display: grid; gap: 6px; font-size: 0.95rem; }
+  .radios input { accent-color: var(--red); margin-right: 6px; }
+  .calc-out { background: var(--night); color: var(--on-night); border-radius: var(--radius); padding: 26px; position: sticky; top: 20px; }
+  .calc-out .eyebrow { color: var(--red-on-night); }
+  .total { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .total span { font-family: var(--font-head); font-size: 3.6rem; line-height: 1; }
+  .total small { color: var(--on-night-2); }
+  .calc-out table { width: 100%; margin: 18px 0 8px; font-size: 0.92rem; }
+  .calc-out th, .calc-out td { border-bottom: 1px solid var(--night-line); padding: 10px 0; color: var(--on-night); background: transparent; }
+  .calc-out th { font-weight: 400; }
+  .calc-out th small { display: block; color: var(--on-night-2); font-size: 0.8rem; }
+  .calc-out td { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; vertical-align: top; }
+  .notes { font-size: 0.85rem; color: var(--on-night-2); padding-left: 1.1em; margin: 12px 0 20px; }
+</style>

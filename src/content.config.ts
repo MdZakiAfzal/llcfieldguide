@@ -9,7 +9,8 @@ import { z } from 'astro/zod';
 
 // ---------- primitives ----------
 
-const isoDate = z.iso.date(); // "YYYY-MM-DD"
+// "YYYY-MM-DD". Markdown frontmatter (YAML) turns unquoted dates into Date objects, so accept those too.
+const isoDate = z.preprocess((v) => (v instanceof Date ? v.toISOString().slice(0, 10) : v), z.iso.date());
 const money = z.number().nonnegative();
 /** Ids of entries in the state's `sources` array that back this group of facts. */
 const src = z.array(z.string()).min(1);
@@ -21,7 +22,8 @@ const source = z.object({
   url: z.url(),
   /** Date someone opened this URL and confirmed the facts citing it. */
   accessed: isoDate,
-  kind: z.enum(['fee-schedule', 'form', 'statute', 'agency-page', 'faq', 'instructions']),
+  /** provider-page = a company's own page (bank, formation service), used only for that company's own terms or prices. */
+  kind: z.enum(['fee-schedule', 'form', 'statute', 'agency-page', 'faq', 'instructions', 'provider-page']),
 });
 
 /**
@@ -191,4 +193,39 @@ const stateNotes = defineCollection({
   }),
 });
 
-export const collections = { states, stateNotes };
+/**
+ * Long-form guides (src/content/guides/<slug>.md): non-resident topics, EIN, Form 5472, explainers.
+ * Same rule as state data: every fact cites a listed official source. In the Markdown body, cite with
+ * [[source-id]] or [[id-1, id-2]]; the page template turns these into numbered citations and the build
+ * fails on an unknown id. Drafts render only in `astro dev`.
+ */
+const guides = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/guides' }),
+  schema: z
+    .object({
+      /** H1. */
+      title: z.string(),
+      /** <title> tag if it should differ from the H1. */
+      seoTitle: z.string().optional(),
+      /** Meta description, also shown as the lede under the H1. */
+      description: z.string().max(200),
+      /** URL section: /non-resident/<slug>/ or /guides/<slug>/. */
+      section: z.enum(['non-resident', 'guides']),
+      eyebrow: z.string().optional(),
+      status: z.enum(['verified', 'draft']),
+      lastVerified: isoDate,
+      /** 3–5 one-sentence key points shown in a box at the top. May contain [[id]] citations. */
+      takeaways: z.array(z.string()).default([]),
+      sources: z.array(source).min(1),
+      /** FAQ (also emitted as FAQPage JSON-LD). Answers may contain [[id]] citations. */
+      faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
+      /** Sort order on hub pages (lower first). */
+      order: z.number().default(100),
+    })
+    .superRefine((g, ctx) => {
+      if (new Set(g.sources.map((s) => s.id)).size !== g.sources.length)
+        ctx.addIssue({ code: 'custom', path: ['sources'], message: 'duplicate source id' });
+    }),
+});
+
+export const collections = { states, stateNotes, guides };

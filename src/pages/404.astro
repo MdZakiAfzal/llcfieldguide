@@ -1,0 +1,21 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import StateSearch from '../components/StateSearch.astro';
+
+const slugs = (await getCollection('states', (s) => s.data.status === 'verified')).map((e) => e.data.slug);
+---
+
+<Base title="Page not found" description="This page doesn't exist." noindex>
+  <PageHeader slot="hero" eyebrow="404" title="We couldn't find that page" lede="It may have moved, or the state you're looking for hasn't been verified yet." />
+  <div class="notfound">
+    <StateSearch verified={slugs} />
+  </div>
+  <p>Or go to <a href="/llc/">LLC fees by state</a> or the <a href="/">home page</a>.</p>
+</Base>
+
+<style>
+  .notfound { background: var(--night); border-radius: var(--radius); padding: 24px 28px 8px; max-width: 560px; margin-bottom: 1.5em; }
+  .notfound :global(.state-search) { margin-top: 0; }
+</style>

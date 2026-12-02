@@ -35,6 +35,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; font: 17px/1.65 var(--font); color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; }
 img, svg { max-width: 100%; height: auto; }
@@ -261,3 +262,13 @@ a.card:hover { border-color: var(--ink); color: var(--ink); transform: translate
 .cta-band { background: var(--night); color: var(--on-night); border-radius: var(--radius); padding: 40px 44px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
 .cta-band h2 { margin: 0; color: var(--on-night); max-width: 22ch; }
 .cta-band p { margin: 8px 0 0; color: var(--on-night-2); }
+
+/* ================= guides ================= */
+.takeaways { background: var(--paper); border: 0; border-left: 3px solid var(--red); border-radius: 0 var(--radius) var(--radius) 0; }
+.takeaways strong { font-size: 0.74rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--red-text); }
+.takeaways ul { margin: 8px 0 0; padding-left: 1.1em; }
+.guide-body h2 { scroll-margin-top: 20px; }
+.guide-body table { display: block; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); margin: 1em 0 1.4em; }
+.guide-body blockquote { margin: 1.2em 0; padding: 12px 18px; background: var(--paper); border-left: 3px solid var(--red); border-radius: 0 var(--radius) var(--radius) 0; }
+.guide-body blockquote > :last-child { margin-bottom: 0; }
+.guide-body ol > li::marker { color: var(--red-text); font-weight: 600; }

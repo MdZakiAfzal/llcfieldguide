@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { COMPARISONS } from '../../data/comparisons';
+
+const verified = new Map((await getCollection('states', (s) => s.data.status === 'verified')).map((e) => [e.data.slug, e.data]));
+const list = COMPARISONS.filter((c) => c.states.every((x) => verified.has(x))).map((c) => ({ slug: c.slug, names: c.states.map((x) => verified.get(x)!.name) }));
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Compare', href: '/compare/' },
+];
+---
+
+<Base title="Compare States for Your LLC" description="State LLC fees and rules side by side, generated from verified data with every figure cited to the official source.">
+  <PageHeader slot="hero" crumbs={crumbs} eyebrow="Compare" title="Compare states" lede="Side-by-side fees and rules for the states people weigh up most, from our verified data." />
+  <div class="cards">
+    <a class="card" href="/llc/cheapest-states/">
+      <h3>Cheapest states to form an LLC</h3>
+      <p class="muted" style="margin:8px 0 0;font-size:.92rem">Every verified state ranked by the fee to form and the yearly fee.</p>
+      <span class="go">See the ranking →</span>
+    </a>
+    {list.map((c) => (
+      <a class="card" href={`/compare/${c.slug}/`}>
+        <h3>{c.names.join(' vs ')}</h3>
+        <span class="go">Compare →</span>
+      </a>
+    ))}
+  </div>
+</Base>

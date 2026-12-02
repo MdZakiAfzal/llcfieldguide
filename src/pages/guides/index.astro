@@ -1,0 +1,36 @@
+---
+/** HUB: every published guide, grouped by section. */
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+
+const all = (await getCollection('guides', (g) => g.data.status === 'verified' || import.meta.env.DEV)).sort((a, b) => a.data.order - b.data.order);
+const groups = [
+  { title: 'Non-resident founders', base: '/non-resident/', items: all.filter((g) => g.data.section === 'non-resident') },
+  { title: 'LLC basics', base: '/guides/', items: all.filter((g) => g.data.section === 'guides') },
+].filter((x) => x.items.length);
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Guides', href: '/guides/' },
+];
+---
+
+<Base title="LLC Guides" description="Plain-English guides to forming and running a US LLC, with every fact cited to an official source.">
+  <PageHeader slot="hero" crumbs={crumbs} eyebrow="Guides" title="LLC guides" lede="Plain-English guides to forming and running a US LLC. Every fact is cited to an official source and dated." />
+  {groups.length === 0 && <p>Guides are on the way. Meanwhile, see <a href="/llc/">LLC fees by state</a>.</p>}
+  {groups.map((grp) => (
+    <section>
+      <h2 style="margin-top:0">{grp.title}</h2>
+      <div class="cards">
+        {grp.items.map((e) => (
+          <a class="card" href={`${grp.base}${e.id}/`}>
+            <h3>{e.data.title.replace(/\s*\(\d{4}\)$/, '')}</h3>
+            {e.data.status === 'draft' && <span class="badge stale">Draft</span>}
+            <p class="muted" style="margin:10px 0 0;font-size:.92rem">{e.data.description}</p>
+            <span class="go">Read the guide →</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  ))}
+</Base>
