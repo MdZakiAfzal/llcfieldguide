@@ -27,9 +27,17 @@ So one verified state = 3 pages, and the topic guides are written alongside the 
 | **You** | Pick the look | Done: C "Editorial" |
 | **Claude** | Set up git (local repository, first commits) | Done |
 | **Claude** | Apply the look site-wide: one fixed theme, logo, favicons, fonts, new home page (hero, state search, 50-state tile map, cards, fee chart), redesigned state guide and hub | Done (Dec 3) |
-| **Claude** | Review and publish the 6 states being researched now: Florida, Texas, Nevada, California, New York, Georgia | In progress |
-| **You** | Create an empty **private** GitHub repo (no README) and send me its URL. I push the code so there's an off-machine backup; Cloudflare deploys from it later | Any time this week |
+| **Claude** | Review and publish the 6 states being researched now: Florida, Texas, Nevada, California, New York, Georgia | Done (Dec 3): quotes checked against saved official files; GA, FL, NV fee schedules re-checked live |
+| **You** | Create an empty **private** GitHub repo (no README) and send me its URL. I push the code so there's an off-machine backup; Cloudflare deploys from it later | Repo created (public). Push waiting on: make it private, or OK public |
 | **You** | Decide what goes on the About page: your real name and photo (strongest trust signal for a money/legal topic and for affiliate approvals), or first name + a short bio | Before Dec 10 |
+
+## Built ahead of schedule (Dec 3)
+
+- Guide system (Markdown + citations, drafts only in dev), non-resident and guides hubs
+- Per-state annual report pages (with .ics calendar reminders) and registered agent pages: 3 pages per verified state
+- Curated comparisons (WY/DE/NM, WY/DE, WY/NM, WY/NV), cheapest-states ranking, LLC cost calculator
+- Branded share images for every page; 404, robots.txt, security headers; launch checklist (`07-launch-checklist.md`)
+- In research: 4 launch guides (pillar, EIN without SSN, ITIN vs EIN, Form 5472) and 9 more states (NC, PA, OH, MI, IL, NJ, VA, WA, AZ)
 
 ## Phase 1: build the launch set (Mon Dec 7 → Fri Dec 11)
 

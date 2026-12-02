@@ -44,7 +44,7 @@ const crumbs = [
   <div class="table-wrap">
     <table>
       <thead>
-        <tr><th>State</th><th class="num">Filing fee</th><th class="num">Yearly state fee</th><th>Annual filing due</th><th>Last verified</th></tr>
+        <tr><th>State</th><th class="num">Filing fee</th><th class="num">Yearly state fee</th><th>Annual filing due</th><th>More</th><th>Last verified</th></tr>
       </thead>
       <tbody>
         {states.map((s) => {
@@ -55,6 +55,7 @@ const crumbs = [
               <td class="num">{usd(formationFee(s))}</td>
               <td class="num">{yearlyLabel(s)}</td>
               <td>{o ? dueSummary(o) : 'No annual report'}</td>
+              <td class="nowrap"><a href={`/llc/${s.slug}/annual-report/`}>Annual report</a> · <a href={`/llc/${s.slug}/registered-agent/`}>Agent</a></td>
               <td class="nowrap">{longDate(s.lastVerified)}</td>
             </tr>
           );
