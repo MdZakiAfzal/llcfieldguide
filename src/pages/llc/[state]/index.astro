@@ -301,6 +301,7 @@ const jsonLd = [
       </ol>
 
       <h2 id="registered-agent">Registered agent rules in {s.name}</h2>
+      <p><a href={`/llc/${s.slug}/registered-agent/`}>Full {s.name} registered agent rules, compared with other states →</a></p>
       <ul>
         <li>Physical {s.name} street address required: <strong>{ra.physicalAddressRequired ? 'Yes' : 'No'}</strong>.<Cite refs={cite(ra.src)} /></li>
         <li>Who can serve: {ra.whoMayServe}<Cite refs={cite(ra.src)} /></li>

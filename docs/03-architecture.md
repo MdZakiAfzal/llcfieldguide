@@ -14,15 +14,16 @@ Lowercase, hyphenated, trailing slash, no dates in URLs (dates go in titles, so 
 
 ```
 /                                   Home (hubs + tools + latest updates)
-/llc/                               All-states table: filing fee, yearly fee, due date (sortable)
+/llc/                               All-states table: filing fee, yearly fee, due date   ← built
+/llc/cheapest-states/               Ranking generated from verified data                ← built
 /llc/wyoming/                       ★ State formation guide (template A)            ← built
-/llc/wyoming/annual-report/         Annual report / annual tax (template B)
-/llc/wyoming/registered-agent/      Registered agent rules (template C)
+/llc/wyoming/annual-report/         Annual report / annual tax (template B)          ← built (with .ics reminder)
+/llc/wyoming/registered-agent/      Registered agent rules (template C)              ← built
 /llc/wyoming/dissolve/              (phase 2) dissolution
 /llc/wyoming/foreign-registration/  (phase 2) registering an out-of-state LLC
 
 /compare/                           Index of comparisons
-/compare/wyoming-vs-delaware-llc/   State vs state (template D, curated pairs only)
+/compare/wyoming-vs-delaware-llc/   State vs state (template D, curated pairs only)   ← built (src/data/comparisons.ts)
 /compare/zenbusiness-vs-bizee/      Provider vs provider (template F2)
 
 /non-resident/                      Hub: forming a US LLC from abroad
@@ -37,7 +38,7 @@ Lowercase, hyphenated, trailing slash, no dates in URLs (dates go in titles, so 
 /services/zenbusiness/              Provider review (template F1): public pricing/features only
 
 /tools/                             Tools index
-/tools/llc-cost-calculator/         State fees + optional provider + RA → first-year and yearly cost
+/tools/llc-cost-calculator/         State fees + optional provider + RA → first-year and yearly cost   ← built
 /tools/which-state/                 "Which state should I form in?" quiz
 /tools/annual-report-calendar/      Pick state + formation date → .ics reminder file
 

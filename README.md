@@ -25,7 +25,11 @@ src/data/federal.ts              ← IRS/federal facts shared by all state pages
 src/content/state-notes/<slug>.md← optional hand-written tips + FAQ per state
 src/content.config.ts            ← Zod schema that validates the data at build time
 src/pages/llc/[state]/index.astro← state formation guide template (one page per verified state)
+src/pages/llc/[state]/annual-report.astro, registered-agent.astro ← per-state templates B and C
 src/pages/llc/index.astro        ← all-states table
+src/pages/llc/cheapest-states.astro, src/pages/compare/ ← rankings and curated comparisons (src/data/comparisons.ts)
+src/content/guides/<slug>.md     ← long-form guides (see docs/06-guide-format.md)
+src/pages/tools/                 ← client-side tools (cost calculator)
 src/lib/format.ts                ← money/date/due-date formatting, cost helpers
 src/config/site.ts               ← brand name, domain, nav
 docs/                            ← research and plans (affiliates, keywords, architecture, launch plan, brand)

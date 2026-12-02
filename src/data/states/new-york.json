@@ -301,7 +301,7 @@
       "physicalAddressRequired": false,
       "whoMayServe": "New York makes the Secretary of State every LLC's agent for service of process. In the Articles you give a mailing address, in or outside New York, where the Secretary of State sends any legal papers it receives. A separate registered agent is optional. If you name one, it must be a person who lives in New York or has a New York business address, or an LLC or corporation formed in or authorized to do business in New York.",
       "canBeOwnAgent": true,
-      "ownAgentConditions": "if you live in New York or have a New York business address; naming a registered agent is optional",
+      "ownAgentConditions": "if you live in New York or have a New York business address",
       "notes": [
         {
           "text": "Keep the mailing address on file current. Lawsuits against New York LLCs are often started by serving the Secretary of State, which forwards the papers to that address.",

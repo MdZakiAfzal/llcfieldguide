@@ -1,0 +1,137 @@
+---
+/**
+ * TEMPLATE C: registered agent rules — /llc/<state>/registered-agent/
+ * Targets: "can I be my own registered agent in <state>", "<state> registered agent requirements".
+ * Built from `llc.registeredAgent` plus agent-related fees in `llc.otherFees`; ends with a cross-state table.
+ */
+import type { GetStaticPaths } from 'astro';
+import { getCollection } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import PageHeader from '../../../components/PageHeader.astro';
+import Cite from '../../../components/Cite.astro';
+import SourceList from '../../../components/SourceList.astro';
+import Disclosure from '../../../components/Disclosure.astro';
+import { citer, noteParts } from '../../../lib/cite';
+import { usd, longDate, monthYear, isStale } from '../../../lib/format';
+import { SITE } from '../../../config/site';
+import type { StateData } from '../../../content.config';
+
+export const getStaticPaths = (async () => {
+  const all = (await getCollection('states', (s) => s.data.status === 'verified')).map((e) => e.data);
+  return all.map((s) => ({ params: { state: s.slug }, props: { s, all } }));
+}) satisfies GetStaticPaths;
+
+const { s, all } = Astro.props as { s: StateData; all: StateData[] };
+const ra = s.llc.registeredAgent;
+const cite = citer(s.sources);
+const year = s.lastVerified.slice(0, 4);
+const stale = isStale(s.lastVerified);
+const notes = ra.notes.map((n) => noteParts(n, ra.src));
+const agentFees = s.llc.otherFees.filter((x) => /agent/i.test(x.item));
+const others = [...all].sort((a, b) => a.name.localeCompare(b.name));
+
+const answer = ra.canBeOwnAgent ? `Yes${ra.ownAgentConditions ? `, ${ra.ownAgentConditions}` : ''}.` : 'No.';
+const title = `Can You Be Your Own Registered Agent in ${s.name}? (${year})`;
+const description = `${answer} ${s.name}'s registered agent rules, who can serve, and the fee to change agents, from official ${s.name} sources verified ${monthYear(s.lastVerified)}.`;
+const url = new URL(Astro.url.pathname, Astro.site ?? SITE.url).href;
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'LLC by state', href: '/llc/' },
+  { label: s.name, href: `/llc/${s.slug}/` },
+  { label: 'Registered agent', href: `/llc/${s.slug}/registered-agent/` },
+];
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'Article', headline: title, description, dateModified: s.lastVerified, mainEntityOfPage: url, publisher: { '@type': 'Organization', name: SITE.publisher, url: SITE.url }, citation: s.sources.map((x) => x.url) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.label, item: new URL(c.href, SITE.url).href })) },
+];
+---
+
+<Base title={title} description={description} jsonLd={jsonLd} ogType="article" ogImage={`/og/llc/${s.slug}.png`}>
+  <PageHeader slot="hero" crumbs={crumbs} eyebrow={`${s.name} · Registered agent`} title={`Registered agent rules in ${s.name} (${year})`}>
+    <p class="meta">
+      <span class={stale ? 'badge stale' : 'badge'}>{stale ? 'Re-verification due' : 'Verified'}</span>{' '}
+      Checked against official {s.name} sources on <time datetime={s.lastVerified}>{longDate(s.lastVerified)}</time>.
+    </p>
+  </PageHeader>
+
+  <div class="page has-toc">
+    <article class="prose">
+      <Disclosure />
+      <div class="box takeaways">
+        <strong>Short answer</strong>
+        {ra.physicalAddressRequired ? (
+          <p style="margin:8px 0 0">
+            Can you be your own registered agent in {s.name}? <strong>{answer}</strong> Whoever serves needs a physical {s.name} street address.<Cite refs={cite(ra.src)} />
+          </p>
+        ) : (
+          <p style="margin:8px 0 0">
+            Do you need a registered agent in {s.name}? <strong>No, it's optional.</strong>{' '}
+            {ra.canBeOwnAgent ? `If you name one, you can serve yourself${ra.ownAgentConditions ? ` ${ra.ownAgentConditions}` : ''}.` : ''}<Cite refs={cite(ra.src)} />
+          </p>
+        )}
+      </div>
+
+      <h2 id="who">Who can be a registered agent in {s.name}</h2>
+      <p>{ra.whoMayServe}<Cite refs={cite(ra.src)} /></p>
+      {ra.statute && <p class="muted">Law: {ra.statute}.</p>}
+
+      <h2 id="own">Being your own registered agent</h2>
+      {!ra.physicalAddressRequired ? (
+        <p>A registered agent is optional in {s.name}.{ra.canBeOwnAgent && ` If you name one, you can serve yourself${ra.ownAgentConditions ? ` ${ra.ownAgentConditions}` : ''}.`}<Cite refs={cite(ra.src)} /></p>
+      ) : ra.canBeOwnAgent ? (
+        <p>You can serve as your LLC's registered agent{ra.ownAgentConditions ? ` ${ra.ownAgentConditions}` : ''}.<Cite refs={cite(ra.src)} /> If you don't meet that, you need someone who does: a person you trust, or a commercial registered agent, which charges a yearly fee set by the company, not the state.</p>
+      ) : (
+        <p>{s.name} doesn't let you serve as your own registered agent.<Cite refs={cite(ra.src)} /> You need someone who meets the rules above, such as a commercial registered agent, which charges a yearly fee set by the company, not the state.</p>
+      )}
+      {notes.length > 0 && <ul>{notes.map((n) => <li>{n.text}<Cite refs={cite(n.src)} /></li>)}</ul>}
+
+      {agentFees.length > 0 && (
+        <>
+          <h2 id="change">Changing your registered agent</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Filing</th><th class="num">State fee</th></tr></thead>
+              <tbody>{agentFees.map((x) => <tr><td>{x.item}{x.note && <><br /><small>{x.note}</small></>}<Cite refs={cite(x.src)} /></td><td class="num">{usd(x.amount)}</td></tr>)}</tbody>
+            </table>
+          </div>
+        </>
+      )}
+
+      <h2 id="other-states">Can you be your own agent in other states?</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>State</th><th>Own agent?</th><th>Agent required?</th></tr></thead>
+          <tbody>
+            {others.map((o) => (
+              <tr>
+                <th scope="row">{o.slug === s.slug ? o.name : <a href={`/llc/${o.slug}/registered-agent/`}>{o.name}</a>}</th>
+                <td>{o.llc.registeredAgent.canBeOwnAgent ? `Yes${o.llc.registeredAgent.ownAgentConditions ? `, ${o.llc.registeredAgent.ownAgentConditions}` : ''}` : 'No'}</td>
+                <td>{o.llc.registeredAgent.physicalAddressRequired ? 'Yes, in-state street address' : 'Optional'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="muted">Each state's rule is cited on its own page. Only verified states are listed.</p>
+
+      <h2 id="next">Related</h2>
+      <ul>
+        <li><a href={`/llc/${s.slug}/`}>How to form an LLC in {s.name}</a></li>
+        <li><a href={`/llc/${s.slug}/annual-report/`}>{s.name} annual report and yearly fees</a></li>
+        <li><a href={`/tools/llc-cost-calculator/?state=${s.slug}`}>LLC cost calculator</a>: add an agent's yearly price to see the total</li>
+      </ul>
+
+      <SourceList sources={s.sources} lastVerified={s.lastVerified} stateName={s.name} />
+    </article>
+    <aside class="toc" aria-label="On this page">
+      <strong>On this page</strong>
+      <ol>
+        <li><a href="#who">Who can serve</a></li>
+        <li><a href="#own">Being your own agent</a></li>
+        {agentFees.length > 0 && <li><a href="#change">Changing agents</a></li>}
+        <li><a href="#other-states">Other states</a></li>
+        <li><a href="#sources">Sources</a></li>
+      </ol>
+    </aside>
+  </div>
+</Base>
