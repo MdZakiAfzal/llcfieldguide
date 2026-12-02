@@ -1,0 +1,344 @@
+{
+  "slug": "florida",
+  "name": "Florida",
+  "abbr": "FL",
+  "status": "verified",
+  "lastVerified": "2026-12-03",
+  "sources": [
+    {
+      "id": "fl-llc-fees",
+      "title": "LLC Fees",
+      "publisher": "Florida Department of State, Division of Corporations",
+      "url": "https://dos.fl.gov/sunbiz/forms/fees/llc-fees/",
+      "accessed": "2026-12-03",
+      "kind": "fee-schedule"
+    },
+    {
+      "id": "fl-start-llc",
+      "title": "Florida Limited Liability Company: Articles of Organization (Start E-Filing)",
+      "publisher": "Florida Department of State, Division of Corporations",
+      "url": "https://dos.fl.gov/sunbiz/start-business/efile/fl-llc/",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "fl-llc-instructions",
+      "title": "Instructions for Articles of Organization (FL LLC)",
+      "publisher": "Florida Department of State, Division of Corporations",
+      "url": "https://dos.fl.gov/sunbiz/start-business/efile/fl-llc/instructions/",
+      "accessed": "2026-12-03",
+      "kind": "instructions"
+    },
+    {
+      "id": "fl-articles-form",
+      "title": "Articles of Organization for Florida Limited Liability Company (form CR2E047, with instructions)",
+      "publisher": "Florida Department of State, Division of Corporations",
+      "url": "https://form.sunbiz.org/pdf/cr2e047.pdf",
+      "accessed": "2026-12-03",
+      "kind": "form"
+    },
+    {
+      "id": "fl-llc-forms",
+      "title": "Limited Liability Company Forms",
+      "publisher": "Florida Department of State, Division of Corporations",
+      "url": "https://dos.fl.gov/sunbiz/forms/limited-liability-company/",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "fl-annual-report",
+      "title": "File Annual Report",
+      "publisher": "Florida Department of State, Division of Corporations",
+      "url": "https://dos.fl.gov/sunbiz/manage-business/efile/annual-report/",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "fl-faq",
+      "title": "Division FAQs",
+      "publisher": "Florida Department of State, Division of Corporations",
+      "url": "https://dos.fl.gov/sunbiz/about-us/faqs/",
+      "accessed": "2026-12-03",
+      "kind": "faq"
+    },
+    {
+      "id": "fl-foreign-form",
+      "title": "Application by Foreign Limited Liability Company for Authorization to Transact Business in Florida (form CR2E027, with instructions)",
+      "publisher": "Florida Department of State, Division of Corporations",
+      "url": "https://dos.fl.gov/media/702554/cr2e027.pdf",
+      "accessed": "2026-12-03",
+      "kind": "form"
+    },
+    {
+      "id": "fl-statute-605",
+      "title": "2026 Florida Statutes, Chapter 605 (Florida Revised Limited Liability Company Act)",
+      "publisher": "Florida Legislature",
+      "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0600-0699/0605/0605.html",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "fl-statute-607193",
+      "title": "2026 Florida Statutes, s. 607.193 (Supplemental corporate fee)",
+      "publisher": "Florida Legislature",
+      "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0600-0699/0607/Sections/0607.193.html",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    }
+  ],
+  "agency": {
+    "name": "Florida Department of State, Division of Corporations (Sunbiz)",
+    "url": "https://dos.fl.gov/sunbiz/",
+    "onlineFilingUrl": "https://efile.sunbiz.org/llc_file.html",
+    "businessSearchUrl": "https://search.sunbiz.org/Inquiry/CorporationSearch/ByName",
+    "src": [
+      "fl-start-llc",
+      "fl-annual-report"
+    ]
+  },
+  "llc": {
+    "statute": {
+      "citation": "Florida Revised Limited Liability Company Act, Chapter 605, Florida Statutes",
+      "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0600-0699/0605/0605.html",
+      "src": [
+        "fl-statute-605"
+      ]
+    },
+    "formation": {
+      "document": "Articles of Organization",
+      "formId": "CR2E047",
+      "formUrl": "https://form.sunbiz.org/pdf/cr2e047.pdf",
+      "methods": [
+        "online",
+        "mail"
+      ],
+      "fees": [
+        {
+          "method": "online",
+          "amount": 125,
+          "note": "$100 filing fee plus $25 registered agent designation. Pay by credit or debit card or a prepaid Sunbiz E-File account.",
+          "src": [
+            "fl-llc-fees",
+            "fl-start-llc",
+            "fl-statute-605"
+          ]
+        },
+        {
+          "method": "mail",
+          "amount": 125,
+          "note": "$100 filing fee plus $25 registered agent designation. Pay by check or money order payable to the Florida Department of State.",
+          "src": [
+            "fl-llc-fees",
+            "fl-articles-form"
+          ]
+        }
+      ],
+      "processing": [],
+      "expedite": [],
+      "notes": [
+        {
+          "text": "The Division doesn't publish a standard processing time. Online and mailed filings are processed in the order received. Online filers get the confirmation by email once the filing is examined and approved.",
+          "src": [
+            "fl-start-llc",
+            "fl-llc-forms"
+          ]
+        },
+        {
+          "text": "Card payments are accepted only for online filings. To file on paper, mail the form with a check or money order.",
+          "src": [
+            "fl-start-llc"
+          ]
+        },
+        {
+          "text": "Optional extras when you file: a certified copy of your Articles costs $30 and a certificate of status costs $5.",
+          "src": [
+            "fl-start-llc",
+            "fl-llc-instructions"
+          ]
+        },
+        {
+          "text": "You can set an effective date up to 5 business days before or 90 days after the Division receives your Articles. If you form between October 1 and December 31 but won't do business until the next year, a January 1 effective date pushes your first annual report back a year.",
+          "src": [
+            "fl-llc-instructions",
+            "fl-articles-form"
+          ]
+        },
+        {
+          "text": "Once submitted, online Articles of Organization can't be changed, canceled or refunded.",
+          "src": [
+            "fl-start-llc"
+          ]
+        },
+        {
+          "text": "The printable Articles form (CR2E047, revised 2/17) still says name reservations aren't available. The Division's fee page and FAQ now list a $25 reservation for 120 days, and s. 605.01125 allows it.",
+          "src": [
+            "fl-articles-form",
+            "fl-llc-fees",
+            "fl-faq",
+            "fl-statute-605"
+          ]
+        }
+      ],
+      "src": [
+        "fl-articles-form",
+        "fl-llc-instructions",
+        "fl-start-llc"
+      ]
+    },
+    "nameReservation": {
+      "available": true,
+      "fee": 25,
+      "duration": "120 days (not renewable)",
+      "src": [
+        "fl-llc-fees",
+        "fl-faq",
+        "fl-statute-605"
+      ]
+    },
+    "registeredAgent": {
+      "physicalAddressRequired": true,
+      "whoMayServe": "Your registered agent can be an individual who lives in Florida or a business entity with an active Florida filing or registration. The agent needs a Florida street address (no P.O. box) and must sign to accept the appointment.",
+      "canBeOwnAgent": true,
+      "ownAgentConditions": "if you live in Florida (the LLC itself can't be its own registered agent, but a member or manager can)",
+      "notes": [
+        {
+          "text": "If a business entity is your agent, an individual principal of that entity signs the acceptance. Online, the agent types their name in the signature block.",
+          "src": [
+            "fl-llc-instructions"
+          ]
+        }
+      ],
+      "statute": "s. 605.0113, F.S.",
+      "src": [
+        "fl-llc-instructions",
+        "fl-faq",
+        "fl-statute-605"
+      ]
+    },
+    "recurring": [
+      {
+        "id": "annual-report",
+        "name": "Annual Report",
+        "agency": "Florida Department of State, Division of Corporations",
+        "frequency": "annual",
+        "fee": {
+          "amount": 138.75,
+          "basis": "flat",
+          "formula": "$50 annual report fee plus the $88.75 supplemental corporate fee"
+        },
+        "due": {
+          "type": "window",
+          "start": {
+            "month": 1,
+            "day": 1
+          },
+          "end": {
+            "month": 5,
+            "day": 1
+          }
+        },
+        "dueText": "File between January 1 and May 1 each year. Online filings are accepted until 11:59 p.m. Eastern on May 1. If you pay by check, the voucher and check must be postmarked by May 1.",
+        "firstDue": "Your first report is due between January 1 and May 1 of the year after your Articles of Organization take effect.",
+        "late": "A $400 late fee is added after May 1, so the report costs $538.75. The Division says there's no provision to waive it.",
+        "consequence": "If the report isn't filed by the third Friday in September, the Division administratively dissolves the LLC at the close of business on the fourth Friday in September. Reinstatement costs $100 plus the annual report fees owed.",
+        "howToFile": "Online on Sunbiz. Pay by credit or debit card or a prepaid Sunbiz E-File account, or choose \"Pay by Check\" and mail the printed voucher with a check or money order. Card filings post immediately.",
+        "filingUrl": "https://services.sunbiz.org/Filings/AnnualReport/FilingStart",
+        "src": [
+          "fl-annual-report",
+          "fl-llc-fees",
+          "fl-articles-form",
+          "fl-statute-605",
+          "fl-statute-607193"
+        ]
+      }
+    ],
+    "privacy": {
+      "membersListedInFormation": false,
+      "details": "The Articles of Organization only need the LLC's name, principal office and mailing addresses, and registered agent. Listing managers or authorized representatives is optional. Each annual report must name at least one person with authority to manage the LLC, and everything you submit becomes public on Sunbiz.",
+      "src": [
+        "fl-llc-instructions",
+        "fl-statute-605",
+        "fl-annual-report"
+      ]
+    },
+    "publication": {
+      "required": false,
+      "details": "Florida's LLC Act doesn't require new LLCs to publish a notice in a newspaper.",
+      "src": [
+        "fl-statute-605"
+      ]
+    },
+    "operatingAgreement": {
+      "requiredByStatute": false,
+      "details": "Florida's LLC Act doesn't require one. If you have one, it can be oral, implied, in a record, or any combination of these.",
+      "src": [
+        "fl-statute-605"
+      ]
+    },
+    "foreignRegistration": {
+      "document": "Application by Foreign Limited Liability Company for Authorization to Transact Business in Florida",
+      "fee": 125,
+      "note": "$100 filing fee plus $25 registered agent designation. Include a certificate of existence from your home state dated within the last 90 days.",
+      "src": [
+        "fl-foreign-form",
+        "fl-llc-fees",
+        "fl-statute-605"
+      ]
+    },
+    "otherFees": [
+      {
+        "item": "Certificate of status",
+        "amount": 5,
+        "src": [
+          "fl-llc-fees"
+        ]
+      },
+      {
+        "item": "Certified copy of a record",
+        "amount": 30,
+        "src": [
+          "fl-llc-fees"
+        ]
+      },
+      {
+        "item": "Amended annual report",
+        "amount": 50,
+        "src": [
+          "fl-llc-fees",
+          "fl-annual-report"
+        ]
+      },
+      {
+        "item": "Amendment to the Articles (any other amendment)",
+        "amount": 25,
+        "src": [
+          "fl-llc-fees"
+        ]
+      },
+      {
+        "item": "Change of registered agent",
+        "amount": 25,
+        "src": [
+          "fl-llc-fees"
+        ]
+      },
+      {
+        "item": "Reinstatement after administrative dissolution",
+        "amount": 100,
+        "note": "Plus the annual report fee for each year owed",
+        "src": [
+          "fl-llc-fees",
+          "fl-annual-report"
+        ]
+      },
+      {
+        "item": "Articles of Dissolution",
+        "amount": 25,
+        "src": [
+          "fl-llc-fees"
+        ]
+      }
+    ]
+  },
+  "changes": []
+}

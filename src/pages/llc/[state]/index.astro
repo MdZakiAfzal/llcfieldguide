@@ -14,7 +14,7 @@ import Cite from '../../../components/Cite.astro';
 import SourceList from '../../../components/SourceList.astro';
 import Disclosure from '../../../components/Disclosure.astro';
 import { citer, noteParts } from '../../../lib/cite';
-import { usd, longDate, monthYear, dueSummary, feeLabel, formationFee, yearlyStateCost, yearlyLabel, shortDue, isStale, methodLabel } from '../../../lib/format';
+import { usd, longDate, monthYear, dueSummary, feeLabel, freqText, formationFee, recurringBreakdown, recurringSummary, shortDue, isStale, methodLabel, methodsText } from '../../../lib/format';
 import { FEDERAL_SOURCES, EIN } from '../../../data/federal';
 import { SITE } from '../../../config/site';
 
@@ -39,7 +39,6 @@ const faq = notesEntry?.data.faq ?? [];
 
 const year = s.lastVerified.slice(0, 4);
 const fee = formationFee(s);
-const perYear = yearlyStateCost(s);
 const feesDiffer = new Set(f.fees.map((x) => x.amount)).size > 1;
 // Most specific citation available for each fact; falls back to the group's sources.
 const cheapest = f.fees.reduce((a, b) => (b.amount < a.amount ? b : a));
@@ -51,11 +50,27 @@ const raNotes = ra.notes.map((n) => noteParts(n, ra.src));
 const lcFirst = (x: string) => x.charAt(0).toLowerCase() + x.slice(1);
 const primary = llc.recurring[0];
 const stale = isStale(s.lastVerified);
+const raRequired = ra.physicalAddressRequired;
+
+// Recurring costs: what every LLC pays vs. fees that only apply in some cases.
+const rb = recurringBreakdown(s);
+const onlyBiennial = rb.fixed.length > 0 && rb.fixed.every((o) => o.frequency === 'biennial');
+const tileLabel = onlyBiennial ? 'State fee every 2 years' : 'Yearly state fee';
+const tileValue = `${usd(rb.annual > 0 ? rb.annual : rb.biennial)}${rb.canBeHigher ? '+' : ''}`;
+const tileNote =
+  [
+    ...rb.fixed.map((o) => (o.frequency === 'biennial' && !onlyBiennial ? `${o.name} (${usd(o.fee.amount)} every 2 years)` : o.name)),
+    ...(rb.conditional.length ? ['fees in some cases'] : []),
+  ].join(' + ') || 'No annual report or yearly LLC fee';
+// Tiles cite each obligation's primary source only; the full citations sit next to each fee further down.
+const recurringSrc = llc.recurring.length ? llc.recurring.map((o) => o.src[0]) : (llc.recurringNote?.src ?? f.src);
+const chargeText = (o: (typeof llc.recurring)[number]) =>
+  o.fee.amount === 0 && o.fee.basis === 'flat' ? `nothing for the ${o.name}, which you still file ${o.frequency === 'biennial' ? 'every two years' : 'every year'}` : `${feeLabel(o)} ${freqText(o)} for the ${o.name}`;
 
 const title = `How to Form an LLC in ${s.name} (${year}): Fees, Steps & Annual Costs`;
 const description =
   `${s.name} charges ${usd(fee)} to file ${f.document.startsWith('Articles') ? 'Articles' : 'a ' + f.document}` +
-  (primary ? `, then ${feeLabel(primary).replace(' minimum', '+')} per year for the ${primary.name.toLowerCase()}` : ', with no annual report') +
+  `, then ${recurringSummary(s)}` +
   `. Official fees, forms, deadlines and registered agent rules, verified ${monthYear(s.lastVerified)}.`;
 
 const url = new URL(Astro.url.pathname, Astro.site ?? SITE.url).href;
@@ -121,18 +136,18 @@ const jsonLd = [
           <p>{f.document}{feesDiffer && ', cheapest filing method'}</p>
         </div>
         <div>
-          <dt>Yearly state fee</dt>
-          <dd>{yearlyLabel(s)}<Cite refs={cite(primary ? llc.recurring.flatMap((o) => o.src) : (llc.recurringNote?.src ?? f.src))} /></dd>
-          <p>{primary ? (llc.recurring.length > 1 ? llc.recurring.map((o) => o.name).join(' + ') : primary.name) : 'No annual report or yearly LLC fee'}</p>
+          <dt>{tileLabel}</dt>
+          <dd>{tileValue}<Cite refs={cite(recurringSrc)} /></dd>
+          <p>{tileNote}</p>
         </div>
         <div>
           <dt>{primary ? 'Due' : 'Annual report'}</dt>
-          <dd class="words">{primary ? shortDue(primary.due) : 'Not required'}</dd>
-          <p>{primary ? dueSummary(primary.due) : `${s.name} has no annual report for LLCs`}</p>
+          <dd class="words">{primary ? shortDue(primary) : 'Not required'}</dd>
+          <p>{primary ? (primary.due.type === 'other' ? primary.name : `${primary.name}: ${dueSummary(primary)}`) : `${s.name} has no annual report for LLCs`}</p>
         </div>
         <div>
           <dt>How to file</dt>
-          <dd class="words">{f.methods.map((m) => methodLabel[m]).join(' or ').replace(' or By', ' or by')}</dd>
+          <dd class="words">{methodsText(f.methods)}</dd>
           <p>{f.processing[0] ? `${methodLabel[f.processing[0].method]}: ${lcFirst(f.processing[0].time)}` : `Filed with the ${s.agency.name}`}</p>
         </div>
       </dl>
@@ -146,14 +161,24 @@ const jsonLd = [
       <p>
         To form an LLC in {s.name}, you file <strong>{f.document}</strong> with the {s.agency.name}.{' '}
         The state fee is <strong>{usd(fee)}</strong>{feesDiffer && ' (lowest filing method)'}.<Cite refs={cite(feeSrc)} />{' '}
-        {primary ? (
+        {rb.fixed.length > 0 ? (
           <>
-            After that, the state charges <strong>{feeLabel(primary)}</strong> {primary.frequency === 'biennial' ? 'every two years' : 'per year'} for the {primary.name.toLowerCase()}.<Cite refs={cite(primary.src)} />
+            After that, the state charges{' '}
+            {rb.fixed.map((o, i) => (
+              <>{i > 0 && (i === rb.fixed.length - 1 ? ' and ' : ', ')}<strong>{chargeText(o)}</strong><Cite refs={cite(o.src)} /></>
+            ))}.
           </>
         ) : (
           llc.recurringNote && <>{llc.recurringNote.text}<Cite refs={cite(llc.recurringNote.src)} /></>
         )}
-        {' '}You also need a registered agent with a physical {s.name} address.<Cite refs={cite(ra.src)} />
+        {rb.conditional.map((o) => <>{' '}The {o.name} applies only if {o.fee.appliesIf}.<Cite refs={cite(o.src)} /></>)}
+        {llc.publication.required && <>{' '}{s.name} also requires you to publish a notice of your LLC's formation in newspapers, which adds to the cost.<Cite refs={cite(llc.publication.src)} /></>}
+        {' '}
+        {raRequired ? (
+          <>You also need a registered agent with a physical {s.name} address.<Cite refs={cite(ra.src)} /></>
+        ) : (
+          <>A registered agent is optional in {s.name}.<Cite refs={cite(ra.src)} /></>
+        )}
       </p>
 
       <h2 id="quick-facts">Quick facts</h2>
@@ -161,11 +186,11 @@ const jsonLd = [
         <div><dt>State filing fee</dt><dd>{usd(fee)}<Cite refs={cite(feeSrc)} /></dd></div>
         <div><dt>Formation document</dt><dd>{f.document}{f.formId && ` (${f.formId})`}</dd></div>
         <div>
-          <dt>Yearly state fee</dt>
-          <dd>{primary ? <>{feeLabel(primary)}<Cite refs={cite(primary.src)} /></> : <>None<Cite refs={cite(llc.recurringNote?.src ?? f.src)} /></>}</dd>
+          <dt>{tileLabel}</dt>
+          <dd>{llc.recurring.length ? tileValue : 'None'}<Cite refs={cite(recurringSrc)} /></dd>
         </div>
-        {primary && <div><dt>{primary.name} due</dt><dd>{dueSummary(primary.due)}</dd></div>}
-        <div><dt>Registered agent</dt><dd>Required, {s.name} street address<Cite refs={cite(ra.src)} /></dd></div>
+        {primary && <div><dt>{primary.name} due</dt><dd>{dueSummary(primary)}</dd></div>}
+        <div><dt>Registered agent</dt><dd>{raRequired ? `Required, ${s.name} street address` : 'Optional'}<Cite refs={cite(ra.src)} /></dd></div>
         <div><dt>Owners named in public filing?</dt><dd>{llc.privacy.membersListedInFormation ? 'Yes' : 'No'}<Cite refs={cite(llc.privacy.src)} /></dd></div>
         {f.processing[0] && <div><dt>Processing ({methodLabel[f.processing[0].method].toLowerCase()})</dt><dd>{f.processing[0].time}<Cite refs={cite(f.processing[0].src ?? f.src)} /></dd></div>}
         <div><dt>Newspaper publication</dt><dd>{llc.publication.required ? 'Required' : 'Not required'}<Cite refs={cite(llc.publication.src)} /></dd></div>
@@ -182,9 +207,14 @@ const jsonLd = [
             ))}
             {llc.recurring.map((o) => (
               <tr>
-                <td>{o.name}{o.fee.formula && <><br /><small>{o.fee.formula}</small></>}<Cite refs={cite(o.src)} /></td>
-                <td class="nowrap">{o.frequency === 'biennial' ? 'Every 2 years' : 'Every year'}</td>
-                <td class="num">{feeLabel(o)}</td>
+                <td>
+                  {o.name}
+                  {o.fee.appliesIf && <><br /><small>Only if {o.fee.appliesIf}.</small></>}
+                  {o.fee.formula && <><br /><small>{o.fee.formula}</small></>}
+                  <Cite refs={cite(o.src)} />
+                </td>
+                <td class="nowrap">{o.frequency === 'biennial' ? 'Every 2 years' : 'Every year'}{o.fee.basis === 'conditional' && ', if it applies'}</td>
+                <td class="num">{o.fee.basis === 'conditional' ? (o.fee.amount > 0 ? `${usd(o.fee.amount)}+` : 'Varies') : feeLabel(o)}</td>
               </tr>
             ))}
             {llc.nameReservation?.available && llc.nameReservation.fee !== undefined && (
@@ -195,14 +225,18 @@ const jsonLd = [
             ))}
           </tbody>
           <tfoot>
-            <tr><td colspan="2">Minimum state fees</td><td class="num">{usd(fee)} to form{perYear > 0 ? `, then ${usd(perYear)}+/yr` : ''}</td></tr>
+            <tr><td colspan="3">Minimum state fees: {usd(fee)} to form, then {recurringSummary(s)}</td></tr>
           </tfoot>
         </table>
       </div>
-      <p class="muted">
-        Registered agent: $0 if you (or someone you trust) serve as your own agent at a {s.name} street address. Otherwise
-        a commercial registered agent charges a yearly fee set by the company, not the state.
-      </p>
+      {raRequired ? (
+        <p class="muted">
+          Registered agent: $0 if you (or someone you trust) serve as your own agent at a {s.name} street address. Otherwise
+          a commercial registered agent charges a yearly fee set by the company, not the state.
+        </p>
+      ) : (
+        <p class="muted">Registered agent: optional in {s.name}, so there's no required agent cost. See the rules below.</p>
+      )}
 
       <h2 id="steps">Step-by-step: forming an LLC in {s.name}</h2>
       <ol class="steps">
@@ -217,13 +251,13 @@ const jsonLd = [
           </p>
         </li>
         <li>
-          <h3>Appoint a registered agent</h3>
+          <h3>{raRequired ? 'Appoint a registered agent' : 'Decide whether to name a registered agent'}</h3>
           <p>{ra.whoMayServe}<Cite refs={cite(ra.src)} /> {ra.canBeOwnAgent ? `You can be your own registered agent${ra.ownAgentConditions ? ` ${ra.ownAgentConditions}` : ''}.` : 'You cannot act as your own registered agent.'}</p>
         </li>
         <li>
           <h3>File the {f.document}</h3>
           <p>
-            File {f.methods.map((m) => methodLabel[m].toLowerCase()).join(' or ')} with the {s.agency.name}
+            File {methodsText(f.methods, false)} with the {s.agency.name}
             {s.agency.onlineFilingUrl && <> (online filing: <a href={s.agency.onlineFilingUrl} rel="nofollow noopener" target="_blank">official portal</a>)</>}.
             The fee is {f.fees.map((x) => `${usd(x.amount)} ${methodLabel[x.method].toLowerCase()}`).join(', ')}.<Cite refs={cite(allFeeSrc)} />
             {f.formUrl && <>{' '}Paper form: <a href={f.formUrl} rel="nofollow noopener" target="_blank">{f.formId ?? f.document} (official PDF)</a>.</>}
@@ -238,7 +272,7 @@ const jsonLd = [
           <p>
             {llc.operatingAgreement.requiredByStatute
               ? `${s.name} law requires an operating agreement.`
-              : `${s.name} law doesn't require you to file an operating agreement with the state, but having one in writing helps with banks and disputes between members.`}
+              : `${s.name} doesn't require you to file an operating agreement with the state, but having one in writing helps with banks and disputes between members.`}
             {llc.operatingAgreement.details && ` ${llc.operatingAgreement.details}`}<Cite refs={cite(llc.operatingAgreement.src)} />
           </p>
         </li>
@@ -252,9 +286,14 @@ const jsonLd = [
           </p>
         </li>
         <li>
-          <h3>{primary ? `Calendar your ${primary.name.toLowerCase()}` : 'Keep your records current'}</h3>
+          <h3>{llc.recurring.length > 1 ? 'Put your recurring deadlines in the calendar' : primary ? `Put the ${primary.name} in your calendar` : 'Keep your records current'}</h3>
           {primary ? (
-            <p>{primary.dueText}{primary.firstDue && ` ${primary.firstDue}`}<Cite refs={cite(primary.src)} /> Missing it can cost you your LLC's good standing; details below.</p>
+            <>
+              {llc.recurring.map((o) => (
+                <p>{llc.recurring.length > 1 && <strong>{o.name}{o.fee.basis === 'conditional' && ' (if it applies)'}: </strong>}{o.dueText}{o.firstDue && ` ${o.firstDue}`}<Cite refs={cite(o.src)} /></p>
+              ))}
+              <p>Missing a deadline can cost you your LLC's good standing; details below.</p>
+            </>
           ) : (
             <p>{llc.recurringNote?.text} Keep your registered agent and address details current with the state.{llc.recurringNote && <Cite refs={cite(llc.recurringNote.src)} />}</p>
           )}
@@ -276,6 +315,7 @@ const jsonLd = [
         <section>
           <h3>{o.name} ({o.agency})</h3>
           <ul>
+            {o.fee.appliesIf && <li>Applies only if {o.fee.appliesIf}.<Cite refs={cite(o.src)} /></li>}
             <li>Fee: <strong>{feeLabel(o)}</strong>{o.fee.formula && <>. {o.fee.formula}</>}<Cite refs={cite(o.src)} /></li>
             <li>Due: {o.dueText}<Cite refs={cite(o.src)} /></li>
             {o.firstDue && <li>First one: {o.firstDue}</li>}

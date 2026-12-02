@@ -53,7 +53,7 @@ const crumbs = [
               <th scope="row"><a href={`/llc/${s.slug}/`}>{s.name}</a></th>
               <td class="num">{usd(formationFee(s))}</td>
               <td class="num">{yearlyLabel(s)}</td>
-              <td>{o ? dueSummary(o.due) : 'No annual report'}</td>
+              <td>{o ? dueSummary(o) : 'No annual report'}</td>
               <td class="nowrap">{longDate(s.lastVerified)}</td>
             </tr>
           );
@@ -61,7 +61,10 @@ const crumbs = [
       </tbody>
     </table>
   </div>
-  <p class="muted">"+" means the fee is a minimum and can be higher (for example, when it's based on assets).</p>
+  <p class="muted">
+    "+" means the yearly cost can be higher: the fee is a minimum (for example, based on assets) or extra fees apply in some
+    cases (for example, above an income threshold). Fees due every two years are shown as a yearly average.
+  </p>
 </Base>
 
 <style>

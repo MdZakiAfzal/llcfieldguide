@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import TileMap from '../components/TileMap.astro';
 import StateSearch from '../components/StateSearch.astro';
 import { SITE } from '../config/site';
-import { usd, formationFee, yearlyStateCost, yearlyLabel, shortDue, longDate } from '../lib/format';
+import { usd, formationFee, yearlyStateCost, yearlyLabel, recurringBreakdown, shortDue, longDate } from '../lib/format';
 
 const states = (await getCollection('states', (s) => s.data.status === 'verified'))
   .map((e) => e.data)
@@ -54,6 +54,8 @@ const jsonLd = [
       {
         states.map((s) => {
           const o = s.llc.recurring[0];
+          const rb = recurringBreakdown(s);
+          const biennialOnly = rb.fixed.length > 0 && rb.fixed.every((x) => x.frequency === 'biennial');
           return (
             <a class="card" href={`/llc/${s.slug}/`}>
               <h3>{s.name}</h3>
@@ -61,10 +63,11 @@ const jsonLd = [
               <dl>
                 <dt>Formation fee</dt>
                 <dd>{usd(formationFee(s))}</dd>
-                <dt>Yearly state fee</dt>
-                <dd>{yearlyLabel(s)}</dd>
-                <dt>{o ? 'Yearly fee due' : 'Annual report'}</dt>
-                <dd>{o ? shortDue(o.due) : 'Not required'}</dd>
+                <dt>{biennialOnly ? 'State fee every 2 years' : 'Yearly state fee'}</dt>
+                <dd>{usd(rb.annual > 0 ? rb.annual : rb.biennial)}{rb.canBeHigher && '+'}</dd>
+                <dt>{o ? 'Due' : 'Annual report'}</dt>
+                <dd>{o ? shortDue(o) : 'Not required'}</dd>
+                {s.llc.publication.required && <><dt>Newspaper notice</dt><dd>Required</dd></>}
               </dl>
               <span class="go">Read the {s.name} guide →</span>
             </a>
@@ -104,7 +107,8 @@ const jsonLd = [
     <p class="bars-legend">
       <span><i style="background:var(--ink)"></i>One-time state filing fee</span>
       <span><i style="background:var(--red)"></i>Yearly state fee</span>
-      <span>"+" = minimum, can be higher</span>
+      <span>"+" = can be higher</span>
+      <span>Fees due every two years shown per year</span>
     </p>
   </section>
 

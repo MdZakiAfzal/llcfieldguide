@@ -55,12 +55,17 @@ const obligation = z.object({
   agency: z.string(),
   frequency: z.enum(['annual', 'biennial']),
   fee: z.object({
-    amount: money, // flat amount, or the minimum when basis = "minimum"
-    basis: z.enum(['flat', 'minimum']),
-    formula: z.string().optional(), // plain-English formula when basis = "minimum"
+    /** flat: the amount. minimum: the lowest amount (can be higher). conditional: the lowest amount when it applies (0 if it varies). */
+    amount: money,
+    basis: z.enum(['flat', 'minimum', 'conditional']),
+    formula: z.string().optional(), // plain-English formula when the amount isn't flat
+    /** Required for basis "conditional": when the fee applies, phrased to follow "only if", e.g. "the LLC has New York-source income". */
+    appliesIf: z.string().optional(),
   }),
   due: dueRule,
   dueText: z.string(),
+  /** Short due wording for tiles and cards, used when `due.type` is "other" (e.g. "Formation month, every 2 years"). */
+  dueShort: z.string().optional(),
   /** When the first one is due for a newly formed LLC, if the state says so. */
   firstDue: z.string().optional(),
   late: z.string().optional(),
@@ -152,6 +157,10 @@ const stateSchema = z
       }
     };
     walk(state, []);
+    state.llc.recurring.forEach((o, i) => {
+      if (o.fee.basis === 'conditional' && !o.fee.appliesIf)
+        ctx.addIssue({ code: 'custom', path: ['llc', 'recurring', i, 'fee', 'appliesIf'], message: 'conditional fees need appliesIf' });
+    });
     if (new Set(state.sources.map((s) => s.id)).size !== state.sources.length) {
       ctx.addIssue({ code: 'custom', path: ['sources'], message: 'duplicate source id' });
     }

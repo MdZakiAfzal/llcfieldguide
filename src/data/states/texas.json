@@ -1,0 +1,522 @@
+{
+  "slug": "texas",
+  "name": "Texas",
+  "abbr": "TX",
+  "status": "verified",
+  "lastVerified": "2026-12-03",
+  "sources": [
+    {
+      "id": "tx-fee-schedule",
+      "title": "Business Filings, UCC Filings, and Trademark & Service Mark Registrations Fee Schedule",
+      "publisher": "Texas Secretary of State",
+      "url": "https://www.sos.texas.gov/business/fee-schedule",
+      "accessed": "2026-12-03",
+      "kind": "fee-schedule"
+    },
+    {
+      "id": "tx-start",
+      "title": "Start a new Texas business",
+      "publisher": "Texas Secretary of State",
+      "url": "https://www.sos.texas.gov/business/start-a-texas-business",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "tx-form-205",
+      "title": "Form 205: Certificate of Formation, Limited Liability Company (revised 09/26)",
+      "publisher": "Texas Secretary of State",
+      "url": "https://www.sos.texas.gov/sites/default/files/form-library/documents/205_boc_1.pdf",
+      "accessed": "2026-12-03",
+      "kind": "form"
+    },
+    {
+      "id": "tx-form-304",
+      "title": "Document library: Form 304, Application for Registration of a Foreign Limited Liability Company",
+      "publisher": "Texas Secretary of State",
+      "url": "https://www.sos.texas.gov/form-doc-library?search=form%20304",
+      "accessed": "2026-12-03",
+      "kind": "form"
+    },
+    {
+      "id": "tx-faq-start",
+      "title": "FAQ library: Start a business",
+      "publisher": "Texas Secretary of State",
+      "url": "https://www.sos.texas.gov/faq-library?journey=Start%20a%20business&items_per_page=All",
+      "accessed": "2026-12-03",
+      "kind": "faq"
+    },
+    {
+      "id": "tx-news",
+      "title": "News releases (September 22, 2026: SOSPortal launch; October 8, 2026: Texas Express online; July 14, 2026: Texas Express rollout)",
+      "publisher": "Texas Secretary of State",
+      "url": "https://www.sos.texas.gov/homepage/news",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "tx-search",
+      "title": "Search and Order Records",
+      "publisher": "Texas Secretary of State",
+      "url": "https://www.sos.texas.gov/business/search-and-order-records",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "tx-boc-ch3",
+      "title": "Texas Business Organizations Code, Chapter 3 (Formation and Governance)",
+      "publisher": "Texas Legislature",
+      "url": "https://statutes.capitol.texas.gov/Docs/BO/htm/BO.3.htm",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "tx-boc-ch4",
+      "title": "Texas Business Organizations Code, Chapter 4 (Filings; fees in §§ 4.151–4.154)",
+      "publisher": "Texas Legislature",
+      "url": "https://statutes.capitol.texas.gov/Docs/BO/htm/BO.4.htm",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "tx-boc-ch5",
+      "title": "Texas Business Organizations Code, Chapter 5 (Names; Registered Agents)",
+      "publisher": "Texas Legislature",
+      "url": "https://statutes.capitol.texas.gov/Docs/BO/htm/BO.5.htm",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "tx-boc-ch9",
+      "title": "Texas Business Organizations Code, Chapter 9 (Foreign Entities)",
+      "publisher": "Texas Legislature",
+      "url": "https://statutes.capitol.texas.gov/Docs/BO/htm/BO.9.htm",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "tx-boc-ch101",
+      "title": "Texas Business Organizations Code, Chapter 101 (Limited Liability Companies)",
+      "publisher": "Texas Legislature",
+      "url": "https://statutes.capitol.texas.gov/Docs/BO/htm/BO.101.htm",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "tx-tax-ch171",
+      "title": "Texas Tax Code, Chapter 171 (Franchise Tax)",
+      "publisher": "Texas Legislature",
+      "url": "https://statutes.capitol.texas.gov/Docs/TX/htm/TX.171.htm",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "tx-cpa-franchise",
+      "title": "Franchise Tax (due dates; tax rates, thresholds and deduction limits)",
+      "publisher": "Texas Comptroller of Public Accounts",
+      "url": "https://comptroller.texas.gov/taxes/franchise/",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "tx-cpa-ntd",
+      "title": "No Tax Due Reporting for Report Year 2024 and Later",
+      "publisher": "Texas Comptroller of Public Accounts",
+      "url": "https://comptroller.texas.gov/taxes/franchise/ntd-rpt-updates-2024.php",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "tx-cpa-pir",
+      "title": "Texas Franchise Tax Public Information Report and Ownership Information Report",
+      "publisher": "Texas Comptroller of Public Accounts",
+      "url": "https://comptroller.texas.gov/taxes/franchise/pir-oir-filing-req.php",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "tx-cpa-filing-req",
+      "title": "Requirements for Reporting and Paying Franchise Tax",
+      "publisher": "Texas Comptroller of Public Accounts",
+      "url": "https://comptroller.texas.gov/taxes/franchise/filing-requirements.php",
+      "accessed": "2026-12-03",
+      "kind": "instructions"
+    },
+    {
+      "id": "tx-cpa-faq-reports",
+      "title": "Franchise Tax FAQs: Reports and Payments",
+      "publisher": "Texas Comptroller of Public Accounts",
+      "url": "https://comptroller.texas.gov/taxes/franchise/faq/reports-payments.php",
+      "accessed": "2026-12-03",
+      "kind": "faq"
+    },
+    {
+      "id": "tx-cpa-overview",
+      "title": "Franchise Tax Overview (Publication 98-806)",
+      "publisher": "Texas Comptroller of Public Accounts",
+      "url": "https://comptroller.texas.gov/taxes/publications/98-806.php",
+      "accessed": "2026-12-03",
+      "kind": "instructions"
+    }
+  ],
+  "agency": {
+    "name": "Texas Secretary of State",
+    "url": "https://www.sos.texas.gov/business",
+    "onlineFilingUrl": "https://texas-sos.appiancloud.us/suite/sites/home-page",
+    "businessSearchUrl": "https://www.sos.texas.gov/business/search-and-order-records",
+    "src": [
+      "tx-start",
+      "tx-search"
+    ]
+  },
+  "llc": {
+    "statute": {
+      "citation": "Texas Business Organizations Code, Title 3, Chapter 101 (Limited Liability Companies), with Title 1 general provisions",
+      "url": "https://statutes.capitol.texas.gov/Docs/BO/htm/BO.101.htm",
+      "src": [
+        "tx-boc-ch101"
+      ]
+    },
+    "formation": {
+      "document": "Certificate of Formation",
+      "formId": "Form 205",
+      "formUrl": "https://www.sos.texas.gov/sites/default/files/form-library/documents/205_boc_1.pdf",
+      "methods": [
+        "online",
+        "mail",
+        "in-person"
+      ],
+      "fees": [
+        {
+          "method": "online",
+          "amount": 300,
+          "note": "File in SOSPortal; pay by credit card or ACH",
+          "src": [
+            "tx-fee-schedule",
+            "tx-start"
+          ]
+        },
+        {
+          "method": "mail",
+          "amount": 300,
+          "note": "Pay by check or money order",
+          "src": [
+            "tx-fee-schedule",
+            "tx-form-205"
+          ]
+        },
+        {
+          "method": "in-person",
+          "amount": 300,
+          "note": "Pay by check or money order",
+          "src": [
+            "tx-fee-schedule"
+          ]
+        }
+      ],
+      "processing": [],
+      "expedite": [
+        {
+          "label": "Texas Express same-day",
+          "amount": 750,
+          "time": "Filings received by 12:00 p.m. are processed by close of business the same day",
+          "src": [
+            "tx-fee-schedule",
+            "tx-start",
+            "tx-news"
+          ]
+        },
+        {
+          "label": "Texas Express next-day",
+          "amount": 500,
+          "time": "Filings received by 12:00 p.m. are processed by close of business the next business day",
+          "src": [
+            "tx-fee-schedule",
+            "tx-start",
+            "tx-news"
+          ]
+        },
+        {
+          "label": "Standard expedited",
+          "amount": 50,
+          "time": "Processed ahead of regular submissions, typically within two to three business days",
+          "src": [
+            "tx-fee-schedule",
+            "tx-start",
+            "tx-news"
+          ]
+        }
+      ],
+      "notes": [
+        {
+          "text": "SOSPortal replaced SOSDirect on September 29, 2026. You need a SOSPortal account (with multi-factor authentication) to file online, and you choose expedited handling at checkout.",
+          "src": [
+            "tx-news",
+            "tx-start"
+          ]
+        },
+        {
+          "text": "The Secretary of State doesn't publish a standard processing time for regular (non-expedited) filings.",
+          "src": [
+            "tx-start",
+            "tx-fee-schedule"
+          ]
+        },
+        {
+          "text": "Everything on the Certificate of Formation is public. Don't include Social Security numbers, dates of birth or email addresses; the filing will be rejected.",
+          "src": [
+            "tx-faq-start"
+          ]
+        },
+        {
+          "text": "A new LLC owned 100% by honorably discharged veterans can qualify as a \"new veteran-owned business.\" It isn't subject to certain SOS filing fees or to franchise tax for up to five years. You file a Texas Veterans Commission verification letter for each owner and Comptroller Form 05-904 with the Certificate of Formation.",
+          "src": [
+            "tx-faq-start",
+            "tx-cpa-ntd"
+          ]
+        }
+      ],
+      "src": [
+        "tx-form-205",
+        "tx-start",
+        "tx-fee-schedule",
+        "tx-boc-ch4"
+      ]
+    },
+    "nameReservation": {
+      "available": true,
+      "fee": 40,
+      "duration": "120 days, renewable in the 30 days before it expires",
+      "src": [
+        "tx-fee-schedule",
+        "tx-boc-ch4",
+        "tx-boc-ch5",
+        "tx-faq-start"
+      ]
+    },
+    "registeredAgent": {
+      "physicalAddressRequired": true,
+      "whoMayServe": "Your registered agent can be an individual who lives in Texas or an organization (other than your LLC) that's registered or authorized to do business in Texas. The registered office must be a Texas street address where the agent can be served in person during business hours, not a P.O. box or mailbox service.",
+      "canBeOwnAgent": true,
+      "ownAgentConditions": "if you live in Texas (the LLC itself can't be its own agent)",
+      "notes": [
+        {
+          "text": "The agent has to consent to the appointment. The person who signs the Certificate of Formation affirms that consent was given.",
+          "src": [
+            "tx-form-205",
+            "tx-boc-ch5"
+          ]
+        },
+        {
+          "text": "The registered agent's address is public record. The Secretary of State suggests not using your home address if you have privacy concerns.",
+          "src": [
+            "tx-faq-start"
+          ]
+        }
+      ],
+      "statute": "Tex. Bus. Orgs. Code § 5.201",
+      "src": [
+        "tx-boc-ch5",
+        "tx-faq-start",
+        "tx-form-205"
+      ]
+    },
+    "recurring": [
+      {
+        "id": "public-information-report",
+        "name": "Public Information Report",
+        "agency": "Texas Comptroller of Public Accounts",
+        "frequency": "annual",
+        "fee": {
+          "amount": 0,
+          "basis": "flat"
+        },
+        "due": {
+          "type": "fixed",
+          "month": 5,
+          "day": 15
+        },
+        "dueText": "Due May 15 each year, or the next business day if May 15 falls on a weekend or holiday. You file it even if your LLC owes no franchise tax.",
+        "firstDue": "Your first report is due May 15 of the year after your LLC became subject to franchise tax. For example, an LLC that became subject to the tax in 2025 filed its first report by May 15, 2026.",
+        "consequence": "Missing the Public Information Report alone can lead the Comptroller to forfeit your LLC's right to transact business in Texas (see the franchise tax consequences below).",
+        "howToFile": "File with the Comptroller online through Webfile, with approved software, or on paper (Form 05-102). The No Tax Due Report was discontinued for 2024 and later reports, so an LLC at or below the threshold files only this report.",
+        "filingUrl": "https://comptroller.texas.gov/taxes/franchise/",
+        "src": [
+          "tx-cpa-franchise",
+          "tx-cpa-ntd",
+          "tx-cpa-pir",
+          "tx-cpa-filing-req",
+          "tx-cpa-faq-reports",
+          "tx-cpa-overview",
+          "tx-tax-ch171"
+        ]
+      },
+      {
+        "id": "franchise-tax",
+        "name": "Franchise Tax",
+        "agency": "Texas Comptroller of Public Accounts",
+        "frequency": "annual",
+        "fee": {
+          "amount": 0,
+          "basis": "conditional",
+          "appliesIf": "the LLC's annualized total revenue is above $2,650,000 (2026 and 2027 reports)",
+          "formula": "The tax is 0.75% of taxable margin (0.375% for retail or wholesale), or 0.331% under the EZ Computation, which is available with annualized total revenue of $20 million or less."
+        },
+        "due": {
+          "type": "fixed",
+          "month": 5,
+          "day": 15
+        },
+        "dueText": "Due May 15 each year with the Public Information Report, or the next business day if May 15 falls on a weekend or holiday.",
+        "late": "$50 penalty for each franchise tax report filed late, even if no tax is due. If tax is owed, a 5% penalty applies when it's late and another 5% after 30 days.",
+        "consequence": "If you don't file within 45 days after the Comptroller's forfeiture notice, the Comptroller forfeits your LLC's right to transact business in Texas. The LLC can't sue or defend in a Texas court, and each officer, director, member or owner can become personally liable for certain LLC debts. Missing the Public Information Report alone can trigger this. If the LLC doesn't revive within 120 days, the Secretary of State can forfeit its certificate of formation.",
+        "howToFile": "File the franchise tax report with the Comptroller online through Webfile, with approved software, or on paper forms.",
+        "filingUrl": "https://comptroller.texas.gov/taxes/franchise/",
+        "src": [
+          "tx-cpa-franchise",
+          "tx-cpa-ntd",
+          "tx-cpa-pir",
+          "tx-cpa-filing-req",
+          "tx-cpa-faq-reports",
+          "tx-cpa-overview",
+          "tx-tax-ch171"
+        ]
+      }
+    ],
+    "recurringNote": {
+      "text": "Texas LLCs don't file an annual report with the Secretary of State. The yearly filings go to the Comptroller.",
+      "src": [
+        "tx-faq-start",
+        "tx-start"
+      ]
+    },
+    "privacy": {
+      "membersListedInFormation": true,
+      "details": "The Certificate of Formation must give the name and address of each initial manager or, if the LLC has no managers, each initial member, plus the organizer. All of it is public. The yearly Public Information Report also lists officers and managers, and the Comptroller displays that information online.",
+      "src": [
+        "tx-boc-ch3",
+        "tx-form-205",
+        "tx-faq-start",
+        "tx-cpa-pir"
+      ]
+    },
+    "publication": {
+      "required": false,
+      "details": "Texas law doesn't require new LLCs to publish a notice in a newspaper.",
+      "src": [
+        "tx-boc-ch3",
+        "tx-boc-ch101"
+      ]
+    },
+    "operatingAgreement": {
+      "requiredByStatute": false,
+      "details": "Texas calls it a company agreement. The law lets it be written, implied or oral. The Secretary of State won't accept it for filing; you keep it at your principal office.",
+      "src": [
+        "tx-boc-ch101",
+        "tx-faq-start"
+      ]
+    },
+    "foreignRegistration": {
+      "document": "Application for Registration of a Foreign Limited Liability Company (Form 304)",
+      "fee": 750,
+      "note": "If you've done business in Texas for more than 90 days without registering, a late fee equal to the registration fee is added for each full or partial year.",
+      "src": [
+        "tx-fee-schedule",
+        "tx-form-304",
+        "tx-boc-ch9",
+        "tx-faq-start"
+      ]
+    },
+    "otherFees": [
+      {
+        "item": "Certificate of Fact (for example, status)",
+        "amount": 15,
+        "src": [
+          "tx-fee-schedule"
+        ]
+      },
+      {
+        "item": "Certificate of Amendment",
+        "amount": 150,
+        "src": [
+          "tx-fee-schedule"
+        ]
+      },
+      {
+        "item": "Change of registered agent or registered office",
+        "amount": 15,
+        "src": [
+          "tx-fee-schedule"
+        ]
+      },
+      {
+        "item": "Certificate of Termination (closing the LLC)",
+        "amount": 40,
+        "src": [
+          "tx-fee-schedule"
+        ]
+      },
+      {
+        "item": "Reinstatement after tax forfeiture",
+        "amount": 75,
+        "note": "Application for Reinstatement and Request to Set Aside Tax Forfeiture (Form 801)",
+        "src": [
+          "tx-fee-schedule"
+        ]
+      },
+      {
+        "item": "Assumed name certificate (DBA) with the Secretary of State",
+        "amount": 25,
+        "src": [
+          "tx-fee-schedule"
+        ]
+      },
+      {
+        "item": "Preclearance review of a filing",
+        "amount": 50,
+        "src": [
+          "tx-fee-schedule"
+        ]
+      },
+      {
+        "item": "SOSPortal record search",
+        "amount": 1,
+        "note": "Per search, including a preliminary name availability search",
+        "src": [
+          "tx-search"
+        ]
+      }
+    ]
+  },
+  "changes": [
+    {
+      "date": "2026-10-08",
+      "summary": "Texas Express same-day ($750) and next-day ($500) processing became available online in SOSPortal. Texas Express launched in September 2025 for a few filings, added business formations in April 2026, and covered all business filings from July 14, 2026.",
+      "src": [
+        "tx-news",
+        "tx-fee-schedule"
+      ]
+    },
+    {
+      "date": "2026-09-29",
+      "summary": "SOSPortal replaced SOSDirect and SOSUpload for business filings, searches and orders. Online payment is by credit card or ACH, and client accounts aren't available in the new system.",
+      "src": [
+        "tx-news"
+      ]
+    },
+    {
+      "date": "2026-01-01",
+      "summary": "The franchise tax no-tax-due threshold rose to $2,650,000 for 2026 and 2027 reports, up from $2,470,000 for 2024 and 2025.",
+      "src": [
+        "tx-cpa-franchise"
+      ]
+    },
+    {
+      "date": "2024-01-01",
+      "summary": "Senate Bill 3 (2023) ended the No Tax Due Report. Starting with 2024 reports, an LLC at or below the threshold files only a Public Information Report.",
+      "src": [
+        "tx-cpa-ntd",
+        "tx-cpa-overview"
+      ]
+    }
+  ]
+}

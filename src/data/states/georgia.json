@@ -1,0 +1,424 @@
+{
+  "slug": "georgia",
+  "name": "Georgia",
+  "abbr": "GA",
+  "status": "verified",
+  "lastVerified": "2026-12-03",
+  "sources": [
+    {
+      "id": "ga-corp-division",
+      "title": "The Corporations Division of the Georgia Secretary of State's Office",
+      "publisher": "Georgia Secretary of State",
+      "url": "https://sos.ga.gov/corporations-division-georgia-secretary-states-office",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "ga-fees",
+      "title": "Corporations Division Filing Fees (Rev. 8/2025, effective September 6, 2025)",
+      "publisher": "Georgia Secretary of State",
+      "url": "https://sos.ga.gov/sites/default/files/forms/Reference%20-%20Filing%20Fees.pdf",
+      "accessed": "2026-12-03",
+      "kind": "fee-schedule"
+    },
+    {
+      "id": "ga-howto-register",
+      "title": "How to Guide: Register a Domestic Entity",
+      "publisher": "Georgia Secretary of State",
+      "url": "https://sos.ga.gov/how-to-guide/how-guide-register-domestic-entity",
+      "accessed": "2026-12-03",
+      "kind": "instructions"
+    },
+    {
+      "id": "ga-llc-procedure",
+      "title": "Filing Procedures for Forming a Georgia Limited Liability Company (Rev. 9/2025)",
+      "publisher": "Georgia Secretary of State",
+      "url": "https://sos.ga.gov/sites/default/files/forms/Filing%20Procedure%20-%20Limited%20Liability%20Company.pdf",
+      "accessed": "2026-12-03",
+      "kind": "instructions"
+    },
+    {
+      "id": "ga-llc-procedure-2025-07",
+      "title": "Filing Procedures for Forming a Georgia Limited Liability Company (Rev. 7/2025, superseded)",
+      "publisher": "Georgia Secretary of State",
+      "url": "https://sos.ga.gov/sites/default/files/2025-07/corp-filing_procedure-limited_liability_company.pdf",
+      "accessed": "2026-12-03",
+      "kind": "instructions"
+    },
+    {
+      "id": "ga-cd030",
+      "title": "Articles of Organization (Form CD 030) and instructions",
+      "publisher": "Georgia Secretary of State",
+      "url": "https://sos.ga.gov/sites/default/files/forms/Filing%20Template%20-%20Articles%20of%20Organization%20for%20LLC%20(CD%20030).pdf",
+      "accessed": "2026-12-03",
+      "kind": "form"
+    },
+    {
+      "id": "ga-howto-annual",
+      "title": "How to File Annual Registration",
+      "publisher": "Georgia Secretary of State",
+      "url": "https://sos.ga.gov/how-to-guide/how-file-annual-registration",
+      "accessed": "2026-12-03",
+      "kind": "instructions"
+    },
+    {
+      "id": "ga-faq",
+      "title": "Business Division FAQ",
+      "publisher": "Georgia Secretary of State",
+      "url": "https://sos.ga.gov/page/business-division-faq",
+      "accessed": "2026-12-03",
+      "kind": "faq"
+    },
+    {
+      "id": "ga-howto-online",
+      "title": "How to Guide: Online Services (eCorp)",
+      "publisher": "Georgia Secretary of State",
+      "url": "https://sos.ga.gov/how-to-guide/how-guide-online-services",
+      "accessed": "2026-12-03",
+      "kind": "instructions"
+    },
+    {
+      "id": "ga-howto-name",
+      "title": "How to Guide: How to Reserve a Name",
+      "publisher": "Georgia Secretary of State",
+      "url": "https://sos.ga.gov/how-to-guide/how-guide-how-reserve-name",
+      "accessed": "2026-12-03",
+      "kind": "instructions"
+    },
+    {
+      "id": "ga-howto-foreign",
+      "title": "How to Guide: Register a Foreign Entity",
+      "publisher": "Georgia Secretary of State",
+      "url": "https://sos.ga.gov/how-to-guide/how-to-guide-register-foreign-entity",
+      "accessed": "2026-12-03",
+      "kind": "instructions"
+    },
+    {
+      "id": "ga-howto-reinstate",
+      "title": "How to Guide: Reinstate an Entity",
+      "publisher": "Georgia Secretary of State",
+      "url": "https://sos.ga.gov/how-to-guide/how-guide-reinstate-entity",
+      "accessed": "2026-12-03",
+      "kind": "instructions"
+    },
+    {
+      "id": "ga-legal-entity",
+      "title": "Which Legal Entity is Right for Your Business (brochure)",
+      "publisher": "Georgia Secretary of State",
+      "url": "https://sos.ga.gov/sites/default/files/2022-01/legal_entity.pdf",
+      "accessed": "2026-12-03",
+      "kind": "instructions"
+    },
+    {
+      "id": "ga-corp-procedure",
+      "title": "Filing Procedures for Forming a Georgia Corporation (Rev. 9/2025)",
+      "publisher": "Georgia Secretary of State",
+      "url": "https://sos.ga.gov/sites/default/files/forms/Filing%20Procedure%20-%20Corporation.pdf",
+      "accessed": "2026-12-03",
+      "kind": "instructions"
+    }
+  ],
+  "agency": {
+    "name": "Georgia Secretary of State, Corporations Division",
+    "url": "https://sos.ga.gov/corporations-division-georgia-secretary-states-office",
+    "onlineFilingUrl": "https://ecorp.sos.ga.gov/",
+    "businessSearchUrl": "https://ecorp.sos.ga.gov/BusinessSearch",
+    "src": [
+      "ga-corp-division",
+      "ga-howto-online"
+    ]
+  },
+  "llc": {
+    "statute": {
+      "citation": "Official Code of Georgia Annotated, Title 14, Chapter 11 (limited liability companies)",
+      "url": "https://advance.lexis.com/container?config=00JAAzZDgzNzU2ZC05MDA0LTRmMDItYjkzMS0xOGY3MjE3OWNlODIKAFBvZENhdGFsb2fcIFfJnJ2IC8XZi1AYM4Ne&crid=58721016-8884-457f-974e-fb44deb1184d",
+      "src": [
+        "ga-llc-procedure",
+        "ga-faq",
+        "ga-cd030"
+      ]
+    },
+    "formation": {
+      "document": "Articles of Organization",
+      "formId": "CD 030",
+      "formUrl": "https://sos.ga.gov/sites/default/files/forms/Filing%20Template%20-%20Articles%20of%20Organization%20for%20LLC%20(CD%20030).pdf",
+      "methods": [
+        "online",
+        "mail",
+        "in-person"
+      ],
+      "fees": [
+        {
+          "method": "online",
+          "amount": 110,
+          "note": "$100 filing fee plus $10 service charge, paid by credit card through eCorp",
+          "src": [
+            "ga-fees",
+            "ga-howto-register"
+          ]
+        },
+        {
+          "method": "mail",
+          "amount": 110,
+          "note": "$100 filing fee plus $10 service charge, by check or money order, with Transmittal Form CD 231",
+          "src": [
+            "ga-fees",
+            "ga-howto-register",
+            "ga-cd030"
+          ]
+        },
+        {
+          "method": "in-person",
+          "amount": 110,
+          "note": "Hand delivery to the Corporations Division in Atlanta",
+          "src": [
+            "ga-fees",
+            "ga-llc-procedure"
+          ]
+        }
+      ],
+      "processing": [
+        {
+          "method": "online",
+          "time": "About 7 business days",
+          "src": [
+            "ga-howto-register"
+          ]
+        },
+        {
+          "method": "mail",
+          "time": "About 15 business days from receipt",
+          "src": [
+            "ga-howto-register"
+          ]
+        }
+      ],
+      "expedite": [
+        {
+          "label": "Two-business-day review",
+          "amount": 120,
+          "time": "Response within 2 business days",
+          "src": [
+            "ga-fees",
+            "ga-howto-register"
+          ]
+        },
+        {
+          "label": "Same-day review",
+          "amount": 275,
+          "time": "Response the same business day if received by noon; otherwise by noon the next business day",
+          "src": [
+            "ga-fees",
+            "ga-howto-register"
+          ]
+        },
+        {
+          "label": "One-hour review",
+          "amount": 1200,
+          "time": "Response within an hour, for filings received between 9:00 a.m. and 4:00 p.m. on business days",
+          "src": [
+            "ga-fees",
+            "ga-howto-register"
+          ]
+        }
+      ],
+      "notes": [
+        {
+          "text": "Online you can either answer eCorp's questions and let it generate the Articles, or upload Articles you drafted yourself with \"Submit Paper Filing Online.\" Uploaded filings take longer, about 10 to 14 business days.",
+          "src": [
+            "ga-howto-register",
+            "ga-howto-online"
+          ]
+        },
+        {
+          "text": "Some eCorp filings require Experian identity verification: you enter details such as your date of birth and the last 4 digits of your Social Security number, then answer questions to confirm your identity.",
+          "src": [
+            "ga-faq"
+          ]
+        },
+        {
+          "text": "Fees aren't refundable. If your filing is returned as deficient and you fix it within 30 days, it keeps its original filing date; after 60 days it's treated as abandoned and you have to file and pay again.",
+          "src": [
+            "ga-llc-procedure"
+          ]
+        },
+        {
+          "text": "Expect slower processing in late December through January and at the end of each quarter.",
+          "src": [
+            "ga-faq"
+          ]
+        }
+      ],
+      "src": [
+        "ga-howto-register",
+        "ga-llc-procedure"
+      ]
+    },
+    "nameReservation": {
+      "available": true,
+      "fee": 35,
+      "duration": "30 days",
+      "src": [
+        "ga-howto-name",
+        "ga-fees"
+      ]
+    },
+    "registeredAgent": {
+      "physicalAddressRequired": true,
+      "whoMayServe": "Your registered agent can be an individual who lives in Georgia, a Georgia corporation or LLC, or an out-of-state corporation or LLC authorized to do business in Georgia. The registered office must be a Georgia street address where the agent can be found in person, not a P.O. box or mail drop.",
+      "canBeOwnAgent": true,
+      "ownAgentConditions": "if you live in Georgia and can be found in person at the registered office address",
+      "notes": [
+        {
+          "text": "The LLC itself can't be its own registered agent, but an owner can be.",
+          "src": [
+            "ga-faq"
+          ]
+        },
+        {
+          "text": "To change your registered agent or registered office, you file an annual registration, or an amended annual registration ($30) if you've already filed one that year.",
+          "src": [
+            "ga-faq",
+            "ga-fees"
+          ]
+        }
+      ],
+      "statute": "O.C.G.A. § 14-11-209",
+      "src": [
+        "ga-faq",
+        "ga-howto-annual"
+      ]
+    },
+    "recurring": [
+      {
+        "id": "annual-registration",
+        "name": "Annual Registration",
+        "agency": "Georgia Secretary of State, Corporations Division",
+        "frequency": "annual",
+        "fee": {
+          "amount": 60,
+          "basis": "flat"
+        },
+        "due": {
+          "type": "window",
+          "start": {
+            "month": 1,
+            "day": 1
+          },
+          "end": {
+            "month": 4,
+            "day": 1
+          }
+        },
+        "dueText": "File between January 1 and April 1 each year. The $60 is a $50 fee plus a $10 service charge. You can file up to three years in advance.",
+        "firstDue": "Between January 1 and April 1 of the year after the year your LLC was formed.",
+        "late": "$25 late filing penalty.",
+        "consequence": "An LLC that doesn't file can be administratively dissolved. You can still avoid that by filing within 60 days of the Notice of Administrative Dissolution. After dissolution you have 5 years to reinstate, which costs $260.",
+        "howToFile": "Online through eCorp, including One Click Annual Registration if nothing has changed and the LLC is current on past registrations, or by mailing the paper form with a check or money order.",
+        "filingUrl": "https://ecorp.sos.ga.gov/",
+        "src": [
+          "ga-fees",
+          "ga-howto-annual",
+          "ga-howto-register",
+          "ga-faq",
+          "ga-howto-reinstate"
+        ]
+      }
+    ],
+    "privacy": {
+      "membersListedInFormation": false,
+      "details": "The Articles of Organization only have to state the LLC's name. The Secretary of State says Georgia law only requires an LLC to list its registered agent, so members and managers aren't listed. The person who signs the Articles is on the record, and the online filing asks for each organizer's name and address.",
+      "src": [
+        "ga-faq",
+        "ga-llc-procedure",
+        "ga-cd030",
+        "ga-howto-register"
+      ]
+    },
+    "publication": {
+      "required": false,
+      "details": "The Secretary of State's procedures for forming an LLC have no newspaper notice step. In Georgia that requirement applies to corporations, which must publish a notice of intent to incorporate.",
+      "src": [
+        "ga-llc-procedure",
+        "ga-corp-procedure"
+      ]
+    },
+    "operatingAgreement": {
+      "requiredByStatute": false,
+      "details": "The Secretary of State's formation steps don't include an operating agreement. Its business guide describes the operating agreement as the document that sets how the LLC is run and the rights and powers of its members, managers and employees.",
+      "src": [
+        "ga-llc-procedure",
+        "ga-howto-register",
+        "ga-legal-entity"
+      ]
+    },
+    "foreignRegistration": {
+      "document": "Application for Certificate of Authority (Form CD 241)",
+      "fee": 235,
+      "note": "$225 filing fee plus $10 service charge. An out-of-state LLC that does business in Georgia for more than 30 days without registering owes a $500 penalty plus the fees it would have paid.",
+      "src": [
+        "ga-howto-foreign",
+        "ga-fees",
+        "ga-faq"
+      ]
+    },
+    "otherFees": [
+      {
+        "item": "Amended annual registration",
+        "amount": 30,
+        "src": [
+          "ga-fees"
+        ]
+      },
+      {
+        "item": "Articles of Amendment",
+        "amount": 30,
+        "src": [
+          "ga-fees"
+        ]
+      },
+      {
+        "item": "Reinstatement after administrative dissolution",
+        "amount": 260,
+        "note": "Must be filed within 5 years of dissolution",
+        "src": [
+          "ga-fees",
+          "ga-howto-reinstate"
+        ]
+      },
+      {
+        "item": "Certificate of Existence",
+        "amount": 20,
+        "src": [
+          "ga-fees"
+        ]
+      },
+      {
+        "item": "Statement of Commencement of Winding Up or Certificate of Termination (closing the LLC)",
+        "amount": 0,
+        "note": "No fee online; $10 service charge on paper",
+        "src": [
+          "ga-fees"
+        ]
+      },
+      {
+        "item": "Preclearance review of documents",
+        "amount": 110,
+        "src": [
+          "ga-fees"
+        ]
+      }
+    ]
+  },
+  "changes": [
+    {
+      "date": "2025-09-06",
+      "summary": "Georgia's fee schedule now adds the same $10 service charge to online and paper filings, so Articles of Organization cost $110 by any method and the annual registration costs $60. The Secretary of State's July 2025 LLC filing procedures had listed $105 for online formation ($100 plus a $5 online service charge).",
+      "src": [
+        "ga-fees",
+        "ga-llc-procedure",
+        "ga-llc-procedure-2025-07"
+      ]
+    }
+  ]
+}

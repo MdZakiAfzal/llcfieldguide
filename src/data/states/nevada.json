@@ -1,0 +1,395 @@
+{
+  "slug": "nevada",
+  "name": "Nevada",
+  "abbr": "NV",
+  "status": "verified",
+  "lastVerified": "2026-12-03",
+  "sources": [
+    {
+      "id": "nv-llc-fees",
+      "title": "Fee Schedule: Limited-Liability Company (revised August 1, 2023)",
+      "publisher": "Nevada Secretary of State",
+      "url": "https://www.nvsos.gov/home/showpublisheddocument/1047/638308047406100000",
+      "accessed": "2026-12-03",
+      "kind": "fee-schedule"
+    },
+    {
+      "id": "nv-forms-fees",
+      "title": "Commercial Recordings: Forms & Fees",
+      "publisher": "Nevada Secretary of State",
+      "url": "https://www.nvsos.gov/businesses/commercial-recordings/forms-fees",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "nv-orion",
+      "title": "Project ORION",
+      "publisher": "Nevada Secretary of State",
+      "url": "https://www.nvsos.gov/businesses/project-orion",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "nv-orion-info",
+      "title": "ORION Information",
+      "publisher": "Nevada Secretary of State",
+      "url": "https://www.nvsos.gov/business/orion-information",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "nv-processing",
+      "title": "Processing Dates",
+      "publisher": "Nevada Secretary of State",
+      "url": "https://www.nvsos.gov/businesses/processing-dates",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "nv-sbl-faq",
+      "title": "State Business License FAQ",
+      "publisher": "Nevada Secretary of State",
+      "url": "https://www.nvsos.gov/licensing/state-business-license/state-business-license-faq",
+      "accessed": "2026-12-03",
+      "kind": "faq"
+    },
+    {
+      "id": "nv-ra",
+      "title": "Registered Agents",
+      "publisher": "Nevada Secretary of State",
+      "url": "https://www.nvsos.gov/businesses/commercial-recordings/forms-fees/registered-agents",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "nv-nrs-86",
+      "title": "NRS Chapter 86, Limited-Liability Companies",
+      "publisher": "Nevada Legislature",
+      "url": "https://www.leg.state.nv.us/NRS/NRS-086.html",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "nv-nrs-76",
+      "title": "NRS Chapter 76, State Business License",
+      "publisher": "Nevada Legislature",
+      "url": "https://www.leg.state.nv.us/NRS/NRS-076.html",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "nv-nrs-77",
+      "title": "NRS Chapter 77, Registered Agents",
+      "publisher": "Nevada Legislature",
+      "url": "https://www.leg.state.nv.us/NRS/NRS-077.html",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    }
+  ],
+  "agency": {
+    "name": "Nevada Secretary of State, Commercial Recordings Division",
+    "url": "https://www.nvsos.gov/",
+    "onlineFilingUrl": "https://orion.nv.gov/",
+    "businessSearchUrl": "https://www.nvsos.gov/businesses/business-entity-search-1338",
+    "src": [
+      "nv-orion",
+      "nv-forms-fees"
+    ]
+  },
+  "llc": {
+    "statute": {
+      "citation": "NRS Chapter 86 (Limited-Liability Companies)",
+      "url": "https://www.leg.state.nv.us/NRS/NRS-086.html",
+      "src": [
+        "nv-nrs-86"
+      ]
+    },
+    "formation": {
+      "document": "Articles of Organization",
+      "methods": [
+        "online",
+        "mail",
+        "in-person"
+      ],
+      "fees": [
+        {
+          "method": "online",
+          "amount": 425,
+          "note": "$75 Articles of Organization + $150 initial list of managers or members + $200 state business license, all due when you file. No extra fee for filing online.",
+          "src": [
+            "nv-llc-fees",
+            "nv-nrs-86",
+            "nv-nrs-76",
+            "nv-sbl-faq"
+          ]
+        },
+        {
+          "method": "mail",
+          "amount": 425,
+          "note": "$75 Articles of Organization + $150 initial list of managers or members + $200 state business license, all due when you file",
+          "src": [
+            "nv-llc-fees",
+            "nv-nrs-86",
+            "nv-nrs-76"
+          ]
+        },
+        {
+          "method": "in-person",
+          "amount": 425,
+          "note": "$75 Articles of Organization + $150 initial list of managers or members + $200 state business license. The Secretary of State has counter service in Carson City and Las Vegas.",
+          "src": [
+            "nv-llc-fees",
+            "nv-nrs-86",
+            "nv-nrs-76",
+            "nv-sbl-faq"
+          ]
+        }
+      ],
+      "processing": [
+        {
+          "method": "online",
+          "time": "Same day",
+          "src": [
+            "nv-processing"
+          ]
+        },
+        {
+          "method": "mail",
+          "time": "Processed in date order; the Secretary of State posts the current processing date for paper filings",
+          "src": [
+            "nv-processing"
+          ]
+        }
+      ],
+      "expedite": [
+        {
+          "label": "24-hour expedite",
+          "amount": 125,
+          "time": "Filed the same day you submit; ready within 24 hours. Charged per filing, on top of the filing fee.",
+          "src": [
+            "nv-llc-fees"
+          ]
+        },
+        {
+          "label": "2-hour expedite",
+          "amount": 500,
+          "time": "Within 2 hours. Charged per filing, on top of the filing fee.",
+          "src": [
+            "nv-llc-fees"
+          ]
+        },
+        {
+          "label": "1-hour expedite",
+          "amount": 1000,
+          "time": "Within 1 hour. Charged per filing, on top of the filing fee.",
+          "src": [
+            "nv-llc-fees"
+          ]
+        }
+      ],
+      "notes": [
+        {
+          "text": "Nevada's new ORION Business Portal launched on September 14, 2026 and replaced SilverFlume. Existing SilverFlume logins work in ORION.",
+          "src": [
+            "nv-orion",
+            "nv-orion-info"
+          ]
+        },
+        {
+          "text": "ORION only accepts the Secretary of State's new filing forms. Forms used with SilverFlume aren't accepted.",
+          "src": [
+            "nv-orion"
+          ]
+        },
+        {
+          "text": "Nevada law requires the initial list and the $200 state business license when you file the Articles of Organization. One State Business License FAQ answer still says they're due by the end of the month after formation; the statutes say at filing.",
+          "src": [
+            "nv-nrs-86",
+            "nv-nrs-76",
+            "nv-sbl-faq"
+          ]
+        },
+        {
+          "text": "If you expedite the initial or annual list, the state business license is included at no extra expedite fee.",
+          "src": [
+            "nv-sbl-faq"
+          ]
+        }
+      ],
+      "src": [
+        "nv-nrs-86",
+        "nv-llc-fees",
+        "nv-orion"
+      ]
+    },
+    "nameReservation": {
+      "available": true,
+      "fee": 25,
+      "duration": "90 days",
+      "src": [
+        "nv-llc-fees",
+        "nv-nrs-86"
+      ]
+    },
+    "registeredAgent": {
+      "physicalAddressRequired": true,
+      "whoMayServe": "Your registered agent can be any individual or entity with a physical Nevada street address. Anyone who represents 10 or more entities must register with the Secretary of State as a commercial registered agent.",
+      "canBeOwnAgent": true,
+      "ownAgentConditions": "if you have a physical Nevada address; the LLC itself can also serve by naming an office or position within the company, if it has a physical Nevada address",
+      "notes": [
+        {
+          "text": "Naming a specific person in a position (for example \"John Smith, Manager\") counts as appointing that person as a noncommercial registered agent, not as designating the position.",
+          "src": [
+            "nv-ra"
+          ]
+        },
+        {
+          "text": "The appointment must come with a certificate of acceptance from the registered agent.",
+          "src": [
+            "nv-nrs-77"
+          ]
+        }
+      ],
+      "statute": "NRS 86.231; NRS 77.310",
+      "src": [
+        "nv-ra",
+        "nv-nrs-86",
+        "nv-nrs-77"
+      ]
+    },
+    "recurring": [
+      {
+        "id": "annual-list",
+        "name": "Annual List and State Business License Renewal",
+        "agency": "Nevada Secretary of State",
+        "frequency": "annual",
+        "fee": {
+          "amount": 350,
+          "basis": "flat",
+          "formula": "$150 annual list of managers or members plus the $200 state business license renewal, filed together"
+        },
+        "due": {
+          "type": "anniversary-month",
+          "day": "last"
+        },
+        "dueText": "Due every year by the last day of the month your LLC was formed. The state business license renewal is part of the annual list and is due at the same time.",
+        "firstDue": "Your first annual list is due by the end of your LLC's anniversary month in the year after formation. The initial list is filed with your Articles.",
+        "late": "$75 late penalty on the annual list plus a $100 late penalty on the business license, $175 in total on top of the $350.",
+        "consequence": "The LLC goes into default. If it's still unfiled, the charter is revoked and the right to do business is forfeited about a year later, on the first day of the first anniversary of the month after the month the list was due. Reinstatement costs $300 plus all back fees and penalties. A charter that stays revoked for 5 consecutive years can't be reinstated.",
+        "howToFile": "Online in the ORION Business Portal, or on paper. The Secretary of State sends a reminder about 90 days before the due date. A list filed more than 90 days early counts as an amended list for the previous year.",
+        "filingUrl": "https://orion.nv.gov/",
+        "src": [
+          "nv-nrs-86",
+          "nv-nrs-76",
+          "nv-sbl-faq",
+          "nv-llc-fees"
+        ]
+      }
+    ],
+    "privacy": {
+      "membersListedInFormation": true,
+      "details": "The Articles of Organization list the name and address of each organizer and each initial manager or, if member-managed, each initial member. The initial and annual lists also name every manager or managing member with an address.",
+      "src": [
+        "nv-nrs-86"
+      ]
+    },
+    "publication": {
+      "required": false,
+      "details": "Nevada's LLC law doesn't require new LLCs to publish a notice in a newspaper.",
+      "src": [
+        "nv-nrs-86"
+      ]
+    },
+    "operatingAgreement": {
+      "requiredByStatute": false,
+      "details": "NRS 86.286 says an LLC may, but isn't required to, adopt an operating agreement.",
+      "src": [
+        "nv-nrs-86"
+      ]
+    },
+    "foreignRegistration": {
+      "document": "Registration of Foreign Limited-Liability Company",
+      "fee": 75,
+      "note": "Plus the $150 initial list and $200 state business license, due when you register, for $425 in total",
+      "src": [
+        "nv-llc-fees",
+        "nv-nrs-86",
+        "nv-nrs-76"
+      ]
+    },
+    "otherFees": [
+      {
+        "item": "Certificate of good standing",
+        "amount": 50,
+        "src": [
+          "nv-llc-fees"
+        ]
+      },
+      {
+        "item": "Certificate of Amendment",
+        "amount": 175,
+        "src": [
+          "nv-llc-fees"
+        ]
+      },
+      {
+        "item": "Amended list of managers or members",
+        "amount": 150,
+        "note": "No fee if filed within 60 days after the initial list",
+        "src": [
+          "nv-llc-fees",
+          "nv-nrs-86"
+        ]
+      },
+      {
+        "item": "Change of registered agent by the LLC",
+        "amount": 60,
+        "src": [
+          "nv-llc-fees"
+        ]
+      },
+      {
+        "item": "Dissolution",
+        "amount": 100,
+        "src": [
+          "nv-llc-fees"
+        ]
+      },
+      {
+        "item": "Reinstatement",
+        "amount": 300,
+        "note": "Plus all back fees and penalties",
+        "src": [
+          "nv-llc-fees",
+          "nv-nrs-86"
+        ]
+      },
+      {
+        "item": "Preclearance of any document",
+        "amount": 125,
+        "src": [
+          "nv-llc-fees"
+        ]
+      },
+      {
+        "item": "Certified copy",
+        "amount": 30,
+        "note": "Per certification, plus $2 per page for copies",
+        "src": [
+          "nv-llc-fees"
+        ]
+      }
+    ]
+  },
+  "changes": [
+    {
+      "date": "2026-09-14",
+      "summary": "The ORION Business Portal replaced SilverFlume for business filings. ORION only accepts the new filing forms. The LLC fee schedule still linked on the Secretary of State's site is dated August 1, 2023.",
+      "src": [
+        "nv-orion",
+        "nv-orion-info",
+        "nv-forms-fees"
+      ]
+    }
+  ]
+}

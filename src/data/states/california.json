@@ -1,0 +1,558 @@
+{
+  "slug": "california",
+  "name": "California",
+  "abbr": "CA",
+  "status": "verified",
+  "lastVerified": "2026-12-03",
+  "sources": [
+    {
+      "id": "ca-sos-business-entities",
+      "title": "Business Entities",
+      "publisher": "California Secretary of State",
+      "url": "https://www.sos.ca.gov/business-programs/business-entities",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "ca-sos-llc-forms",
+      "title": "Forms, Samples and Fees: Limited Liability Companies – California (Domestic)",
+      "publisher": "California Secretary of State",
+      "url": "https://www.sos.ca.gov/business-programs/business-entities/forms/limited-liability-companies-california-domestic",
+      "accessed": "2026-12-03",
+      "kind": "fee-schedule"
+    },
+    {
+      "id": "ca-sos-llc-foreign",
+      "title": "Forms, Samples and Fees: Limited Liability Companies – Foreign (Out-of-State or Out-of-Country)",
+      "publisher": "California Secretary of State",
+      "url": "https://www.sos.ca.gov/business-programs/business-entities/forms/limited-liability-companies-foreign-out-state-or-out-country",
+      "accessed": "2026-12-03",
+      "kind": "fee-schedule"
+    },
+    {
+      "id": "ca-llc1",
+      "title": "Articles of Organization, Limited Liability Company (Form LLC-1)",
+      "publisher": "California Secretary of State",
+      "url": "https://bpd.cdn.sos.ca.gov/llc/forms/llc-1.pdf",
+      "accessed": "2026-12-03",
+      "kind": "form"
+    },
+    {
+      "id": "ca-llc12",
+      "title": "Statement of Information, Limited Liability Company (Form LLC-12) and instructions",
+      "publisher": "California Secretary of State",
+      "url": "https://bpd.cdn.sos.ca.gov/llc/forms/llc-12.pdf",
+      "accessed": "2026-12-03",
+      "kind": "form"
+    },
+    {
+      "id": "ca-llc5",
+      "title": "Application to Register a Foreign Limited Liability Company (Form LLC-5)",
+      "publisher": "California Secretary of State",
+      "url": "https://bpd.cdn.sos.ca.gov/llc/forms/llc-5.pdf",
+      "accessed": "2026-12-03",
+      "kind": "form"
+    },
+    {
+      "id": "ca-sos-soi",
+      "title": "Statements of Information Filing Tips",
+      "publisher": "California Secretary of State",
+      "url": "https://www.sos.ca.gov/business-programs/business-entities/statements",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "ca-sos-service-options",
+      "title": "Service Options (special handling, preclearance and expedite fees)",
+      "publisher": "California Secretary of State",
+      "url": "https://www.sos.ca.gov/business-programs/business-entities/service-options",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "ca-sos-processing",
+      "title": "Current Processing Dates",
+      "publisher": "California Secretary of State",
+      "url": "https://www.sos.ca.gov/business-programs/business-entities/processing-dates",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "ca-sos-name-reservations",
+      "title": "Name Reservations",
+      "publisher": "California Secretary of State",
+      "url": "https://www.sos.ca.gov/business-programs/business-entities/name-reservations/",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "ca-sos-faq",
+      "title": "Business Entities Frequently Asked Questions",
+      "publisher": "California Secretary of State",
+      "url": "https://www.sos.ca.gov/business-programs/business-entities/faqs",
+      "accessed": "2026-12-03",
+      "kind": "faq"
+    },
+    {
+      "id": "ca-ftb-llc",
+      "title": "Limited liability company (business type overview)",
+      "publisher": "California Franchise Tax Board",
+      "url": "https://www.ftb.ca.gov/file/business/types/limited-liability-company/index.html",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "ca-ftb-3522",
+      "title": "2026 Instructions for Form FTB 3522, LLC Tax Voucher",
+      "publisher": "California Franchise Tax Board",
+      "url": "https://www.ftb.ca.gov/forms/2026/2026-3522.pdf",
+      "accessed": "2026-12-03",
+      "kind": "instructions"
+    },
+    {
+      "id": "ca-ftb-3536",
+      "title": "2026 Instructions for Form FTB 3536, Estimated Fee for LLCs",
+      "publisher": "California Franchise Tax Board",
+      "url": "https://www.ftb.ca.gov/forms/2026/2026-3536.pdf",
+      "accessed": "2026-12-03",
+      "kind": "instructions"
+    },
+    {
+      "id": "ca-ftb-568",
+      "title": "2025 Limited Liability Company Tax Booklet (Form 568 instructions)",
+      "publisher": "California Franchise Tax Board",
+      "url": "https://www.ftb.ca.gov/forms/2025/2025-568-booklet.html",
+      "accessed": "2026-12-03",
+      "kind": "instructions"
+    },
+    {
+      "id": "ca-ftb-penalties",
+      "title": "Common penalties and fees",
+      "publisher": "California Franchise Tax Board",
+      "url": "https://www.ftb.ca.gov/pay/penalties-and-interest/index.html",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "ca-code-title26",
+      "title": "Corporations Code, Title 2.6, California Revised Uniform Limited Liability Company Act (§§ 17701.01–17713.13)",
+      "publisher": "California Legislature (California Legislative Information)",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displayexpandedbranch.xhtml?tocCode=CORP&division=&title=2.6.&part=&chapter=&article=",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "ca-code-17701-02",
+      "title": "Corporations Code § 17701.02 (definitions, including \"operating agreement\")",
+      "publisher": "California Legislature (California Legislative Information)",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CORP&sectionNum=17701.02",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "ca-code-17701-13",
+      "title": "Corporations Code § 17701.13 (office, agent for service of process and required records)",
+      "publisher": "California Legislature (California Legislative Information)",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CORP&sectionNum=17701.13",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "ca-code-17702-01",
+      "title": "Corporations Code § 17702.01 (articles of organization; when an LLC is formed)",
+      "publisher": "California Legislature (California Legislative Information)",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CORP&sectionNum=17702.01",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "ca-code-17702-09",
+      "title": "Corporations Code § 17702.09 (statement of information)",
+      "publisher": "California Legislature (California Legislative Information)",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CORP&sectionNum=17702.09",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "ca-rtc-17941",
+      "title": "Revenue and Taxation Code § 17941 (annual LLC tax)",
+      "publisher": "California Legislature (California Legislative Information)",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17941",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "ca-rtc-17942",
+      "title": "Revenue and Taxation Code § 17942 (LLC fee based on total income)",
+      "publisher": "California Legislature (California Legislative Information)",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17942",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    }
+  ],
+  "agency": {
+    "name": "California Secretary of State",
+    "url": "https://www.sos.ca.gov/business-programs/business-entities",
+    "onlineFilingUrl": "https://bizfileonline.sos.ca.gov/",
+    "businessSearchUrl": "https://bizfileonline.sos.ca.gov/search/business",
+    "src": [
+      "ca-sos-business-entities",
+      "ca-llc12"
+    ]
+  },
+  "llc": {
+    "statute": {
+      "citation": "California Revised Uniform Limited Liability Company Act, Cal. Corp. Code §§ 17701.01–17713.13",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displayexpandedbranch.xhtml?tocCode=CORP&division=&title=2.6.&part=&chapter=&article=",
+      "src": [
+        "ca-code-title26"
+      ]
+    },
+    "formation": {
+      "document": "Articles of Organization",
+      "formId": "LLC-1",
+      "formUrl": "https://bpd.cdn.sos.ca.gov/llc/forms/llc-1.pdf",
+      "methods": [
+        "online",
+        "mail",
+        "in-person"
+      ],
+      "fees": [
+        {
+          "method": "online",
+          "amount": 70,
+          "note": "Filed through bizfile Online",
+          "src": [
+            "ca-sos-llc-forms"
+          ]
+        },
+        {
+          "method": "mail",
+          "amount": 70,
+          "note": "Pay by check or money order to the Secretary of State",
+          "src": [
+            "ca-sos-llc-forms",
+            "ca-llc1"
+          ]
+        },
+        {
+          "method": "in-person",
+          "amount": 85,
+          "note": "$70 filing fee plus a $15 special handling fee for dropping it off at the Sacramento office",
+          "src": [
+            "ca-sos-llc-forms",
+            "ca-sos-service-options",
+            "ca-llc1"
+          ]
+        }
+      ],
+      "processing": [
+        {
+          "method": "online",
+          "time": "5 days or less",
+          "src": [
+            "ca-sos-llc-forms"
+          ]
+        },
+        {
+          "method": "mail",
+          "time": "10 days or more",
+          "src": [
+            "ca-sos-llc-forms"
+          ]
+        }
+      ],
+      "expedite": [
+        {
+          "label": "24-hour filing service",
+          "amount": 350,
+          "time": "Response within 24 hours, excluding weekends and holidays. Online or drop-off in Sacramento.",
+          "src": [
+            "ca-sos-service-options"
+          ]
+        },
+        {
+          "label": "Same-day filing service",
+          "amount": 750,
+          "time": "Response by 4:00 p.m. if received by 9:30 a.m. Online or drop-off in Sacramento.",
+          "src": [
+            "ca-sos-service-options"
+          ]
+        },
+        {
+          "label": "4-hour filing service",
+          "amount": 500,
+          "time": "Response within 4 hours. Drop-off only in Sacramento, and the document must first be precleared.",
+          "src": [
+            "ca-sos-service-options"
+          ]
+        }
+      ],
+      "notes": [
+        {
+          "text": "Filing the Articles of Organization makes your LLC owe California's $800 annual LLC tax to the Franchise Tax Board for that year, even if it never does any business.",
+          "src": [
+            "ca-ftb-3522",
+            "ca-rtc-17941"
+          ]
+        },
+        {
+          "text": "The Secretary of State reviews submissions in the order received and gives online filings priority.",
+          "src": [
+            "ca-llc1"
+          ]
+        },
+        {
+          "text": "Processing times move with workload. The Secretary of State posts the receipt dates it's currently working on for each filing method.",
+          "src": [
+            "ca-sos-processing"
+          ]
+        }
+      ],
+      "src": [
+        "ca-llc1",
+        "ca-sos-llc-forms"
+      ]
+    },
+    "nameReservation": {
+      "available": true,
+      "fee": 10,
+      "duration": "60 days",
+      "src": [
+        "ca-sos-llc-forms",
+        "ca-sos-name-reservations"
+      ]
+    },
+    "registeredAgent": {
+      "physicalAddressRequired": true,
+      "whoMayServe": "California calls this your agent for service of process. It must be an individual who lives in California and has a California street address (no P.O. box), or a corporation registered with the Secretary of State as a corporate agent under Corporations Code section 1505.",
+      "canBeOwnAgent": true,
+      "ownAgentConditions": "if you live in California and give a California street address",
+      "notes": [
+        {
+          "text": "The LLC itself can't act as its own agent for service of process. A member or manager who lives in California can.",
+          "src": [
+            "ca-sos-faq",
+            "ca-llc12"
+          ]
+        },
+        {
+          "text": "An individual agent's name and street address are public record.",
+          "src": [
+            "ca-sos-faq",
+            "ca-llc12"
+          ]
+        },
+        {
+          "text": "If your agent or the agent's address changes, you must file a new Statement of Information. An update filed between required filings is free.",
+          "src": [
+            "ca-code-17702-09",
+            "ca-llc12"
+          ]
+        }
+      ],
+      "statute": "Cal. Corp. Code § 17701.13",
+      "src": [
+        "ca-code-17701-13",
+        "ca-sos-faq",
+        "ca-llc12"
+      ]
+    },
+    "recurring": [
+      {
+        "id": "annual-tax",
+        "name": "Annual LLC Tax",
+        "agency": "California Franchise Tax Board",
+        "frequency": "annual",
+        "fee": {
+          "amount": 800,
+          "basis": "flat"
+        },
+        "due": {
+          "type": "fixed",
+          "month": 4,
+          "day": 15
+        },
+        "dueText": "Due by the 15th day of the 4th month of your LLC's tax year, which is April 15 for a calendar-year LLC. You owe it every year, even if the LLC does no business, until you cancel the LLC with the Secretary of State.",
+        "firstDue": "Your first payment is due by the 15th day of the 4th month after you file with the Secretary of State. For example, an LLC formed on June 18 pays by September 15.",
+        "late": "A late payment penalty of 5% of the unpaid tax plus 0.5% for each month it stays unpaid (up to 40 months), plus interest.",
+        "consequence": "The Franchise Tax Board can suspend or forfeit the LLC's powers, rights and privileges, including the right to use its name in California, for not filing returns or paying taxes, penalties or interest.",
+        "howToFile": "Pay online with the Franchise Tax Board's Web Pay or by credit card, or mail a check with Form FTB 3522.",
+        "filingUrl": "https://www.ftb.ca.gov/file/business/types/limited-liability-company/index.html",
+        "src": [
+          "ca-ftb-llc",
+          "ca-ftb-3522",
+          "ca-ftb-penalties",
+          "ca-rtc-17941",
+          "ca-sos-faq"
+        ]
+      },
+      {
+        "id": "statement-of-information",
+        "name": "Statement of Information (Form LLC-12)",
+        "agency": "California Secretary of State",
+        "frequency": "biennial",
+        "fee": {
+          "amount": 20,
+          "basis": "flat"
+        },
+        "due": {
+          "type": "other"
+        },
+        "dueText": "Due every two years during a six-month filing window that ends on the last day of the month your LLC was formed. An LLC formed in an even-numbered year files in even years; one formed in an odd-numbered year files in odd years.",
+        "firstDue": "Within 90 days after your Articles of Organization are filed.",
+        "late": "$250 penalty. The Secretary of State first sends a notice of delinquency; if you still haven't filed 60 days later, the Franchise Tax Board assesses and collects the penalty on the Secretary of State's behalf.",
+        "consequence": "The Secretary of State can suspend or forfeit the LLC, which loses its powers, rights and privileges, including the right to use its name in California.",
+        "howToFile": "Online through bizfile Online, where you now need User Access to your LLC's record, or on paper with Form LLC-12.",
+        "filingUrl": "https://bizfileonline.sos.ca.gov/",
+        "src": [
+          "ca-sos-llc-forms",
+          "ca-llc12",
+          "ca-sos-soi",
+          "ca-sos-faq",
+          "ca-ftb-penalties",
+          "ca-code-17702-09"
+        ],
+        "dueShort": "Every 2 years, by the end of the formation month"
+      },
+      {
+        "id": "llc-fee",
+        "name": "LLC Fee",
+        "agency": "California Franchise Tax Board",
+        "frequency": "annual",
+        "fee": {
+          "amount": 900,
+          "basis": "conditional",
+          "appliesIf": "the LLC's total California income is $250,000 or more",
+          "formula": "$900 for $250,000 to $499,999 of total California income; $2,500 for $500,000 to $999,999; $6,000 for $1,000,000 to $4,999,999; and $11,790 for $5,000,000 or more. Total income here means gross income plus cost of goods sold, not profit."
+        },
+        "due": {
+          "type": "fixed",
+          "month": 6,
+          "day": 15
+        },
+        "dueText": "Estimate the fee and pay it by the 15th day of the 6th month of the tax year, which is June 15 for a calendar-year LLC. Any amount you didn't pay then is due by the due date of the LLC's Form 568 return.",
+        "late": "If your estimated payment is short, a penalty of 10% of the underpayment applies, unless you paid at least the previous year's fee by the estimate due date. Fee paid after the return's due date also gets the late payment penalty and interest.",
+        "howToFile": "Pay with Web Pay or by credit card, or mail Form FTB 3536. The final fee is reported on Form 568, the return every California LLC files each year; filing it late costs $18 per member per month, for up to 12 months.",
+        "filingUrl": "https://www.ftb.ca.gov/file/business/types/limited-liability-company/index.html",
+        "src": [
+          "ca-ftb-llc",
+          "ca-ftb-3536",
+          "ca-ftb-568",
+          "ca-ftb-penalties",
+          "ca-rtc-17942"
+        ]
+      }
+    ],
+    "privacy": {
+      "membersListedInFormation": false,
+      "details": "The Articles of Organization don't name members or managers. They only say whether the LLC is run by one manager, more than one manager, or its members, and the organizer signs. But the Statement of Information you file within 90 days must list the name and business or home address of each manager, or of each member if there are no managers, and it's a public filing.",
+      "src": [
+        "ca-llc1",
+        "ca-code-17702-09",
+        "ca-llc12"
+      ]
+    },
+    "publication": {
+      "required": false,
+      "details": "California doesn't require a newspaper notice to form an LLC. Under the LLC Act, the LLC is formed when the Secretary of State files its Articles of Organization.",
+      "src": [
+        "ca-code-17702-01"
+      ]
+    },
+    "operatingAgreement": {
+      "requiredByStatute": false,
+      "details": "California's LLC Act defines the operating agreement as the members' agreement, which can be oral, written, implied, or a mix, and a single-member LLC can have one. If it's in writing, the LLC must keep a copy at its California office.",
+      "src": [
+        "ca-code-17701-02",
+        "ca-code-17701-13"
+      ]
+    },
+    "foreignRegistration": {
+      "document": "Application to Register a Foreign Limited Liability Company (Form LLC-5)",
+      "fee": 70,
+      "note": "A registered foreign LLC also owes the $800 annual tax and files Statements of Information.",
+      "src": [
+        "ca-llc5",
+        "ca-sos-llc-foreign",
+        "ca-ftb-3522"
+      ]
+    },
+    "otherFees": [
+      {
+        "item": "Certificate of Amendment (Form LLC-2)",
+        "amount": 30,
+        "src": [
+          "ca-sos-llc-forms"
+        ]
+      },
+      {
+        "item": "Restated Articles of Organization (Form LLC-10)",
+        "amount": 30,
+        "src": [
+          "ca-sos-llc-forms"
+        ]
+      },
+      {
+        "item": "Certificate of Status",
+        "amount": 5,
+        "note": "Per entity",
+        "src": [
+          "ca-sos-llc-forms"
+        ]
+      },
+      {
+        "item": "Certified copy",
+        "amount": 5,
+        "note": "Per document",
+        "src": [
+          "ca-sos-llc-forms"
+        ]
+      },
+      {
+        "item": "Termination (Certificate of Dissolution or Cancellation)",
+        "amount": 0,
+        "note": "No Secretary of State fee. The $800 annual tax is owed for each year until a certificate of cancellation is filed.",
+        "src": [
+          "ca-sos-llc-forms",
+          "ca-ftb-3522"
+        ]
+      },
+      {
+        "item": "Short Form Cancellation (Form LLC-4/8)",
+        "amount": 0,
+        "note": "For LLCs formed within the last 12 months. The Franchise Tax Board says an LLC that cancels this way within a year of organizing isn't subject to the $800 tax for its first tax year.",
+        "src": [
+          "ca-sos-llc-forms",
+          "ca-sos-faq",
+          "ca-ftb-llc"
+        ]
+      },
+      {
+        "item": "24-hour preclearance review",
+        "amount": 500,
+        "note": "Optional. Drop-off only in Sacramento. Required before you can use the 4-hour filing service.",
+        "src": [
+          "ca-sos-service-options"
+        ]
+      }
+    ]
+  },
+  "changes": [
+    {
+      "date": "2026-08-01",
+      "summary": "The Secretary of State now requires User Access in bizfile Online before you can file a Statement of Information online. It lets the LLC control who can file on its record.",
+      "src": [
+        "ca-sos-soi"
+      ]
+    },
+    {
+      "date": "2024-01-01",
+      "summary": "The first-year exemption from the $800 annual LLC tax ended. It only covered LLCs that organized or registered from January 1, 2021 through December 31, 2023. An LLC formed now owes the tax for its first year.",
+      "src": [
+        "ca-rtc-17941",
+        "ca-ftb-llc"
+      ]
+    }
+  ]
+}

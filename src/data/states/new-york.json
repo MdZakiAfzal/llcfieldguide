@@ -1,0 +1,480 @@
+{
+  "slug": "new-york",
+  "name": "New York",
+  "abbr": "NY",
+  "status": "verified",
+  "lastVerified": "2026-12-03",
+  "sources": [
+    {
+      "id": "ny-dos-form-business",
+      "title": "Form a Corporation or Business",
+      "publisher": "New York Department of State",
+      "url": "https://dos.ny.gov/form-corporation-or-business",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "ny-dos-articles",
+      "title": "Articles of Organization for Domestic Limited Liability Company",
+      "publisher": "New York Department of State",
+      "url": "https://dos.ny.gov/articles-organization-domestic-limited-liability-company-0",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "ny-dos-instructions",
+      "title": "Forming a Limited Liability Company in New York",
+      "publisher": "New York Department of State",
+      "url": "https://dos.ny.gov/forming-limited-liability-company-new-york",
+      "accessed": "2026-12-03",
+      "kind": "instructions"
+    },
+    {
+      "id": "ny-dos-form",
+      "title": "Articles of Organization (Form DOS-1336-f)",
+      "publisher": "New York Department of State",
+      "url": "https://dos.ny.gov/system/files/documents/2023/01/1336-f.pdf",
+      "accessed": "2026-12-03",
+      "kind": "form"
+    },
+    {
+      "id": "ny-dos-fees",
+      "title": "Fee Schedules (Limited Liability Companies)",
+      "publisher": "New York Department of State",
+      "url": "https://dos.ny.gov/fee-schedules",
+      "accessed": "2026-12-03",
+      "kind": "fee-schedule"
+    },
+    {
+      "id": "ny-dos-publication",
+      "title": "Certificate of Publication for Domestic Limited Liability Company",
+      "publisher": "New York Department of State",
+      "url": "https://dos.ny.gov/certificate-publication-domestic-limited-liability-company-0",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "ny-dos-biennial",
+      "title": "Biennial Statements for Business Corporations and Limited Liability Companies",
+      "publisher": "New York Department of State",
+      "url": "https://dos.ny.gov/biennial-statements-business-corporations-and-limited-liability-companies",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "ny-dos-faq",
+      "title": "FAQs: Corporations & Business Entities",
+      "publisher": "New York Department of State",
+      "url": "https://dos.ny.gov/faqs-corporations-business-entities",
+      "accessed": "2026-12-03",
+      "kind": "faq"
+    },
+    {
+      "id": "ny-dos-updates",
+      "title": "Important Updates: Division of Corporations, State Records and Uniform Commercial Code",
+      "publisher": "New York Department of State",
+      "url": "https://dos.ny.gov/important-updates-division-corporations-state-records-and-uniform-commercial-code",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "ny-dos-assumed-name",
+      "title": "Instructions for Completing the Certificate of Assumed Name",
+      "publisher": "New York Department of State",
+      "url": "https://dos.ny.gov/instructions-completing-certificate-assumed-name-0",
+      "accessed": "2026-12-03",
+      "kind": "instructions"
+    },
+    {
+      "id": "ny-tax-it204ll-instructions",
+      "title": "Instructions for Form IT-204-LL (2025), Partnership, LLC and LLP Filing Fee Payment Form",
+      "publisher": "New York State Department of Taxation and Finance",
+      "url": "https://www.tax.ny.gov/pdf/current_forms/it/it204lli.pdf",
+      "accessed": "2026-12-03",
+      "kind": "instructions"
+    },
+    {
+      "id": "ny-tax-it204ll-form",
+      "title": "Form IT-204-LL (2025), Partnership, LLC and LLP Filing Fee Payment Form",
+      "publisher": "New York State Department of Taxation and Finance",
+      "url": "https://www.tax.ny.gov/pdf/current_forms/it/it204ll_fill_in.pdf",
+      "accessed": "2026-12-03",
+      "kind": "form"
+    },
+    {
+      "id": "ny-llc-203",
+      "title": "Limited Liability Company Law § 203 (formation; contents of articles of organization)",
+      "publisher": "New York State Senate",
+      "url": "https://www.nysenate.gov/legislation/laws/LLC/203",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "ny-llc-205",
+      "title": "Limited Liability Company Law § 205 (reservation of name)",
+      "publisher": "New York State Senate",
+      "url": "https://www.nysenate.gov/legislation/laws/LLC/205",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "ny-llc-206",
+      "title": "Limited Liability Company Law § 206 (affidavits of publication)",
+      "publisher": "New York State Senate",
+      "url": "https://www.nysenate.gov/legislation/laws/LLC/206",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "ny-llc-301",
+      "title": "Limited Liability Company Law § 301 (Secretary of State as agent for service of process; biennial statement)",
+      "publisher": "New York State Senate",
+      "url": "https://www.nysenate.gov/legislation/laws/LLC/301",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "ny-llc-302",
+      "title": "Limited Liability Company Law § 302 (registered agent for service of process)",
+      "publisher": "New York State Senate",
+      "url": "https://www.nysenate.gov/legislation/laws/LLC/302",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "ny-llc-417",
+      "title": "Limited Liability Company Law § 417 (operating agreement)",
+      "publisher": "New York State Senate",
+      "url": "https://www.nysenate.gov/legislation/laws/LLC/417",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "ny-llc-1101",
+      "title": "Limited Liability Company Law § 1101 (fees)",
+      "publisher": "New York State Senate",
+      "url": "https://www.nysenate.gov/legislation/laws/LLC/1101",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "ny-llc-1106",
+      "title": "Limited Liability Company Law § 1106 (beneficial owner disclosure definitions, effective January 1, 2026)",
+      "publisher": "New York State Senate",
+      "url": "https://www.nysenate.gov/legislation/laws/LLC/1106",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    }
+  ],
+  "agency": {
+    "name": "New York Department of State, Division of Corporations",
+    "url": "https://dos.ny.gov/form-corporation-or-business",
+    "onlineFilingUrl": "https://dos.ny.gov/e-corp-online-filing-system",
+    "businessSearchUrl": "https://apps.dos.ny.gov/publicInquiry/",
+    "src": [
+      "ny-dos-form-business",
+      "ny-dos-articles"
+    ]
+  },
+  "llc": {
+    "statute": {
+      "citation": "New York Limited Liability Company Law (Chapter 34 of the Consolidated Laws)",
+      "url": "https://www.nysenate.gov/legislation/laws/LLC",
+      "src": [
+        "ny-llc-203"
+      ]
+    },
+    "formation": {
+      "document": "Articles of Organization",
+      "formId": "DOS-1336-f",
+      "formUrl": "https://dos.ny.gov/system/files/documents/2023/01/1336-f.pdf",
+      "methods": [
+        "online",
+        "mail",
+        "in-person"
+      ],
+      "fees": [
+        {
+          "method": "online",
+          "amount": 200,
+          "src": [
+            "ny-dos-articles",
+            "ny-llc-1101"
+          ]
+        },
+        {
+          "method": "mail",
+          "amount": 200,
+          "note": "Pay by check, money order or the Department's credit card authorization form",
+          "src": [
+            "ny-dos-instructions",
+            "ny-dos-form"
+          ]
+        },
+        {
+          "method": "in-person",
+          "amount": 200,
+          "note": "Delivered to the Division of Corporations in Albany",
+          "src": [
+            "ny-dos-instructions"
+          ]
+        }
+      ],
+      "processing": [
+        {
+          "method": "online",
+          "time": "Filing receipt emailed within minutes of filing",
+          "src": [
+            "ny-dos-articles"
+          ]
+        }
+      ],
+      "expedite": [
+        {
+          "label": "24-hour handling",
+          "amount": 25,
+          "time": "Processed within 24 hours (per document, on top of the filing fee)",
+          "src": [
+            "ny-dos-fees",
+            "ny-dos-articles"
+          ]
+        },
+        {
+          "label": "Same-day handling",
+          "amount": 75,
+          "time": "Processed the same day (per document)",
+          "src": [
+            "ny-dos-fees",
+            "ny-dos-articles"
+          ]
+        },
+        {
+          "label": "2-hour handling",
+          "amount": 150,
+          "time": "Processed within 2 hours (per document)",
+          "src": [
+            "ny-dos-fees",
+            "ny-dos-articles"
+          ]
+        }
+      ],
+      "notes": [
+        {
+          "text": "The $200 isn't the whole cost of forming. Within 120 days you must also publish a notice in two newspapers for six weeks and pay $50 to file a Certificate of Publication. The newspapers set their own prices, which vary by county.",
+          "src": [
+            "ny-dos-articles",
+            "ny-llc-206",
+            "ny-dos-fees"
+          ]
+        },
+        {
+          "text": "The Articles give the county where the LLC's office will be, not a street address, and name the Secretary of State as the LLC's agent to receive legal papers.",
+          "src": [
+            "ny-dos-instructions",
+            "ny-dos-form"
+          ]
+        },
+        {
+          "text": "The Division of Corporations no longer accepts filings by fax, although its older LLC instructions still describe fax filing.",
+          "src": [
+            "ny-dos-updates",
+            "ny-dos-instructions"
+          ]
+        }
+      ],
+      "src": [
+        "ny-dos-articles",
+        "ny-dos-instructions"
+      ]
+    },
+    "nameReservation": {
+      "available": true,
+      "fee": 20,
+      "duration": "60 days",
+      "src": [
+        "ny-llc-205",
+        "ny-llc-1101",
+        "ny-dos-fees"
+      ]
+    },
+    "registeredAgent": {
+      "physicalAddressRequired": false,
+      "whoMayServe": "New York makes the Secretary of State every LLC's agent for service of process. In the Articles you give a mailing address, in or outside New York, where the Secretary of State sends any legal papers it receives. A separate registered agent is optional. If you name one, it must be a person who lives in New York or has a New York business address, or an LLC or corporation formed in or authorized to do business in New York.",
+      "canBeOwnAgent": true,
+      "ownAgentConditions": "if you live in New York or have a New York business address; naming a registered agent is optional",
+      "notes": [
+        {
+          "text": "Keep the mailing address on file current. Lawsuits against New York LLCs are often started by serving the Secretary of State, which forwards the papers to that address.",
+          "src": [
+            "ny-dos-biennial",
+            "ny-dos-faq"
+          ]
+        }
+      ],
+      "statute": "N.Y. LLC Law §§ 301–302",
+      "src": [
+        "ny-llc-301",
+        "ny-llc-302",
+        "ny-llc-203",
+        "ny-dos-instructions"
+      ]
+    },
+    "recurring": [
+      {
+        "id": "biennial-statement",
+        "name": "Biennial Statement",
+        "agency": "New York Department of State",
+        "frequency": "biennial",
+        "fee": {
+          "amount": 9,
+          "basis": "flat"
+        },
+        "due": {
+          "type": "other"
+        },
+        "dueText": "Due every two years during the calendar month your Articles of Organization were filed. Don't file early: a statement filed before that month doesn't count, and you'll have to file again when it's due.",
+        "firstDue": "Two years after your Articles of Organization are filed, in the same calendar month.",
+        "consequence": "The Department of State lists no late fee. Its records, and any certificate of status it issues, show the LLC as past due, which may stop the LLC from completing some business transactions. You can still file a past-due statement online.",
+        "howToFile": "Online with the Department of State's e-Statement Filing Service, paying by card. You need the LLC's exact name and DOS ID number. If you give the Department an email address, it emails a reminder at the start of the month the statement is due.",
+        "filingUrl": "https://dos.ny.gov/biennial-statements-business-corporations-and-limited-liability-companies",
+        "src": [
+          "ny-dos-biennial",
+          "ny-dos-articles",
+          "ny-llc-301",
+          "ny-llc-1101"
+        ],
+        "dueShort": "Formation month, every 2 years"
+      },
+      {
+        "id": "it-204-ll-filing-fee",
+        "name": "Annual Filing Fee (Form IT-204-LL)",
+        "agency": "New York State Department of Taxation and Finance",
+        "frequency": "annual",
+        "fee": {
+          "amount": 25,
+          "basis": "conditional",
+          "appliesIf": "the LLC has income, gain, loss or deduction from New York sources",
+          "formula": "A single-member LLC that's disregarded for federal tax purposes pays $25. An LLC taxed as a partnership pays based on its New York source gross income for the previous year: $25 up to $100,000 (including none); $50 up to $250,000; $175 up to $500,000; $500 up to $1 million; $1,500 up to $5 million; $3,000 up to $25 million; and $4,500 above $25 million. An LLC taxed as a corporation doesn't file it."
+        },
+        "due": {
+          "type": "fixed",
+          "month": 3,
+          "day": 15
+        },
+        "dueText": "Due by the 15th day of the 3rd month after your tax year ends, which is March 15 for a calendar-year LLC (the next business day if that's a weekend or holiday). There's no extension of time to file or pay.",
+        "late": "Filing late or paying less than the full fee can bring penalties and interest.",
+        "howToFile": "File Form IT-204-LL with the payment. Some filers must file it electronically with New York-approved software.",
+        "filingUrl": "https://www.tax.ny.gov/pdf/current_forms/it/it204lli.pdf",
+        "src": [
+          "ny-tax-it204ll-instructions",
+          "ny-tax-it204ll-form"
+        ]
+      }
+    ],
+    "privacy": {
+      "membersListedInFormation": false,
+      "details": "The Articles of Organization give the LLC's name, the county of its office and a mailing address for legal papers. They don't list members or managers, and the Department of State doesn't collect member or manager names. The organizer who signs is on the record, and the formation notice runs in two newspapers.",
+      "src": [
+        "ny-dos-form",
+        "ny-dos-faq",
+        "ny-llc-206"
+      ]
+    },
+    "publication": {
+      "required": true,
+      "details": "Within 120 days after your Articles of Organization take effect, you must publish a copy of them, or a notice with their substance, once a week for six weeks in a row in two newspapers in the county where your LLC's office is: one daily and one weekly, both designated by the county clerk. The newspapers charge their own fees, which vary by county, and each gives you an affidavit of publication. You then file a Certificate of Publication, with the affidavits attached, with the Department of State for $50. If you miss the 120 days, the LLC's authority to do business is suspended until you file; the suspension doesn't void its contracts or make members personally liable. Theatrical production LLCs with \"limited liability company\" in their name are exempt.",
+      "src": [
+        "ny-llc-206",
+        "ny-dos-publication",
+        "ny-dos-faq",
+        "ny-dos-fees"
+      ]
+    },
+    "operatingAgreement": {
+      "requiredByStatute": true,
+      "details": "The members must adopt a written operating agreement before, when, or within 90 days after the Articles are filed. It's kept by the LLC and isn't filed with the Department of State, which notes the law doesn't say what happens if you don't adopt one.",
+      "src": [
+        "ny-llc-417",
+        "ny-dos-articles"
+      ]
+    },
+    "foreignRegistration": {
+      "document": "Application for Authority",
+      "fee": 250,
+      "note": "Foreign LLCs must also complete the newspaper publication and file a $50 Certificate of Publication.",
+      "src": [
+        "ny-dos-fees",
+        "ny-llc-1101",
+        "ny-dos-faq"
+      ]
+    },
+    "otherFees": [
+      {
+        "item": "Certificate of Publication",
+        "amount": 50,
+        "note": "Plus the newspapers' own publication charges, which vary by county",
+        "src": [
+          "ny-dos-publication",
+          "ny-dos-fees"
+        ]
+      },
+      {
+        "item": "Name availability search",
+        "amount": 5,
+        "note": "Per name, by written request",
+        "src": [
+          "ny-dos-articles",
+          "ny-dos-fees"
+        ]
+      },
+      {
+        "item": "Certificate of Amendment",
+        "amount": 60,
+        "src": [
+          "ny-dos-fees",
+          "ny-llc-1101"
+        ]
+      },
+      {
+        "item": "Articles of Dissolution",
+        "amount": 60,
+        "src": [
+          "ny-dos-fees",
+          "ny-llc-1101"
+        ]
+      },
+      {
+        "item": "Certificate of status",
+        "amount": 25,
+        "src": [
+          "ny-dos-fees"
+        ]
+      },
+      {
+        "item": "Certified copy of a filed document",
+        "amount": 10,
+        "src": [
+          "ny-dos-fees"
+        ]
+      },
+      {
+        "item": "Certificate of Assumed Name (DBA)",
+        "amount": 25,
+        "note": "Filed with the Department of State. LLCs don't pay the extra county fees that corporations pay.",
+        "src": [
+          "ny-dos-assumed-name"
+        ]
+      }
+    ]
+  },
+  "changes": [
+    {
+      "date": "2026-01-01",
+      "summary": "New York's beneficial owner disclosure rules took effect. The Department of State says they apply to non-exempt LLCs formed under the law of a foreign country that are authorized to do business in New York; those LLCs must file initial and annual statements naming who owns or controls them.",
+      "src": [
+        "ny-dos-updates",
+        "ny-llc-1106"
+      ]
+    }
+  ]
+}
