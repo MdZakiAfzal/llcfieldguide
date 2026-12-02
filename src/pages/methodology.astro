@@ -14,6 +14,16 @@ import { SITE } from '../config/site';
       IRS for federal steps. We don't use formation-company blogs, forums or other guides as sources.
     </p>
 
+    <p>
+      Some official sites block automated access. When that happens we read an archived copy of the same official page
+      (from the Internet Archive), check the date it was captured, and re-check the key figures on the live page in a
+      browser before publishing. The citation always points to the official page itself.
+    </p>
+    <p>
+      The same rules apply to our guides: federal facts come from the IRS, FinCEN or the Federal Register. A company's
+      own page is cited only for that company's own terms or prices.
+    </p>
+
     <h2>2. Cited where it's stated</h2>
     <p>
       Each fact carries a numbered citation that jumps to the source list at the bottom of the page. The list shows the
@@ -27,14 +37,21 @@ import { SITE } from '../config/site';
       checked against its source.
     </p>
 
-    <h2>4. Dated and re-checked</h2>
+    <h2>4. Conflicts are shown, not hidden</h2>
+    <p>
+      When two official sources disagree, for example an older FAQ that still shows last year's fee, we use the newest
+      authoritative source (usually the fee schedule or the statute) and note the discrepancy on the page under
+      "Recent changes".
+    </p>
+
+    <h2>5. Dated and re-checked</h2>
     <p>
       Every state page shows when it was last verified. After {SITE.staleAfterDays} days the page automatically shows
       "Re-verification due" until we check it again. We re-check states that change fees at the start of the year or
       fiscal year first.
     </p>
 
-    <h2>5. What we don't do</h2>
+    <h2>6. What we don't do</h2>
     <ul>
       <li>We don't invent reviews, ratings, testimonials or personal experiences.</li>
       <li>We don't let affiliate relationships change official fees, rules or our comparison data. See our <a href="/disclosure/">affiliate disclosure</a>.</li>

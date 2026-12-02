@@ -1,7 +1,18 @@
 // @ts-check
 import { defineConfig, fontProviders } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import { readdirSync, readFileSync } from 'node:fs';
 import { SITE } from './src/config/site.ts';
+
+// Sections that have at least one verified guide. Empty hub pages stay out of the sitemap (and are noindex).
+const guideDir = new URL('./src/content/guides/', import.meta.url);
+const liveSections = new Set(
+  readdirSync(guideDir)
+    .filter((f) => f.endsWith('.md'))
+    .map((f) => readFileSync(new URL(f, guideDir), 'utf8'))
+    .filter((t) => /^status:\s*["']?verified/m.test(t))
+    .map((t) => t.match(/^section:\s*["']?([a-z-]+)/m)?.[1]),
+);
 
 // https://astro.build/config
 export default defineConfig({
@@ -35,7 +46,10 @@ export default defineConfig({
   integrations: [
     sitemap({
       // Keep noindex/utility pages out of the sitemap; they're linked from the footer anyway.
-      filter: (page) => !/\/(privacy|about|404)\/?$/.test(page),
+      filter: (page) =>
+        !/\/(privacy|about|404)\/?$/.test(page) &&
+        !(/\/guides\/$/.test(page) && liveSections.size === 0) &&
+        !(/\/non-resident\/$/.test(page) && !liveSections.has('non-resident')),
     }),
   ],
 });
