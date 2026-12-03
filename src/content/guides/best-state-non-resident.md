@@ -234,7 +234,7 @@ faq:
   - q: Does the state I choose change my Form 5472 filing?
     a: "No. The IRS rule covers any foreign-owned U.S. disregarded entity, meaning a domestic disregarded entity wholly owned by a foreign person, and an LLC organized under the law of any state is domestic. [[irs-i5472, ecfr-301-7701-5]]"
   - q: Which states require a newspaper notice for a new LLC?
-    a: "Of the states this site has verified, New York and Arizona. New York requires publication in two newspapers for six weeks within 120 days of formation. Arizona requires a notice within 60 days unless your statutory agent's street address is in Maricopa or Pima County, where the Commission posts it online. [[ny-llc-206, az-ars-29-3201, az-acc-l010i]]"
+    a: "Of the states this site had verified as of December 3, 2026, New York and Arizona. New York requires publication in two newspapers for six weeks within 120 days of formation. Arizona requires a notice within 60 days unless your statutory agent's street address is in Maricopa or Pima County, where the Commission posts it online. [[ny-llc-206, az-ars-29-3201, az-acc-l010i]]"
 ---
 
 No state is the best choice for every non-resident, and this guide doesn't pick one. The answer turns on facts you can check: what each state charges to form and every year, where your LLC will actually do business, what the formation filing makes public, and the yearly filings and agent rules. Below are those facts for states non-residents often compare, with links to the full state guides.

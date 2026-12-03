@@ -118,7 +118,10 @@ const stateSchema = z
         .optional(),
 
       registeredAgent: z.object({
+        /** An in-state street address is required (for the agent, or for the registered office). */
         physicalAddressRequired: z.boolean(),
+        /** The state doesn't require a registered agent (e.g. Minnesota), even if a registered office address is required. */
+        agentOptional: z.boolean().optional(),
         whoMayServe: z.string(),
         canBeOwnAgent: z.boolean(),
         ownAgentConditions: z.string().optional(),

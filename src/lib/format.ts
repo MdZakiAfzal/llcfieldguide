@@ -116,3 +116,6 @@ export function methodsText(methods: string[], capitalise = true): string {
   const text = words.length <= 2 ? words.join(' or ') : `${words.slice(0, -1).join(', ')} or ${words.at(-1)}`;
   return capitalise ? text.charAt(0).toUpperCase() + text.slice(1) : text;
 }
+
+/** True when the state doesn't require a registered agent (New York: none needed; Minnesota: optional, office still required). */
+export const agentOptional = (s: StateData) => !!s.llc.registeredAgent.agentOptional || !s.llc.registeredAgent.physicalAddressRequired;

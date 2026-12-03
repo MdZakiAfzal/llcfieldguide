@@ -1,0 +1,426 @@
+{
+  "slug": "minnesota",
+  "name": "Minnesota",
+  "abbr": "MN",
+  "status": "verified",
+  "lastVerified": "2026-12-03",
+  "sources": [
+    {
+      "id": "mn-sos-business",
+      "title": "Business & Liens",
+      "publisher": "Minnesota Secretary of State",
+      "url": "https://www.sos.mn.gov/business-liens/",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "mn-sos-start",
+      "title": "How to start a business in Minnesota",
+      "publisher": "Minnesota Secretary of State",
+      "url": "https://www.sos.mn.gov/business-liens/start-a-business/how-to-start-a-business-in-minnesota/",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "mn-sos-fees",
+      "title": "Business Filing and Certification Fee Schedule",
+      "publisher": "Minnesota Secretary of State",
+      "url": "https://www.sos.mn.gov/business-liens/business-filing-and-certification-fee-schedule/",
+      "accessed": "2026-12-03",
+      "kind": "fee-schedule"
+    },
+    {
+      "id": "mn-sos-llc-forms",
+      "title": "Minnesota Limited Liability Company Forms",
+      "publisher": "Minnesota Secretary of State",
+      "url": "https://www.sos.mn.gov/business-liens/business-forms-fees/minnesota-limited-liability-company-forms/",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "mn-articles-form",
+      "title": "Minnesota Limited Liability Company Articles of Organization (form and instructions, Rev. 7/1/2025)",
+      "publisher": "Minnesota Secretary of State",
+      "url": "https://www.sos.mn.gov/media/1824/llcarticlesoforganization.pdf",
+      "accessed": "2026-12-03",
+      "kind": "form"
+    },
+    {
+      "id": "mn-renewal-form",
+      "title": "Limited Liability Company Annual Renewal (form and instructions, Rev. 7/1/2025)",
+      "publisher": "Minnesota Secretary of State",
+      "url": "https://www.sos.mn.gov/media/1569/llcdomesticforeignrenewal.pdf",
+      "accessed": "2026-12-03",
+      "kind": "form"
+    },
+    {
+      "id": "mn-sos-renewals",
+      "title": "Renewing your Business",
+      "publisher": "Minnesota Secretary of State",
+      "url": "https://www.sos.mn.gov/business-liens/renewals/",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "mn-sos-name-reservation",
+      "title": "Name Reservation",
+      "publisher": "Minnesota Secretary of State",
+      "url": "https://www.sos.mn.gov/business-liens/business-forms-fees/name-reservation/",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "mn-sos-foreign-llc",
+      "title": "Foreign Limited Liability Company Forms",
+      "publisher": "Minnesota Secretary of State",
+      "url": "https://www.sos.mn.gov/business-liens/business-forms-fees/foreign-limited-liability-company-forms/",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "mn-sos-copies",
+      "title": "Business Copies and Certificates",
+      "publisher": "Minnesota Secretary of State",
+      "url": "https://www.sos.mn.gov/business-liens/business-copies-and-certificates/",
+      "accessed": "2026-12-03",
+      "kind": "fee-schedule"
+    },
+    {
+      "id": "mn-stat-322c",
+      "title": "Minnesota Statutes, chapter 322C (Minnesota Revised Uniform Limited Liability Company Act)",
+      "publisher": "Minnesota Office of the Revisor of Statutes",
+      "url": "https://www.revisor.mn.gov/statutes/cite/322C/full",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "mn-stat-5",
+      "title": "Minnesota Statutes, chapter 5 (Secretary of State), including §§ 5.14, 5.34, 5.36 and 5.60",
+      "publisher": "Minnesota Office of the Revisor of Statutes",
+      "url": "https://www.revisor.mn.gov/statutes/cite/5/full",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "mn-laws-2025-c39",
+      "title": "Laws of Minnesota 2025, chapter 39, article 5, section 1 (late renewal penalty)",
+      "publisher": "Minnesota Office of the Revisor of Statutes",
+      "url": "https://www.revisor.mn.gov/laws/2025/0/Session+Law/Chapter/39/",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "mn-dor-minimum-fee",
+      "title": "Minimum Fee",
+      "publisher": "Minnesota Department of Revenue",
+      "url": "https://www.revenue.state.mn.us/minimum-fee",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "mn-dor-m3-instructions",
+      "title": "2026 Form M3 Instructions (Partnership Return)",
+      "publisher": "Minnesota Department of Revenue",
+      "url": "https://www.revenue.state.mn.us/sites/default/files/2026-10/m3-inst-26_0.pdf",
+      "accessed": "2026-12-03",
+      "kind": "instructions"
+    },
+    {
+      "id": "mn-dor-partnership-due",
+      "title": "Partnership Due Dates",
+      "publisher": "Minnesota Department of Revenue",
+      "url": "https://www.revenue.state.mn.us/partnership-due-dates",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    }
+  ],
+  "agency": {
+    "name": "Minnesota Secretary of State, Business Services",
+    "url": "https://www.sos.mn.gov/business-liens/",
+    "onlineFilingUrl": "https://mblsportal.sos.mn.gov/Business/Search",
+    "businessSearchUrl": "https://mblsportal.sos.mn.gov/Business/Search",
+    "src": [
+      "mn-sos-business",
+      "mn-sos-start"
+    ]
+  },
+  "llc": {
+    "statute": {
+      "citation": "Minnesota Revised Uniform Limited Liability Company Act, Minn. Stat. chapter 322C, with Minn. Stat. chapter 5 for registered offices and annual renewals",
+      "url": "https://www.revisor.mn.gov/statutes/cite/322C",
+      "src": [
+        "mn-stat-322c",
+        "mn-stat-5"
+      ]
+    },
+    "formation": {
+      "document": "Articles of Organization",
+      "formUrl": "https://www.sos.mn.gov/media/1824/llcarticlesoforganization.pdf",
+      "methods": [
+        "online",
+        "mail",
+        "in-person"
+      ],
+      "fees": [
+        {
+          "method": "online",
+          "amount": 155,
+          "note": "You need an online account, and payment is by credit card",
+          "src": [
+            "mn-sos-fees",
+            "mn-articles-form",
+            "mn-sos-business"
+          ]
+        },
+        {
+          "method": "mail",
+          "amount": 135,
+          "note": "Payable to the MN Secretary of State",
+          "src": [
+            "mn-sos-fees",
+            "mn-articles-form",
+            "mn-stat-322c"
+          ]
+        },
+        {
+          "method": "in-person",
+          "amount": 155,
+          "note": "By appointment only, at the Secretary of State's Business Services office in St. Paul",
+          "src": [
+            "mn-sos-fees",
+            "mn-articles-form"
+          ]
+        }
+      ],
+      "processing": [
+        {
+          "method": "online",
+          "time": "Typically processed within 2 to 5 business days, and the filed documents are emailed to you",
+          "src": [
+            "mn-sos-fees"
+          ]
+        },
+        {
+          "method": "in-person",
+          "time": "Processed while you wait",
+          "src": [
+            "mn-sos-fees"
+          ]
+        },
+        {
+          "method": "mail",
+          "time": "No set time. Mail filings aren't expedited and are processed first come, first served",
+          "src": [
+            "mn-sos-fees"
+          ]
+        }
+      ],
+      "expedite": [],
+      "notes": [
+        {
+          "text": "Minnesota treats every online and in-person filing as expedited service and adds $20, so the Articles cost $155 that way and $135 by mail.",
+          "src": [
+            "mn-articles-form",
+            "mn-sos-fees",
+            "mn-stat-5"
+          ]
+        },
+        {
+          "text": "Everything on the Articles is public data and may be viewable online, including each organizer's name and street address.",
+          "src": [
+            "mn-articles-form"
+          ]
+        },
+        {
+          "text": "Registering with the Secretary of State doesn't give you a tax ID number. Get a Minnesota tax ID from the Department of Revenue and a federal EIN from the IRS.",
+          "src": [
+            "mn-sos-start"
+          ]
+        },
+        {
+          "text": "An LLC that owns, leases or has any financial interest in farmland must also register with the Minnesota Department of Agriculture's Corporate Farm Program.",
+          "src": [
+            "mn-articles-form"
+          ]
+        }
+      ],
+      "src": [
+        "mn-articles-form",
+        "mn-sos-fees",
+        "mn-stat-322c"
+      ]
+    },
+    "nameReservation": {
+      "available": true,
+      "fee": 35,
+      "duration": "12 months, renewable for more 12-month periods; it costs $55 if you file online or in person",
+      "src": [
+        "mn-sos-name-reservation",
+        "mn-sos-fees",
+        "mn-stat-322c"
+      ]
+    },
+    "registeredAgent": {
+      "physicalAddressRequired": true,
+      "whoMayServe": "Every Minnesota LLC must keep a registered office at a Minnesota street address; a PO box by itself isn't accepted. Naming a registered agent at that office is optional. If you name one, the agent must be a person who lives in Minnesota, a Minnesota corporation or LLC, or an out-of-state corporation or LLC authorized to do business in Minnesota, and the agent's business office must be the registered office.",
+      "canBeOwnAgent": true,
+      "ownAgentConditions": "if you live in Minnesota",
+      "notes": [
+        {
+          "text": "If the LLC has no agent, or its agent can't be found at the registered office, legal papers can be served on the Secretary of State instead.",
+          "src": [
+            "mn-stat-322c"
+          ]
+        },
+        {
+          "text": "To change the registered office or agent, file a change form: $35 by mail or $55 online or in person. To remove an agent, write \"none\" as the agent's name.",
+          "src": [
+            "mn-sos-fees",
+            "mn-sos-llc-forms"
+          ]
+        }
+      ],
+      "statute": "Minn. Stat. §§ 322C.0113 and 5.36",
+      "src": [
+        "mn-stat-5",
+        "mn-articles-form",
+        "mn-sos-llc-forms"
+      ],
+      "agentOptional": true
+    },
+    "recurring": [
+      {
+        "id": "annual-renewal",
+        "name": "Annual Renewal",
+        "agency": "Minnesota Secretary of State",
+        "frequency": "annual",
+        "fee": {
+          "amount": 0,
+          "basis": "flat"
+        },
+        "due": {
+          "type": "fixed",
+          "month": 12,
+          "day": 31
+        },
+        "dueText": "Due by December 31 every year. You can file it any time during the calendar year, so there's no need to wait for the deadline.",
+        "firstDue": "During the calendar year after your Articles of Organization are filed. For example, an LLC formed in 2026 files its first renewal in 2027.",
+        "consequence": "If the renewal isn't filed by December 31, the Secretary of State terminates the LLC without further notice. You can reinstate it retroactively by filing the current year's renewal and paying $65 by mail or $85 online or in person, as long as the name is still available; the state holds the name for one year after termination. An LLC inactive for more than six years can't be reinstated online.",
+        "howToFile": "File online through Business Filings Online (you need an account), by mail with the Annual Renewal form, or in person by appointment. The renewal lists your registered office, principal executive office and the name and business address of the LLC's manager. The Secretary of State sends renewal reminders by email only, never by mail, so mailers offering to file your renewal for a fee aren't from the state.",
+        "filingUrl": "https://mblsportal.sos.mn.gov/Business/Search",
+        "src": [
+          "mn-renewal-form",
+          "mn-sos-renewals",
+          "mn-stat-322c",
+          "mn-sos-fees"
+        ]
+      },
+      {
+        "id": "minimum-fee",
+        "name": "Minimum Fee (Partnership Return, Form M3)",
+        "agency": "Minnesota Department of Revenue",
+        "frequency": "annual",
+        "fee": {
+          "amount": 260,
+          "basis": "conditional",
+          "appliesIf": "the LLC files as a partnership and its Minnesota property, payroll and sales or receipts total at least $1,280,000 (2026 tax year)",
+          "formula": "For 2026 the fee is $260 for $1,280,000 to $2,559,999 of Minnesota property, payroll and sales; $770 up to $12,829,999; $2,560 up to $25,639,999; $5,140 up to $51,279,999; and $12,830 at $51,280,000 or more. The brackets are adjusted for inflation every year. A single-member LLC reported only on its owner's individual return doesn't pay it. An LLC taxed as an S or C corporation figures its minimum fee on its own return (Form M8 or M4) instead."
+        },
+        "due": {
+          "type": "fixed",
+          "month": 3,
+          "day": 15
+        },
+        "dueText": "Paid with Form M3 by March 15 for a calendar-year partnership, or the 15th day of the 3rd month after a fiscal year ends (the next business day if that's a weekend or holiday). A filing extension doesn't extend the time to pay.",
+        "late": "A late payment penalty of 6% of the unpaid tax, plus interest. Filing after the extended due date while tax is still owed adds a 5% late filing penalty.",
+        "howToFile": "Figure the fee on M3A, page 3 of Form M3, the Minnesota partnership return, and pay it with the return. You can file the return electronically. A partnership that farms for more than 80% of its income doesn't owe the fee.",
+        "filingUrl": "https://www.revenue.state.mn.us/minimum-fee",
+        "src": [
+          "mn-dor-minimum-fee",
+          "mn-dor-m3-instructions",
+          "mn-dor-partnership-due"
+        ]
+      }
+    ],
+    "privacy": {
+      "membersListedInFormation": false,
+      "details": "The Articles give the LLC's name, its Minnesota registered office (and agent, if any) and each organizer's name and street address. Members and managers aren't listed. The annual renewal does list the name and business address of the LLC's manager, or whoever acts as its chief manager, and everything you file is public.",
+      "src": [
+        "mn-articles-form",
+        "mn-renewal-form",
+        "mn-stat-322c"
+      ]
+    },
+    "publication": {
+      "required": false,
+      "details": "Minnesota's LLC Act doesn't require new LLCs to publish a notice in a newspaper. An LLC is formed when its Articles of Organization are filed with the Secretary of State along with the fee.",
+      "src": [
+        "mn-stat-322c"
+      ]
+    },
+    "operatingAgreement": {
+      "requiredByStatute": false,
+      "details": "Minnesota's LLC Act defines the operating agreement as the members' agreement, including a sole member's, whether oral, in a record, implied or any combination of these.",
+      "src": [
+        "mn-stat-322c"
+      ]
+    },
+    "foreignRegistration": {
+      "document": "Certificate of Authority",
+      "fee": 185,
+      "note": "$205 online or in person. A foreign LLC must have a Minnesota registered office and a registered agent.",
+      "src": [
+        "mn-sos-fees",
+        "mn-stat-322c",
+        "mn-sos-foreign-llc"
+      ]
+    },
+    "otherFees": [
+      {
+        "item": "Reinstatement after termination for a missed annual renewal",
+        "amount": 65,
+        "note": "$85 online or in person. You file the current year's renewal, and the LLC is restored retroactively.",
+        "src": [
+          "mn-sos-fees",
+          "mn-renewal-form",
+          "mn-stat-322c"
+        ]
+      },
+      {
+        "item": "Amendment of Articles of Organization",
+        "amount": 35,
+        "note": "$55 online or in person",
+        "src": [
+          "mn-sos-fees"
+        ]
+      },
+      {
+        "item": "Change of registered office or registered agent",
+        "amount": 35,
+        "note": "$55 online or in person",
+        "src": [
+          "mn-sos-fees"
+        ]
+      },
+      {
+        "item": "Certificate of good standing",
+        "amount": 5,
+        "note": "Plus a $10 online transaction fee if you order it online",
+        "src": [
+          "mn-sos-copies"
+        ]
+      }
+    ]
+  },
+  "changes": [
+    {
+      "date": "2025-07-01",
+      "summary": "Minnesota added a late penalty of up to $40 when you renew or reinstate a business the Secretary of State terminated for a missed annual renewal. Reinstating an LLC now costs $65 by mail or $85 online or in person. The annual renewal itself is still free.",
+      "src": [
+        "mn-laws-2025-c39",
+        "mn-sos-fees",
+        "mn-renewal-form"
+      ]
+    }
+  ]
+}

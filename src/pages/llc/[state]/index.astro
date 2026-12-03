@@ -15,7 +15,7 @@ import SourceList from '../../../components/SourceList.astro';
 import Disclosure from '../../../components/Disclosure.astro';
 import CompareStrip from '../../../components/CompareStrip.astro';
 import { citer, noteParts } from '../../../lib/cite';
-import { usd, longDate, monthYear, dueSummary, feeLabel, freqText, formationFee, recurringBreakdown, recurringSummary, shortDue, isStale, methodLabel, methodsText } from '../../../lib/format';
+import { usd, longDate, monthYear, dueSummary, feeLabel, freqText, formationFee, recurringBreakdown, recurringSummary, shortDue, isStale, methodLabel, methodsText, agentOptional } from '../../../lib/format';
 import { FEDERAL_SOURCES, EIN } from '../../../data/federal';
 import { SITE } from '../../../config/site';
 
@@ -51,7 +51,8 @@ const formationNotes = f.notes.map((n) => noteParts(n, f.src));
 const raNotes = ra.notes.map((n) => noteParts(n, ra.src));
 const lcFirst = (x: string) => x.charAt(0).toLowerCase() + x.slice(1);
 const stale = isStale(s.lastVerified);
-const raRequired = ra.physicalAddressRequired;
+const raRequired = !agentOptional(s);
+const officeNote = !raRequired && ra.physicalAddressRequired ? ` You still need a registered office at a ${s.name} street address.` : '';
 
 // Recurring costs: what every LLC pays vs. fees that only apply in some cases.
 const rb = recurringBreakdown(s);
@@ -180,7 +181,7 @@ const jsonLd = [
         {raRequired ? (
           <>You also need a registered agent with a physical {s.name} address.<Cite refs={cite(ra.src)} /></>
         ) : (
-          <>A registered agent is optional in {s.name}.<Cite refs={cite(ra.src)} /></>
+          <>A registered agent is optional in {s.name}.{officeNote}<Cite refs={cite(ra.src)} /></>
         )}
       </p>
 
@@ -193,7 +194,7 @@ const jsonLd = [
           <dd>{llc.recurring.length ? tileValue : 'None'}<Cite refs={cite(recurringSrc)} /></dd>
         </div>
         {primary && <div><dt>{primary.name} due</dt><dd>{dueSummary(primary)}</dd></div>}
-        <div><dt>Registered agent</dt><dd>{raRequired ? `Required, ${s.name} street address` : 'Optional'}<Cite refs={cite(ra.src)} /></dd></div>
+        <div><dt>Registered agent</dt><dd>{raRequired ? `Required, ${s.name} street address` : ra.physicalAddressRequired ? `Optional (registered office in ${s.name} required)` : 'Optional'}<Cite refs={cite(ra.src)} /></dd></div>
         <div><dt>Owners named in public filing?</dt><dd>{llc.privacy.membersListedInFormation ? 'Yes' : 'No'}<Cite refs={cite(llc.privacy.src)} /></dd></div>
         {f.processing[0] && <div><dt>Processing ({methodLabel[f.processing[0].method].toLowerCase()})</dt><dd>{f.processing[0].time}<Cite refs={cite(f.processing[0].src ?? f.src)} /></dd></div>}
         <div><dt>Newspaper publication</dt><dd>{llc.publication.required ? 'Required' : 'Not required'}<Cite refs={cite(llc.publication.src)} /></dd></div>
@@ -240,7 +241,7 @@ const jsonLd = [
           a commercial registered agent charges a yearly fee set by the company, not the state.
         </p>
       ) : (
-        <p class="muted">Registered agent: optional in {s.name}, so there's no required agent cost. See the rules below.</p>
+        <p class="muted">Registered agent: optional in {s.name}, so there's no required agent cost.{officeNote} See the rules below.</p>
       )}
 
       <h2 id="steps">Step-by-step: forming an LLC in {s.name}</h2>

@@ -9,7 +9,7 @@ lastVerified: "2026-12-03"
 order: 10
 takeaways:
   - "A registered agent accepts legal papers and official notices for your LLC. Virginia describes it as the person or company that accepts \"service of process (lawsuits) and annual registration fee notices\". [[va-scc-ra-faq, tx-faq-start]]"
-  - "Most states require one at a street address in the state, not a PO box. New York is the exception among the states this site has verified: the Secretary of State is every LLC's agent, and naming a separate registered agent is optional. [[wy-ra-guide, tx-boc-ch5, ny-llc-301, ny-llc-302]]"
+  - "Most states require one at a street address in the state, not a PO box. New York is an exception: the Secretary of State is every LLC's agent, and naming a separate registered agent is optional. [[wy-ra-guide, tx-boc-ch5, ny-llc-301, ny-llc-302]]"
   - "Wyoming, Florida and Texas require an individual agent to live in the state, so if you live abroad you can't be your own agent there. [[wy-ra-guide, fl-statute-605, tx-boc-ch5]]"
   - "Going without an agent can end your LLC. Wyoming dissolves or revokes it, and Ohio cancels the articles if you don't fix it within 30 days of the state's notice. [[wy-ra-guide, oh-orc-1706-09]]"
   - "Changing agents costs nothing in Virginia and Washington and up to $60 in Nevada, among the states in the table below. [[va-scc-llc-forms-fees, wa-sos-fees, nv-llc-fees]]"
@@ -325,7 +325,7 @@ The agent needs a real street address in the state. For example:
 - **Georgia:** a street address where the agent is located; no PO box or mail drop. [[ga-faq]]
 - **Washington:** a physical address in the state, with no PO boxes or private mailboxes, plus an email address. [[wa-sos-registered-agents]]
 
-Of the 18 states this site has verified, every one except New York requires a street address in the state for the agent, or for the registered office in Pennsylvania. [[az-ars-29-3201, ca-llc12, de-how-to-form, fl-llc-instructions, ga-faq, il-llc-online, mi-form-700, nv-nrs-77, nj-legacy-reg, nm-statute, nc-ra-info, oh-orc-1706-09, pa-dos-guide, tx-faq-start, va-scc-ra-faq, wa-sos-registered-agents, wy-ra-guide]] Each [state's registered agent page](#registered-agent-rules-by-state) has the exact rule.
+Of the 18 states this site had verified when this guide was checked (December 3, 2026), every one except New York requires a street address in the state for the agent, or for the registered office in Pennsylvania. [[az-ars-29-3201, ca-llc12, de-how-to-form, fl-llc-instructions, ga-faq, il-llc-online, mi-form-700, nv-nrs-77, nj-legacy-reg, nm-statute, nc-ra-info, oh-orc-1706-09, pa-dos-guide, tx-faq-start, va-scc-ra-faq, wa-sos-registered-agents, wy-ra-guide]] Each [state's registered agent page](#registered-agent-rules-by-state) has the exact rule.
 
 **New York works differently.** Every LLC must designate the Secretary of State as its agent for service of process and give an address where the Secretary of State can mail a copy of any papers it receives. [[ny-dos-instructions, ny-llc-301]] Naming a separate registered agent is optional. [[ny-llc-302]]
 

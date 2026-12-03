@@ -10,7 +10,7 @@ import Cite from '../../components/Cite.astro';
 import SourceList from '../../components/SourceList.astro';
 import { citer } from '../../lib/cite';
 import { sourceCollector, formationFeeSrc, recurringSrc } from '../../lib/multi';
-import { usd, formationFee, yearlyStateCost, yearlyLabel, recurringBreakdown, longDate } from '../../lib/format';
+import { usd, formationFee, yearlyStateCost, yearlyLabel, recurringBreakdown, longDate, agentOptional } from '../../lib/format';
 
 const states = (await getCollection('states', (s) => s.data.status === 'verified')).map((e) => e.data);
 const col = sourceCollector();
@@ -26,7 +26,7 @@ const rows = states.map((s) => ({
 const conditionalRows = rows.filter((r) => r.rb.conditional.length).map((r) => ({ ...r, condSrc: col.add(r.s, r.rb.conditional.flatMap((o) => o.src.slice(0, 1))) }));
 const pubRows = rows.filter((r) => r.s.llc.publication.required).map((r) => ({ ...r, pubSrc: col.add(r.s, r.s.llc.publication.src.slice(0, 2)) }));
 const raRows = rows.map((r) => ({ ...r, raSrc: col.add(r.s, r.s.llc.registeredAgent.src.slice(0, 1)) }));
-const raOptional = raRows.filter((r) => !r.s.llc.registeredAgent.physicalAddressRequired).map((r) => r.s.name);
+const raOptional = raRows.filter((r) => agentOptional(r.s)).map((r) => r.s.name);
 const sources = col.list();
 const cite = citer(sources);
 

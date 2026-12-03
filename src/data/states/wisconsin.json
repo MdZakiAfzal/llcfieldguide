@@ -1,0 +1,375 @@
+{
+  "slug": "wisconsin",
+  "name": "Wisconsin",
+  "abbr": "WI",
+  "status": "verified",
+  "lastVerified": "2026-12-03",
+  "sources": [
+    {
+      "id": "wi-dfi-general",
+      "title": "Business Entities: General Information",
+      "publisher": "Wisconsin Department of Financial Institutions",
+      "url": "https://dfi.wi.gov/Pages/BusinessServices/BusinessEntities/GeneralInformation.aspx",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "wi-dfi-fees",
+      "title": "Corporation Fees",
+      "publisher": "Wisconsin Department of Financial Institutions",
+      "url": "https://dfi.wi.gov/Pages/BusinessServices/BusinessEntities/Fees.aspx",
+      "accessed": "2026-12-03",
+      "kind": "fee-schedule"
+    },
+    {
+      "id": "wi-dfi-file-online",
+      "title": "Business Entities: File Online",
+      "publisher": "Wisconsin Department of Financial Institutions",
+      "url": "https://dfi.wi.gov/Pages/BusinessServices/BusinessEntities/FileOnline.aspx",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "wi-dfi-faq",
+      "title": "Business Entities: Frequently Asked Questions",
+      "publisher": "Wisconsin Department of Financial Institutions",
+      "url": "https://dfi.wi.gov/Pages/BusinessServices/BusinessEntities/FAQ.aspx",
+      "accessed": "2026-12-03",
+      "kind": "faq"
+    },
+    {
+      "id": "wi-dfi-admin-dissolution",
+      "title": "Administrative Dissolutions",
+      "publisher": "Wisconsin Department of Financial Institutions",
+      "url": "https://dfi.wi.gov/Pages/BusinessServices/BusinessEntities/AdministrativeDissolutions.aspx",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "wi-dfi-certs",
+      "title": "Certificates and Certified Copy Fees",
+      "publisher": "Wisconsin Department of Financial Institutions",
+      "url": "https://dfi.wi.gov/Pages/BusinessServices/BusinessEntities/CertificatesAndCertCopyFees.aspx",
+      "accessed": "2026-12-03",
+      "kind": "fee-schedule"
+    },
+    {
+      "id": "wi-dfi-student",
+      "title": "Student Entrepreneurs",
+      "publisher": "Wisconsin Department of Financial Institutions",
+      "url": "https://dfi.wi.gov/Pages/BusinessServices/BusinessEntities/StudentEntrepreneurs.aspx",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "wi-form-502",
+      "title": "Form 502, Articles of Organization, Limited Liability Company (revised May 2026)",
+      "publisher": "Wisconsin Department of Financial Institutions",
+      "url": "https://dfi.wi.gov/Documents/BusinessServices/BusinessEntities/Forms/CORP502.pdf",
+      "accessed": "2026-12-03",
+      "kind": "form"
+    },
+    {
+      "id": "wi-form-502se",
+      "title": "Form 502SE, Articles of Organization, Student Entrepreneur Limited Liability Company (revised June 2026)",
+      "publisher": "Wisconsin Department of Financial Institutions",
+      "url": "https://dfi.wi.gov/Documents/BusinessServices/BusinessEntities/Forms/CORP502SE.pdf",
+      "accessed": "2026-12-03",
+      "kind": "form"
+    },
+    {
+      "id": "wi-form-5",
+      "title": "Form 5, Annual Report, Nonstock Corporation and Limited Liability Company (revised May 2026)",
+      "publisher": "Wisconsin Department of Financial Institutions",
+      "url": "https://dfi.wi.gov/Documents/BusinessServices/BusinessEntities/Forms/CORP5.pdf",
+      "accessed": "2026-12-03",
+      "kind": "form"
+    },
+    {
+      "id": "wi-form-1",
+      "title": "Form 1, Name Reservation Application (revised May 2026)",
+      "publisher": "Wisconsin Department of Financial Institutions",
+      "url": "https://dfi.wi.gov/Documents/BusinessServices/BusinessEntities/Forms/CORP1.pdf",
+      "accessed": "2026-12-03",
+      "kind": "form"
+    },
+    {
+      "id": "wi-form-521",
+      "title": "Form 521, Foreign Registration Statement, Limited Liability Company (revised May 2026)",
+      "publisher": "Wisconsin Department of Financial Institutions",
+      "url": "https://dfi.wi.gov/Documents/BusinessServices/BusinessEntities/Forms/CORP521.pdf",
+      "accessed": "2026-12-03",
+      "kind": "form"
+    },
+    {
+      "id": "wi-stat-183",
+      "title": "Wisconsin Statutes, chapter 183 (Uniform Limited Liability Company Law), published October 1, 2026",
+      "publisher": "Wisconsin Legislature",
+      "url": "https://docs.legis.wisconsin.gov/statutes/statutes/183.pdf",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    }
+  ],
+  "agency": {
+    "name": "Wisconsin Department of Financial Institutions, Division of Corporate and Consumer Services",
+    "url": "https://dfi.wi.gov/Pages/BusinessServices/BusinessEntities/GeneralInformation.aspx",
+    "onlineFilingUrl": "https://dfi.wi.gov/apps/CorpFormation",
+    "businessSearchUrl": "https://dfi.wi.gov/apps/CorpSearch/Search.aspx",
+    "src": [
+      "wi-dfi-general",
+      "wi-dfi-file-online"
+    ]
+  },
+  "llc": {
+    "statute": {
+      "citation": "Wisconsin Uniform Limited Liability Company Law, Wis. Stat. chapter 183",
+      "url": "https://docs.legis.wisconsin.gov/statutes/statutes/183",
+      "src": [
+        "wi-stat-183"
+      ]
+    },
+    "formation": {
+      "document": "Articles of Organization",
+      "formId": "Form 502",
+      "formUrl": "https://dfi.wi.gov/Documents/BusinessServices/BusinessEntities/Forms/CORP502.pdf",
+      "methods": [
+        "online",
+        "mail",
+        "in-person"
+      ],
+      "fees": [
+        {
+          "method": "online",
+          "amount": 130,
+          "note": "Filed through DFI's online formation system",
+          "src": [
+            "wi-dfi-fees",
+            "wi-stat-183",
+            "wi-dfi-file-online"
+          ]
+        },
+        {
+          "method": "mail",
+          "amount": 170,
+          "note": "Paper Form 502. Pay by check payable to the Department of Financial Institutions",
+          "src": [
+            "wi-dfi-fees",
+            "wi-form-502"
+          ]
+        },
+        {
+          "method": "in-person",
+          "amount": 170,
+          "note": "Paper Form 502 at DFI's customer service counter in Madison, which takes credit and debit cards",
+          "src": [
+            "wi-dfi-fees",
+            "wi-form-502"
+          ]
+        }
+      ],
+      "processing": [
+        {
+          "method": "online",
+          "time": "In most cases accepted on receipt, with notice sent right away",
+          "src": [
+            "wi-dfi-file-online"
+          ]
+        }
+      ],
+      "expedite": [
+        {
+          "label": "Next business day",
+          "amount": 100,
+          "time": "Processed by close of business on the first business day after DFI receives it (on top of the filing fee)",
+          "src": [
+            "wi-dfi-fees",
+            "wi-form-502",
+            "wi-dfi-faq"
+          ]
+        },
+        {
+          "label": "Four-hour counter service",
+          "amount": 250,
+          "time": "Processed within four hours of receipt at DFI's customer service counter, 4822 Madison Yards Way, Madison",
+          "src": [
+            "wi-dfi-fees",
+            "wi-dfi-general"
+          ]
+        },
+        {
+          "label": "One-hour counter service",
+          "amount": 500,
+          "time": "Processed within one hour of receipt at DFI's customer service counter in Madison",
+          "src": [
+            "wi-dfi-fees",
+            "wi-dfi-general"
+          ]
+        }
+      ],
+      "notes": [
+        {
+          "text": "There's no filing fee if every organizer and member is a student entrepreneur: at least 18 and enrolled at a Wisconsin college or university, a Wisconsin public, private or tribal high school, or a home-based private educational program. You file the separate Form 502SE on paper.",
+          "src": [
+            "wi-stat-183",
+            "wi-form-502se",
+            "wi-dfi-student"
+          ]
+        },
+        {
+          "text": "You can pay a paper filing's fee through DFI's Online Order System instead of sending a check.",
+          "src": [
+            "wi-dfi-fees",
+            "wi-dfi-general"
+          ]
+        },
+        {
+          "text": "Once filed, everything on the Articles is public. Knowingly filing a false document with DFI is a Class I felony.",
+          "src": [
+            "wi-form-502",
+            "wi-stat-183"
+          ]
+        }
+      ],
+      "src": [
+        "wi-form-502",
+        "wi-dfi-fees",
+        "wi-stat-183"
+      ]
+    },
+    "nameReservation": {
+      "available": true,
+      "fee": 15,
+      "duration": "120 days; you can renew it",
+      "src": [
+        "wi-form-1",
+        "wi-stat-183"
+      ]
+    },
+    "registeredAgent": {
+      "physicalAddressRequired": true,
+      "whoMayServe": "Your registered agent can be an individual who lives in Wisconsin, or a corporation, LLC, limited partnership or limited liability partnership formed in Wisconsin or authorized to do business there. The agent's business office is the LLC's registered office, which must be a physical Wisconsin street address, not just a PO box, mailbox service or answering service. The agent also needs an email address.",
+      "canBeOwnAgent": true,
+      "ownAgentConditions": "if you live in Wisconsin (the LLC itself can't be its own agent)",
+      "notes": [
+        {
+          "text": "DFI sends annual report notices and other official communications to the registered agent, so keep the agent's details current.",
+          "src": [
+            "wi-dfi-faq",
+            "wi-form-502"
+          ]
+        },
+        {
+          "text": "You can change the agent or registered office on your annual report, or by filing a Statement of Change: $10 online or $25 on paper.",
+          "src": [
+            "wi-dfi-faq",
+            "wi-dfi-fees"
+          ]
+        }
+      ],
+      "statute": "Wis. Stat. § 183.0115",
+      "src": [
+        "wi-stat-183",
+        "wi-form-502",
+        "wi-dfi-faq"
+      ]
+    },
+    "recurring": [
+      {
+        "id": "annual-report",
+        "name": "Annual Report",
+        "agency": "Wisconsin Department of Financial Institutions",
+        "frequency": "annual",
+        "fee": {
+          "amount": 25,
+          "basis": "minimum",
+          "formula": "$25 online. Filing on paper (Form 5) costs $40, which includes a $15 paper surcharge."
+        },
+        "due": {
+          "type": "other"
+        },
+        "dueText": "Due each year during the calendar quarter in which your LLC was formed, so by the end of that quarter: March 31 if it was formed January through March, June 30 for April through June, September 30 for July through September, and December 31 for October through December.",
+        "dueShort": "End of your formation quarter, yearly",
+        "firstDue": "In the year after your LLC is formed, during the quarter that contains its formation anniversary.",
+        "late": "DFI's fee schedule lists no late fee. Your LLC shows as delinquent until you file a current report and pay any back annual report fees.",
+        "consequence": "Under the LLC law, DFI can start administrative dissolution once a report is a year overdue; DFI says it typically acts after several years without reports. It sends a notice to the registered agent, then the principal office, and finally posts the LLC in a Notice of Administrative Dissolution on its website. If you don't file within 60 days of the notice, the LLC is dissolved and loses the exclusive right to its name. To reinstate, email DFI for the forms; all fees owed must be paid.",
+        "howToFile": "File online through DFI's annual report system or on paper with Form 5. The report gives the registered agent and office, the principal office and the name of at least one member (or one manager, if the LLC is manager-managed). DFI emails a notice when your report is due.",
+        "filingUrl": "https://dfi.wi.gov/apps/corpar",
+        "src": [
+          "wi-dfi-faq",
+          "wi-dfi-fees",
+          "wi-stat-183",
+          "wi-dfi-admin-dissolution",
+          "wi-form-5"
+        ]
+      }
+    ],
+    "privacy": {
+      "membersListedInFormation": false,
+      "details": "The Articles list the registered agent, the principal office and each organizer's name and address, but not the members or managers. Each annual report must name at least one member, or one manager if the LLC is manager-managed. DFI says business entities don't have to tell it who owns them. Filed documents are public.",
+      "src": [
+        "wi-stat-183",
+        "wi-dfi-faq",
+        "wi-form-502"
+      ]
+    },
+    "publication": {
+      "required": false,
+      "details": "Wisconsin's LLC law doesn't require a newspaper notice to form an LLC. The LLC is formed when its Articles of Organization take effect.",
+      "src": [
+        "wi-stat-183"
+      ]
+    },
+    "operatingAgreement": {
+      "requiredByStatute": false,
+      "details": "Wisconsin's LLC law defines the operating agreement as the members' agreement, including a sole member's, whether oral, implied, in a record or any combination of these.",
+      "src": [
+        "wi-stat-183"
+      ]
+    },
+    "foreignRegistration": {
+      "document": "Foreign Registration Statement (Form 521)",
+      "fee": 100,
+      "note": "An LLC that did business in Wisconsin before registering also owes $97.50 for each of those years ($65 annual report fee plus a 50% penalty). Registered foreign LLCs file an annual report by March 31 each year: $65 online or $80 on paper.",
+      "src": [
+        "wi-form-521",
+        "wi-dfi-fees",
+        "wi-stat-183"
+      ]
+    },
+    "otherFees": [
+      {
+        "item": "Amendment to Articles of Organization",
+        "amount": 40,
+        "src": [
+          "wi-dfi-fees",
+          "wi-stat-183"
+        ]
+      },
+      {
+        "item": "Statement of Change of Registered Agent or Office",
+        "amount": 25,
+        "note": "$10 online",
+        "src": [
+          "wi-dfi-fees"
+        ]
+      },
+      {
+        "item": "Statement of Dissolution or Termination",
+        "amount": 35,
+        "note": "$20 online",
+        "src": [
+          "wi-dfi-fees"
+        ]
+      },
+      {
+        "item": "Certificate of Status (good standing)",
+        "amount": 10,
+        "note": "Requests can take up to 10 business days; expedited processing is $25 more",
+        "src": [
+          "wi-dfi-certs"
+        ]
+      }
+    ]
+  },
+  "changes": []
+}

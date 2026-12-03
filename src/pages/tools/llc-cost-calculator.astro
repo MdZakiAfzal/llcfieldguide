@@ -6,7 +6,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import PageHeader from '../../components/PageHeader.astro';
-import { recurringBreakdown, methodLabel, longDate, dueSummary } from '../../lib/format';
+import { recurringBreakdown, methodLabel, longDate, dueSummary, agentOptional } from '../../lib/format';
 
 const states = (await getCollection('states', (s) => s.data.status === 'verified')).map((e) => e.data).sort((a, b) => a.name.localeCompare(b.name));
 const data = states.map((s) => {
@@ -23,7 +23,7 @@ const data = states.map((s) => {
     firstDue: rb.fixed[0] ? dueSummary(rb.fixed[0]) : '',
     conditional: rb.conditional.map((o) => ({ name: o.name, appliesIf: o.fee.appliesIf ?? '', amount: o.fee.amount })),
     publication: s.llc.publication.required,
-    raRequired: s.llc.registeredAgent.physicalAddressRequired,
+    raRequired: !agentOptional(s),
     verified: longDate(s.lastVerified),
   };
 });

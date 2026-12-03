@@ -12,7 +12,7 @@ import Cite from '../../../components/Cite.astro';
 import SourceList from '../../../components/SourceList.astro';
 import Disclosure from '../../../components/Disclosure.astro';
 import { citer, noteParts } from '../../../lib/cite';
-import { usd, longDate, monthYear, isStale } from '../../../lib/format';
+import { usd, longDate, monthYear, isStale, agentOptional } from '../../../lib/format';
 import { SITE } from '../../../config/site';
 import type { StateData } from '../../../content.config';
 
@@ -30,6 +30,8 @@ const notes = ra.notes.map((n) => noteParts(n, ra.src));
 const agentFees = s.llc.otherFees.filter((x) => /agent/i.test(x.item));
 const others = [...all].sort((a, b) => a.name.localeCompare(b.name));
 
+const optional = agentOptional(s);
+const officeNote = optional && ra.physicalAddressRequired ? ` You still need a registered office at a ${s.name} street address.` : '';
 const answer = ra.canBeOwnAgent ? `Yes${ra.ownAgentConditions ? `, ${ra.ownAgentConditions}` : ''}.` : 'No.';
 const title = `Can You Be Your Own Registered Agent in ${s.name}? (${year})`;
 const description = `${answer} ${s.name}'s registered agent rules, who can serve, and the fee to change agents, from official ${s.name} sources verified ${monthYear(s.lastVerified)}.`;
@@ -59,14 +61,14 @@ const jsonLd = [
       <Disclosure />
       <div class="box takeaways">
         <strong>Short answer</strong>
-        {ra.physicalAddressRequired ? (
+        {!optional ? (
           <p style="margin:8px 0 0">
             Can you be your own registered agent in {s.name}? <strong>{answer}</strong> Whoever serves needs a physical {s.name} street address.<Cite refs={cite(ra.src)} />
           </p>
         ) : (
           <p style="margin:8px 0 0">
             Do you need a registered agent in {s.name}? <strong>No, it's optional.</strong>{' '}
-            {ra.canBeOwnAgent ? `If you name one, you can serve yourself${ra.ownAgentConditions ? ` ${ra.ownAgentConditions}` : ''}.` : ''}<Cite refs={cite(ra.src)} />
+            {ra.canBeOwnAgent ? `If you name one, you can serve yourself${ra.ownAgentConditions ? ` ${ra.ownAgentConditions}` : ''}.` : ''}{officeNote}<Cite refs={cite(ra.src)} />
           </p>
         )}
       </div>
@@ -76,8 +78,8 @@ const jsonLd = [
       {ra.statute && <p class="muted">Law: {ra.statute}.</p>}
 
       <h2 id="own">Being your own registered agent</h2>
-      {!ra.physicalAddressRequired ? (
-        <p>A registered agent is optional in {s.name}.{ra.canBeOwnAgent && ` If you name one, you can serve yourself${ra.ownAgentConditions ? ` ${ra.ownAgentConditions}` : ''}.`}<Cite refs={cite(ra.src)} /></p>
+      {optional ? (
+        <p>A registered agent is optional in {s.name}.{officeNote}{ra.canBeOwnAgent && ` If you name one, you can serve yourself${ra.ownAgentConditions ? ` ${ra.ownAgentConditions}` : ''}.`}<Cite refs={cite(ra.src)} /></p>
       ) : ra.canBeOwnAgent ? (
         <p>You can serve as your LLC's registered agent{ra.ownAgentConditions ? ` ${ra.ownAgentConditions}` : ''}.<Cite refs={cite(ra.src)} /> If you don't meet that, you need someone who does: a person you trust, or a commercial registered agent, which charges a yearly fee set by the company, not the state.</p>
       ) : (
@@ -106,7 +108,7 @@ const jsonLd = [
               <tr>
                 <th scope="row">{o.slug === s.slug ? o.name : <a href={`/llc/${o.slug}/registered-agent/`}>{o.name}</a>}</th>
                 <td>{o.llc.registeredAgent.canBeOwnAgent ? `Yes${o.llc.registeredAgent.ownAgentConditions ? `, ${o.llc.registeredAgent.ownAgentConditions}` : ''}` : 'No'}</td>
-                <td>{o.llc.registeredAgent.physicalAddressRequired ? 'Yes, in-state street address' : 'Optional'}</td>
+                <td>{!agentOptional(o) ? 'Yes, in-state street address' : 'Optional'}</td>
               </tr>
             ))}
           </tbody>
