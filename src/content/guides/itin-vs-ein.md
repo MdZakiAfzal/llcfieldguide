@@ -83,8 +83,6 @@ faq:
     a: "The IRS doesn't charge for an EIN. [[irs-ein]] Applying for an ITIN in person at an IRS Taxpayer Assistance Center or a VITA site with ITIN services is free; acceptance agents charge fees. [[irs-itin-apply]]"
 ---
 
-An EIN identifies a business. An ITIN identifies a person. If you live outside the US and own a US LLC, the LLC needs an EIN. [[irs-ein-info]] You personally need an ITIN only if you have a US federal tax purpose, such as having to file a US federal tax return, and you aren't eligible for a Social Security number (SSN). [[irs-itin]] You don't need an ITIN to get your LLC's EIN. [[irs-irm-ein]]
-
 Both numbers come from the IRS. The Social Security Administration issues SSNs; the IRS issues all other taxpayer identification numbers. [[irs-tin]]
 
 ## ITIN vs EIN at a glance

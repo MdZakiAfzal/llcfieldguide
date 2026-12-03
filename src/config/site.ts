@@ -36,6 +36,7 @@ export const NAV = [
   { href: '/non-resident/', label: 'Non-resident', desc: 'Forming a US LLC from outside the US' },
   { href: '/guides/', label: 'Guides', desc: 'Registered agents, EINs, bank accounts' },
   { href: '/compare/', label: 'Compare', desc: 'Popular states side by side' },
+  { href: '/services/', label: 'Services', desc: 'What formation services charge, year 1 and after' },
   { href: '/tools/', label: 'Tools', desc: 'LLC cost calculator' },
 ] as const;
 

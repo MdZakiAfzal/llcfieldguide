@@ -1,0 +1,137 @@
+---
+/**
+ * TEMPLATE F1: one formation service's published pricing, from src/data/services.ts.
+ * Facts only, each cited to the company's own page. No ratings and no "we tried it": we haven't.
+ */
+import type { GetStaticPaths } from 'astro';
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import Cite from '../../components/Cite.astro';
+import SourceList from '../../components/SourceList.astro';
+import Disclosure from '../../components/Disclosure.astro';
+import { SERVICES, type Service } from '../../data/services';
+import { ACTIVE, providerLink } from '../../lib/affiliate';
+import { citer } from '../../lib/cite';
+import { usd, longDate } from '../../lib/format';
+import { SITE } from '../../config/site';
+
+export const getStaticPaths = (() => SERVICES.map((s) => ({ params: { provider: s.id }, props: { s } }))) satisfies GetStaticPaths;
+
+const { s } = Astro.props as { s: Service };
+const cite = citer(s.sources);
+const year = s.checked.slice(0, 4);
+const link = providerLink(s.id, s.site);
+const affiliate = ACTIVE.some((p) => p.id === s.id);
+const others = [...SERVICES].filter((x) => x.id !== s.id).sort((a, b) => a.cost.year1 - b.cost.year1);
+const cheapest = s.plans[0];
+/** "$99 one-time + state fee" → "$99", "$297/yr + state fees" → "$297/yr". */
+const amount = (price: string) => price.match(/^\$[\d,.]+(?:\/(?:yr|mo))?/)?.[0] ?? price;
+
+const title = `${s.name} LLC Pricing (${year}): Plans, Renewals and What's Included`;
+const description = `${s.name}'s published LLC prices: ${s.plans.map((p) => `${p.name} ${amount(p.price)}`).join(', ')}. What renews, the registered agent fee and what it says about non-US founders.`;
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Formation services', href: '/services/' },
+  { label: s.name, href: `/services/${s.id}/` },
+];
+const url = new URL(`/services/${s.id}/`, SITE.url).href;
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'Article', headline: title, description, dateModified: s.checked, mainEntityOfPage: url, publisher: { '@type': 'Organization', name: SITE.publisher, url: SITE.url }, citation: s.sources.map((x) => x.url) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.label, item: new URL(c.href, SITE.url).href })) },
+];
+---
+
+<Base title={title} description={description} jsonLd={jsonLd} ogType="article" ogImage={`/og/services/${s.id}.png`}>
+  <PageHeader slot="hero" crumbs={crumbs} eyebrow="Formation services" title={`${s.name} LLC pricing`} lede={s.summary}>
+    <p class="meta">
+      <span class="badge">Published prices</span>{' '}
+      Read on {s.name}'s own pages on <time datetime={s.checked}>{longDate(s.checked)}</time>. We haven't tested this service.
+    </p>
+    <dl class="stats">
+      <div>
+        <dt>Cheapest plan</dt>
+        <dd>{amount(cheapest.price)}<Cite refs={cite(cheapest.src)} /></dd>
+        <p>{cheapest.name}, plus state fees</p>
+      </div>
+      <div>
+        <dt>Year 1 with an agent</dt>
+        <dd>{usd(s.cost.year1)}<Cite refs={cite(s.cost.src)} /></dd>
+        <p>Service fees, before state fees</p>
+      </div>
+      <div>
+        <dt>Each year after</dt>
+        <dd>{usd(s.cost.year2)}</dd>
+        <p>What renews</p>
+      </div>
+      <div>
+        <dt>Founders outside the US</dt>
+        <dd class="words">{s.nonUs.short}</dd>
+        <p>{s.nonUs.short === 'Not stated' ? "The pages we read don't say" : 'In its own words, below'}</p>
+      </div>
+    </dl>
+  </PageHeader>
+
+  <div class="page">
+    <article class="prose">
+      <Disclosure show={affiliate} />
+
+      <p>{s.cost.how}<Cite refs={cite(s.cost.src)} /> State fees are extra; see <a href="/llc/">LLC fees by state</a>.</p>
+      <p class="cta-row">
+        <a class="btn" href={link.href} rel={link.rel} target={link.target}>See {s.name}'s current prices ↗</a>
+        <span class="muted">Prices change. Check the checkout total before you pay.</span>
+      </p>
+
+      <h2 id="plans">Plans and prices</h2>
+      <div class="table-wrap">
+        <table class="stack">
+          <thead><tr><th>Plan</th><th>Price</th><th>Includes</th></tr></thead>
+          <tbody>
+            {s.plans.map((p) => (
+              <tr>
+                <td><strong>{p.name}</strong></td>
+                <td data-label="Price">{p.price}<Cite refs={cite(p.src)} /><br /><small>{p.billing}</small></td>
+                <td data-label="Includes"><ul class="tight">{p.includes.map((i) => <li>{i}</li>)}</ul></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="agent">Registered agent and EIN</h2>
+      <ul>
+        <li><strong>Registered agent:</strong> {s.agent.text}<Cite refs={cite(s.agent.src)} /></li>
+        <li><strong>EIN:</strong> {s.ein.text}<Cite refs={cite(s.ein.src)} /> You can also get an EIN from the IRS yourself, free; from outside the US it's by fax or mail (<a href="/non-resident/ein-without-ssn/">how</a>).</li>
+        <li><strong>US address:</strong> {s.address.short}.<Cite refs={cite(s.address.src ?? [])} /></li>
+      </ul>
+
+      <h2 id="watch">Renewals and extras to watch</h2>
+      <ul>
+        {s.watch.map((w) => <li>{w.text}<Cite refs={cite(w.src)} /></li>)}
+      </ul>
+
+      <h2 id="non-us">If you live outside the US</h2>
+      <p>{s.nonUs.text}<Cite refs={cite(s.nonUs.src)} /></p>
+      <p>
+        Whichever service you use, a foreign-owned single-member LLC has its own federal filing,
+        <a href="/non-resident/form-5472/">Form 5472</a>, and you'll need a <a href="/non-resident/us-bank-account/">US bank account</a>.
+        Our <a href="/non-resident/form-us-llc/">step-by-step guide</a> covers the order.
+      </p>
+
+      <h2 id="compare">How it compares</h2>
+      <p>
+        See <a href="/services/">all {others.length + 1} services side by side</a>: year 1 and every year after, with the
+        registered agent counted. Cheapest first-year totals elsewhere: {others.slice(0, 3).map((o, i) => <>{i > 0 && ', '}<a href={`/services/${o.id}/`}>{o.name}</a></>)}.
+      </p>
+
+      <SourceList sources={s.sources} lastVerified={s.checked} />
+    </article>
+  </div>
+</Base>
+
+<style>
+  .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 1.2em 0 1.6em; }
+  .cta-row .muted { font-size: 0.85rem; }
+  .small { font-size: 0.82rem; }
+  ul.tight { margin: 0; padding-left: 1.1em; }
+  ul.tight li { margin: 2px 0; }
+</style>

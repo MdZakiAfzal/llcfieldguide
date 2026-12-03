@@ -291,7 +291,7 @@ faq:
     a: "You need to appoint a new one. In Virginia you have 31 days from the resignation filing; after that the state sends a notice, and the LLC's existence is canceled automatically if you haven't fixed it by the last day of the second month after the notice. In Washington a resignation takes effect 31 days after it's filed. [[va-scc-ra-faq, va-code-1050-2, wa-sos-registered-agents]]"
 ---
 
-A registered agent is the person or business your LLC names to receive legal papers and official notices. [[tx-faq-start]] Most states require every LLC to have one at a street address in the state, and to keep one in place. [[wy-ra-guide, tx-boc-ch5]] This guide explains the role, who can fill it, and the rules that differ by state, using the official sources for each.
+This guide explains the role, who can fill it, and the rules that differ by state, using the official sources for each.
 
 ## What a registered agent does
 

@@ -1,0 +1,147 @@
+---
+/**
+ * TEMPLATE G (services hub): what formation services charge, from src/data/services.ts.
+ * Published prices only; no ratings, no "best" picks, no invented experience.
+ */
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import Cite from '../../components/Cite.astro';
+import SourceList from '../../components/SourceList.astro';
+import Disclosure from '../../components/Disclosure.astro';
+import { SERVICES } from '../../data/services';
+import { ACTIVE, providerLink } from '../../lib/affiliate';
+import { citer } from '../../lib/cite';
+import { withCitations } from '../../lib/guide';
+import { bars } from '../../lib/figures';
+import { usd, longDate } from '../../lib/format';
+import { SITE } from '../../config/site';
+
+const list = [...SERVICES].sort((a, b) => a.cost.year1 - b.cost.year1 || a.cost.year2 - b.cost.year2);
+const sources = list.flatMap((s) => s.sources);
+const cite = citer(sources);
+const checked = list.map((s) => s.checked).sort().at(-1)!;
+const year = checked.slice(0, 4);
+const affiliate = list.some((s) => ACTIVE.some((p) => p.id === s.id));
+
+const tok = (ids: string[]) => (ids.length ? `[[${ids.join(', ')}]]` : '');
+const chart = withCitations(
+  bars({
+    title: 'Service fees with a registered agent',
+    sub: 'Cheapest plan plus registered agent, before state fees',
+    series: ['Year 1', 'Each year after'],
+    max: 800,
+    ticks: [[0, '$0'], [200, '$200'], [400, '$400'], [600, '$600'], [800, '$800']],
+    rows: list.map((s) => ({
+      label: `<a href="/services/${s.id}/"><strong>${s.name}</strong></a>`,
+      aside: s.cost.plan,
+      values: [
+        { v: s.cost.year1, text: `${usd(s.cost.year1)} ${tok(s.cost.src)}` },
+        { v: s.cost.year2, text: `${usd(s.cost.year2)}/yr` },
+      ],
+    })),
+    note: 'State fees are extra and the same whoever files. If your state lets you be your own registered agent and you qualify, the agent fee drops out.',
+  }),
+  (ids) => cite(ids),
+);
+
+const title = `LLC Formation Services Compared (${year}): Prices and Renewals`;
+const description = `What ${list.length} LLC formation services charge in year 1 and every year after, including the registered agent, from each company's own pricing pages. Published prices; not tested.`;
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Formation services', href: '/services/' },
+];
+const url = new URL('/services/', SITE.url).href;
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'Article', headline: title, description, dateModified: checked, mainEntityOfPage: url, publisher: { '@type': 'Organization', name: SITE.publisher, url: SITE.url }, citation: sources.map((s) => s.url) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.label, item: new URL(c.href, SITE.url).href })) },
+];
+---
+
+<Base title={title} description={description} jsonLd={jsonLd} ogType="article" ogImage="/og/services.png">
+  <PageHeader
+    slot="hero"
+    crumbs={crumbs}
+    eyebrow="Formation services"
+    title={`LLC formation services compared (${year})`}
+    lede="What each company charges to file your LLC, what renews every year, and what it says about founders outside the US."
+  >
+    <p class="meta">
+      <span class="badge">Published prices</span>{' '}
+      Read on each company's own pages on <time datetime={checked}>{longDate(checked)}</time>. We haven't tested these services.
+    </p>
+  </PageHeader>
+
+  <div class="page">
+    <article class="prose">
+      <Disclosure show={affiliate} />
+
+      <p>
+        You don't need a service to form an LLC. You can file with the state yourself and pay only the state fee
+        (<a href="/llc/">fees by state</a>). What a service adds is the filing work and, usually, a{' '}
+        <a href="/guides/what-is-a-registered-agent/">registered agent</a>, which most states require. That agent is
+        where most of the yearly cost sits, so the table counts it.
+      </p>
+
+      <h2 id="compare">Year 1 and every year after</h2>
+      <div class="table-wrap">
+        <table class="stack">
+          <thead>
+            <tr><th>Company</th><th class="num">Year 1</th><th class="num">Each year after</th><th>EIN included</th><th>US address</th><th>Non-US founders</th></tr>
+          </thead>
+          <tbody>
+            {list.map((s) => (
+              <tr>
+                <td><a href={`/services/${s.id}/`}><strong>{s.name}</strong></a><br /><small>{s.cost.plan}</small></td>
+                <td class="num" data-label="Year 1">{usd(s.cost.year1)}<Cite refs={cite(s.cost.src)} /></td>
+                <td class="num" data-label="Each year after">{usd(s.cost.year2)}</td>
+                <td data-label="EIN included">{s.ein.short}<Cite refs={cite(s.ein.src)} /></td>
+                <td data-label="US address">{s.address.short}<Cite refs={cite(s.address.src ?? [])} /></td>
+                <td data-label="Non-US founders">{s.nonUs.short}<Cite refs={cite(s.nonUs.src.length && s.nonUs.short !== 'Not stated' ? s.nonUs.src : [])} /></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="muted small">
+        Service fees only, lowest plan first. Year 1 is the cheapest plan plus the registered agent's first year;
+        each year after is what renews. State fees are extra. "Not stated" means the pages we read don't say either way.
+      </p>
+
+      <Fragment set:html={chart} />
+
+      <h2 id="services">The services</h2>
+      <div class="cards">
+        {list.map((s) => (
+          <a class="card" href={`/services/${s.id}/`}>
+            <h3>{s.name}</h3>
+            <p class="card-text">{s.summary}</p>
+            <span class="go">Plans and renewals →</span>
+          </a>
+        ))}
+      </div>
+
+      <h2 id="before-you-buy">Before you buy</h2>
+      <ul>
+        <li><strong>Budget for year 2.</strong> A $0 plan often comes with a registered agent that renews every year.</li>
+        <li><strong>Read the trial terms.</strong> Some packages start monthly subscriptions that renew unless you cancel.</li>
+        <li><strong>Check what's required, not optional.</strong> A service may need you to buy an agent or an address to complete the filing.</li>
+        <li><strong>Living outside the US?</strong> See <a href="/non-resident/ein-without-ssn/">getting an EIN without an SSN</a>, <a href="/non-resident/form-5472/">Form 5472</a> and <a href="/non-resident/us-bank-account/">opening a US bank account</a>: a service doesn't remove those steps.</li>
+        <li><strong>Can you be your own agent?</strong> <a href="/guides/registered-agent-cost/">What a registered agent costs</a> covers when you can, and what agents alone charge.</li>
+      </ul>
+
+      <p class="visit-row">
+        {list.map((s) => {
+          const l = providerLink(s.id, s.site);
+          return <a href={l.href} rel={l.rel} target={l.target}>{s.name} ↗</a>;
+        })}
+      </p>
+
+      <SourceList sources={sources} lastVerified={checked} />
+    </article>
+  </div>
+</Base>
+
+<style>
+  .small { font-size: 0.82rem; }
+  .visit-row { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 0.9rem; }
+</style>

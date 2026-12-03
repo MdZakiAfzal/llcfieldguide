@@ -69,13 +69,14 @@ function stopRows(o: { title: string; sub?: string; rows: { label: string; items
 }
 
 /* ---------- bars: amounts per row, one or two series ---------- */
-interface BarRow {
+export interface BarRow {
   label: Html;
   /** One entry per series, same order as `series`. */
   values: { v: number; text: Html }[];
   aside?: Html;
 }
-function bars(o: { title: string; sub?: string; series: string[]; max: number; ticks: [number, string][]; rows: BarRow[]; note?: Html }): Html {
+/** Also used outside guides (e.g. /services/); run the result through withCitations with that page's citer. */
+export function bars(o: { title: string; sub?: string; series: string[]; max: number; ticks: [number, string][]; rows: BarRow[]; note?: Html }): Html {
   const legend =
     o.series.length > 1
       ? `<p class="bars-legend" aria-hidden="true">${o.series.map((s, i) => `<span class="key s${i}">${s}</span>`).join('')}</p>`

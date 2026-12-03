@@ -171,8 +171,6 @@ faq:
     a: "The FDIC says nonbank companies themselves are never FDIC-insured. Funds you send to one may qualify for pass-through insurance once deposited at an FDIC-insured bank, if certain conditions are met. That insurance doesn't protect you if the nonbank company fails. [[fdic-third-party-apps]]"
 ---
 
-Federal rules set the minimum a bank must collect when your LLC opens an account, and living in the US isn't on that list. A non-US person can give a passport number instead of a taxpayer identification number. [[ecfr-cip]] But each bank sets its own procedures based on its assessment of risk, so no single rule decides whether a given bank will take you. [[ecfr-cip]]
-
 This guide covers what the law requires, the documents to have ready, and what four providers popular with non-resident founders publish about owners who live outside the US. We list published requirements; we haven't tested these services. Before you apply, you'll need a formed LLC and its EIN: see [how to form a US LLC as a non-resident](/non-resident/form-us-llc/) and [how to get an EIN without an SSN](/non-resident/ein-without-ssn/).
 
 ## What US law requires a bank to collect

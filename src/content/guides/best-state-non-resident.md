@@ -237,9 +237,7 @@ faq:
     a: "Of the states this site had verified as of December 3, 2026, New York and Arizona. New York requires publication in two newspapers for six weeks within 120 days of formation. Arizona requires a notice within 60 days unless your statutory agent's street address is in Maricopa or Pima County, where the Commission posts it online. [[ny-llc-206, az-ars-29-3201, az-acc-l010i]]"
 ---
 
-No state is the best choice for every non-resident, and this guide doesn't pick one. The answer turns on facts you can check: what each state charges to form and every year, where your LLC will actually do business, what the formation filing makes public, and the yearly filings and agent rules. Below are those facts for states non-residents often compare, with links to the full state guides.
-
-If you haven't read it yet, start with [how to form a US LLC as a non-resident](/non-resident/form-us-llc/). It covers the steps; this page covers the choice of state.
+This page covers the choice of state. For the steps themselves, start with [how to form a US LLC as a non-resident](/non-resident/form-us-llc/).
 
 ## The facts at a glance
 

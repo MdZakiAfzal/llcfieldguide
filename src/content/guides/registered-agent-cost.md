@@ -236,8 +236,6 @@ faq:
     a: "In Wyoming, failing to maintain one results in the dissolution or revocation of the business entity. [[wy-ra-guide]] In Delaware, if your agent resigns and you don't designate a new one within 30 days after the resignation is filed, the LLC's certificate of formation is canceled. [[de-code-sc01]]"
 ---
 
-A registered agent costs nothing if your state lets you serve as your own. If you hire a company, the eight providers we checked listed regular yearly rates from $125 to $299; the table below dates each price. [[bizee-ra, doola-ra, firstbase-ra, harbor-ra, legalzoom-ra, northwest-ra, rai-ra, zenbusiness-ra]] The state also charges a fee when you change agents. In our table below, that runs from nothing in Virginia and Washington to $60 in Nevada. [[va-scc-llc-forms-fees, wa-sos-fees, nv-llc-fees]]
-
 We list published prices; we haven't tested these services. Prices change, so check the provider's own page before you buy.
 
 ## What a registered agent is for
@@ -286,6 +284,8 @@ These are the prices each company showed on its own registered agent page. Provi
 | [ZenBusiness](https://www.zenbusiness.com/registered-agent/) | "$99 for year 1, then $199/yr." [[zenbusiness-ra]] | The $99 first year applies when you switch to ZenBusiness or form your LLC from that page. It "renews automatically each year at $199." [[zenbusiness-ra]] | Dec 3, 2026 |
 
 \*Northwest's site blocked our automated request, so we read the Internet Archive's November 13, 2026 copy of the same page.
+
+Most of these companies also file the LLC itself. [LLC formation services compared](/services/) adds up what each charges in year 1 and every year after, with the agent included.
 
 {{fig:ra-prices}}
 

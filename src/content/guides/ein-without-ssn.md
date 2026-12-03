@@ -77,9 +77,7 @@ faq:
     a: "Nothing. The IRS says you never have to pay a fee for an EIN. [[irs-ein]]"
 ---
 
-You can get an EIN for your US LLC without a Social Security number (SSN) or an individual taxpayer identification number (ITIN). You just can't do it online. Instead, you send the IRS Form SS-4 by fax or mail. On line 7b, where the form asks for the responsible party's number, you write "foreign" or N/A if you don't have and can't get an SSN or ITIN. [[irs-ss4]] The IRS doesn't charge for an EIN. [[irs-ein]]
-
-This guide covers which route to use, the SS-4 lines that trip up foreign owners of single-member LLCs, and how long each route takes. If you haven't formed your LLC yet, start with [forming a US LLC as a non-resident](/non-resident/form-us-llc/). Not sure whether you also need an ITIN? See [ITIN vs EIN](/non-resident/itin-vs-ein/).
+This guide covers which route to use, the SS-4 lines that trip up foreign owners of single-member LLCs, and how long each route takes. Haven't formed your LLC yet? Start with [forming a US LLC as a non-resident](/non-resident/form-us-llc/). Not sure whether you also need an ITIN? See [ITIN vs EIN](/non-resident/itin-vs-ein/).
 
 ## Why the online application doesn't work for you
 

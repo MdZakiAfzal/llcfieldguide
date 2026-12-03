@@ -25,6 +25,13 @@ Nothing here costs money. Steps marked **You** need your accounts.
 - [ ] Optional: a DMARC record (Cloudflare → Email → DMARC Management can create it).
 - [ ] In about a week: Search Console → *Pages* to see what's indexed, and *URL inspection* → *Request indexing* for the remaining guides and state pages, about 10 a day (that's Google's daily quota). Next in line: `/llc/florida/`, `/llc/texas/`, `/llc/california/`, `/llc/new-york/`, `/non-resident/us-bank-account/`, `/guides/what-is-a-registered-agent/`, `/guides/registered-agent-cost/`.
 
+## Formation services pages (built December 4, 2026)
+
+- `/services/` compares six services (Bizee, Northwest, ZenBusiness, LegalZoom, doola, Firstbase) on year 1 and every year after, registered agent included; `/services/<id>/` has each one's plans, renewals and what it says about non-US founders. Data: `src/data/services.ts`, every figure cited to the company's own page, read on Dec 4, 2026 (two registered agent prices from Dec 3).
+- Provider links on these pages, in the registered agent cost guide and in the bank guide turn into `/go/<id>/` affiliate links as soon as `affiliateUrl` is set in `src/data/providers.json`. The one-line disclosure then appears on those pages automatically.
+- **Re-check prices monthly** and whenever a provider runs a promotion; list prices are used, promotions aren't. Firstbase showed "$99" against a crossed-out "$399" plus an offer "Formation is on us"; re-check that first.
+- **Bizee's affiliate terms** say written material about Bizee needs its pre-approval once you're an affiliate. If you join Bizee, send them `/services/bizee/` for approval.
+
 ## After launch
 
 - Affiliate applications (week 1): see `01-affiliate-programs.md` for the order. You fill them in, since they need your personal and payout details.

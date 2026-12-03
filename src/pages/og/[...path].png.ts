@@ -3,6 +3,7 @@ import type { APIRoute, GetStaticPaths } from 'astro';
 import { getCollection } from 'astro:content';
 import { renderOg, type OgProps } from '../../lib/og';
 import { COMPARISONS } from '../../data/comparisons';
+import { SERVICES } from '../../data/services';
 import { usd, formationFee, yearlyStateCost, recurringBreakdown, longDate } from '../../lib/format';
 
 export const getStaticPaths = (async () => {
@@ -29,6 +30,11 @@ export const getStaticPaths = (async () => {
       const ss = c.states.map((x) => bySlug.get(x)!);
       return { path: `compare/${c.slug}`, props: { title: `${ss.map((s) => s.name).join(' vs ')} LLC`, eyebrow: 'Compare states', chips: ss.map((s) => `${s.name} ${usd(formationFee(s))}`) } };
     }),
+    { path: 'services', props: { title: 'LLC formation services compared', eyebrow: 'Formation services', chips: ['Published prices', 'Year 1 and year 2', 'Not tested, not ranked'] } },
+    ...SERVICES.map((x) => ({
+      path: `services/${x.id}`,
+      props: { title: `${x.name} LLC pricing`, eyebrow: 'Formation services', chips: [`${usd(x.cost.year1)} in year 1`, `${usd(x.cost.year2)} a year after`, `Checked ${longDate(x.checked)}`] },
+    })),
     ...guides.map((g) => ({
       path: `${g.data.section}/${g.id}`,
       props: { title: g.data.title.replace(/\s*\(\d{4}\)$/, ''), eyebrow: g.data.eyebrow ?? 'Guide', chips: [`Verified ${longDate(g.data.lastVerified)}`, 'Cited to official sources'] },
