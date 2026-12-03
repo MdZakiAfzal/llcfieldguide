@@ -47,7 +47,7 @@ export default defineConfig({
     sitemap({
       // Keep noindex/utility pages out of the sitemap; they're linked from the footer anyway.
       filter: (page) =>
-        !/\/(privacy|about|404)\/?$/.test(page) &&
+        !/\/(privacy|terms|404)\/?$/.test(page) &&
         !(/\/guides\/$/.test(page) && liveSections.size === 0) &&
         !(/\/non-resident\/$/.test(page) && !liveSections.has('non-resident')),
     }),

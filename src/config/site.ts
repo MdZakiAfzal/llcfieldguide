@@ -21,9 +21,10 @@ export const SITE = {
  * A real name (and ideally a photo in /public) is the strongest trust signal for a money/legal topic.
  */
 export const OWNER = {
-  name: '',
+  name: 'Muhammad Zaki',
   /** One or two sentences, first person: who you are and why you built this. */
-  bio: '',
+  // DRAFT for Muhammad to review.
+  bio: "I'm a student and the person behind LLC Field Guide. I started it because the LLC fees and deadlines I found online kept contradicting each other, so here every number links to the official page it came from, with the date it was checked. I research and verify; I'm not a lawyer or accountant.",
   /** e.g. '/about/photo.jpg' (put the file in public/about/). Optional. */
   photo: '',
   /** Optional public profile, e.g. LinkedIn. */

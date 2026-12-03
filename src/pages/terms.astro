@@ -1,0 +1,75 @@
+---
+/** Terms of use. Plain-English, not jurisdiction-specific. Have a lawyer review once the site earns meaningful revenue. */
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { SITE } from '../config/site';
+const updated = 'December 3, 2026';
+---
+
+<Base title="Terms of use" description={`The terms for using ${SITE.name}.`} noindex>
+  <PageHeader slot="hero" eyebrow="Legal" title="Terms of use" lede={`Last updated ${updated}. By using ${SITE.name} you agree to these terms.`} />
+  <article class="prose">
+    <h2 style="margin-top:0">1. What this site is</h2>
+    <p>
+      {SITE.name} is an independent publisher of general information about forming and running US limited liability
+      companies. It isn't a government agency, law firm, accounting firm, bank or formation service, and it isn't
+      affiliated with any government.
+    </p>
+
+    <h2>2. Not professional advice</h2>
+    <p>
+      Nothing on this site is legal, tax, financial or immigration advice, and using it doesn't create a lawyer-client,
+      accountant-client or any other professional relationship. For decisions that depend on your situation, talk to a
+      licensed professional. See our <a href="/disclaimer/">disclaimer</a>.
+    </p>
+
+    <h2>3. Researched, not tested</h2>
+    <p>
+      Our content is researched from official government sources and, for companies we mention, from those companies'
+      own published pages. We haven't used or tested the services we describe unless a page says so explicitly. See
+      <a href="/methodology/">how we verify</a>.
+    </p>
+
+    <h2>4. Accuracy and no warranty</h2>
+    <p>
+      We cite our sources and date every check, but fees, forms, deadlines, laws and company prices change, and mistakes
+      happen. The site is provided "as is", without any warranty that it is complete, accurate or current. Always
+      confirm with the official agency, or with the company, before you file, pay or sign up.
+    </p>
+
+    <h2>5. Limitation of liability</h2>
+    <p>
+      To the fullest extent the law allows, {SITE.name} and the people behind it aren't liable for any loss or damage
+      arising from your use of the site or your reliance on its content, including missed deadlines, penalties, fees or
+      decisions made using our tools. Our calculators give estimates, not quotes or bills.
+    </p>
+
+    <h2>6. Links and affiliate links</h2>
+    <p>
+      We link to official agencies and to companies' websites. We don't control those sites and aren't responsible for
+      their content, prices or services; their own terms apply. Some links are affiliate links, which may earn us a
+      commission at no extra cost to you. See our <a href="/disclosure/">affiliate disclosure</a>.
+    </p>
+
+    <h2>7. Trademarks</h2>
+    <p>
+      Company and product names belong to their owners. We use them only to identify and describe those companies'
+      services; this doesn't imply any endorsement or partnership unless we say so.
+    </p>
+
+    <h2>8. Using our content</h2>
+    <p>
+      You're welcome to link to any page. Please don't copy whole pages or our dataset without permission. Short quotes
+      with a link back are fine.
+    </p>
+
+    <h2>9. Corrections and contact</h2>
+    <p>
+      If you spot an error, tell us and we'll re-check the official source and update the page.
+      {SITE.email ? <> Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</> : ' Contact details are on our About page.'}
+    </p>
+
+    <h2>10. Changes</h2>
+    <p>We may update these terms. The date at the top shows the latest version.</p>
+  </article>
+</Base>

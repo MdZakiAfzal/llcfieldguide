@@ -97,6 +97,7 @@ const footerStates = (await getCollection('states', (s) => s.data.status === 've
             <li><a href="/disclosure/">Affiliate disclosure</a></li>
             <li><a href="/disclaimer/">Not legal advice</a></li>
             <li><a href="/privacy/">Privacy</a></li>
+            <li><a href="/terms/">Terms of use</a></li>
           </ul>
         </nav>
       </div>
@@ -104,7 +105,8 @@ const footerStates = (await getCollection('states', (s) => s.data.status === 've
         <p>
           {SITE.name} is an independent publisher, not a government agency or law firm. Information is for general
           education only and is not legal or tax advice. Always confirm fees and deadlines with the official state
-          agency before filing. Some links are affiliate links; see our <a href="/disclosure/">disclosure</a>.
+          agency before filing. Content is researched from official and published sources; we don't test the services we
+          mention. Some links are affiliate links; see our <a href="/disclosure/">disclosure</a> and <a href="/terms/">terms</a>.
         </p>
         <p>© {year} {SITE.publisher}</p>
       </div>
