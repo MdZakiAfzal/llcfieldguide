@@ -34,9 +34,9 @@ export const OWNER = {
 export const NAV = [
   { href: '/llc/', label: 'States' },
   { href: '/non-resident/', label: 'Non-resident' },
+  { href: '/guides/', label: 'Guides' },
   { href: '/compare/', label: 'Compare' },
   { href: '/tools/', label: 'Tools' },
-  { href: '/methodology/', label: 'How we verify' },
 ] as const;
 
 /** Header call-to-action (the red pill). */
