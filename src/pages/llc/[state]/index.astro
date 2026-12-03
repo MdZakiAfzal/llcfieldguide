@@ -13,6 +13,7 @@ import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import Cite from '../../../components/Cite.astro';
 import SourceList from '../../../components/SourceList.astro';
 import Disclosure from '../../../components/Disclosure.astro';
+import CompareStrip from '../../../components/CompareStrip.astro';
 import { citer, noteParts } from '../../../lib/cite';
 import { usd, longDate, monthYear, dueSummary, feeLabel, freqText, formationFee, recurringBreakdown, recurringSummary, shortDue, isStale, methodLabel, methodsText } from '../../../lib/format';
 import { FEDERAL_SOURCES, EIN } from '../../../data/federal';
@@ -24,6 +25,7 @@ export const getStaticPaths = (async () => {
 }) satisfies GetStaticPaths;
 
 const { entry } = Astro.props;
+const allStates = (await getCollection('states', (x) => x.data.status === 'verified')).map((e) => e.data);
 const s = entry.data;
 const llc = s.llc;
 const f = llc.formation;
@@ -230,6 +232,8 @@ const jsonLd = [
           </tfoot>
         </table>
       </div>
+      {allStates.length > 2 && <CompareStrip state={s} all={allStates} />}
+
       {raRequired ? (
         <p class="muted">
           Registered agent: $0 if you (or someone you trust) serve as your own agent at a {s.name} street address. Otherwise

@@ -1,0 +1,46 @@
+---
+/**
+ * Dot-strip chart: where one state's fee to form and yearly fee sit among all verified states.
+ * Pure HTML/CSS, generated from the dataset (each state's figures are cited on its own page).
+ */
+import type { StateData } from '../content.config';
+import { usd, formationFee, yearlyStateCost, yearlyLabel } from '../lib/format';
+
+interface Props {
+  state: StateData;
+  all: StateData[];
+}
+const { state, all } = Astro.props;
+const rows = [
+  { label: 'Fee to form', get: formationFee, fmt: (s: StateData) => usd(formationFee(s)) },
+  { label: 'Yearly state fee', get: yearlyStateCost, fmt: yearlyLabel },
+].map((r) => {
+  const vals = all.map((s) => r.get(s));
+  const max = Math.max(...vals, 1);
+  const rank = [...all].sort((a, b) => r.get(a) - r.get(b)).findIndex((s) => s.slug === state.slug) + 1;
+  return {
+    ...r,
+    max,
+    rank,
+    dots: all.map((s) => ({ s, x: (r.get(s) / max) * 100, me: s.slug === state.slug })).sort((a, b) => Number(a.me) - Number(b.me)),
+  };
+});
+---
+
+<figure class="strip" aria-label={`How ${state.name} compares with ${all.length} verified states`}>
+  <figcaption>How {state.name} compares with the {all.length} states we've verified</figcaption>
+  {rows.map((r) => (
+    <div class="strip-row">
+      <div class="strip-head">
+        <span>{r.label}</span>
+        <strong>{r.fmt(state)}</strong>
+        <small>{r.rank === 1 ? 'lowest' : `${r.rank}${['th', 'st', 'nd', 'rd'][((r.rank % 100) - 20) % 10] || ['th', 'st', 'nd', 'rd'][r.rank % 100] || 'th'} lowest`} of {all.length}</small>
+      </div>
+      <div class="track" aria-hidden="true">
+        {r.dots.map((d) => <a class={d.me ? 'dot me' : 'dot'} style={`left:${d.x.toFixed(2)}%`} href={`/llc/${d.s.slug}/`} title={`${d.s.name}: ${r.fmt(d.s)}`} tabindex="-1" />)}
+      </div>
+      <div class="axis" aria-hidden="true"><span>$0</span><span>{usd(r.max)}</span></div>
+    </div>
+  ))}
+  <p class="strip-note">Each dot is a verified state; hover for its name. Yearly fees due every two years are averaged; "+" means it can be higher. <a href="/llc/">See all states</a>.</p>
+</figure>

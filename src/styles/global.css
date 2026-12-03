@@ -272,3 +272,25 @@ a.card:hover { border-color: var(--ink); color: var(--ink); transform: translate
 .guide-body blockquote { margin: 1.2em 0; padding: 12px 18px; background: var(--paper); border-left: 3px solid var(--red); border-radius: 0 var(--radius) var(--radius) 0; }
 .guide-body blockquote > :last-child { margin-bottom: 0; }
 .guide-body ol > li::marker { color: var(--red-text); font-weight: 600; }
+
+/* ================= charts and diagrams ================= */
+.strip { margin: 1.6em 0; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px 12px; }
+.strip figcaption { font-size: 0.74rem; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 10px; }
+.strip-row { padding: 10px 0 6px; }
+.strip-row + .strip-row { border-top: 1px solid var(--line); }
+.strip-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; font-size: 0.92rem; }
+.strip-head strong { font-family: var(--font-head); font-weight: 400; font-size: 1.5rem; }
+.strip-head small { color: var(--ink-2); }
+.track { position: relative; height: 26px; margin: 8px 7px 0; border-bottom: 1px solid var(--line); }
+.track .dot { position: absolute; bottom: -6px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: #cfc8ba; border: 2px solid var(--card); }
+.track .dot.me { width: 18px; height: 18px; margin-left: -9px; bottom: -9px; background: var(--red); z-index: 1; }
+.axis { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--ink-2); margin-top: 8px; }
+.strip-note { font-size: 0.82rem; color: var(--ink-2); margin: 8px 0 0; }
+
+.flow { list-style: none; counter-reset: flow; padding: 0; margin: 1.4em 0 1.8em; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+.flow li { counter-increment: flow; position: relative; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px 12px 50px; margin: 0; font-size: 0.92rem; line-height: 1.35; }
+.flow li::before { content: counter(flow); position: absolute; left: 12px; top: 10px; font-family: var(--font-head); font-size: 1.7rem; line-height: 1; color: var(--red); }
+.flow a { color: var(--ink); text-decoration: none; font-weight: 600; }
+.flow a:hover { color: var(--red-text); }
+.flow li.abroad { border-color: var(--red); background: var(--red-soft); }
+.flow-note { font-size: 0.82rem; color: var(--ink-2); margin-top: -1em; }
