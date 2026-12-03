@@ -31,7 +31,7 @@ Tokens live in `src/styles/global.css` (`:root`). Every text/background pair pas
 | `--paper` (sand) | `#f1ede4` | Page header bands, table heads, note boxes |
 | `--card` | `#ffffff` | Cards, tables, stat tiles |
 | `--line` | `#e3ded3` | Borders, rules |
-| `--red` (red pen) | `#e2492f` | Buttons, step numerals, lit map tiles, large italic accents. **Not for small text on light backgrounds** |
+| `--red` (red pen) | `#d13f26` | Buttons, step numerals, lit map tiles, large italic accents. **Not for small text on light backgrounds** |
 | `--red-text` | `#b8361f` | Links, eyebrows, citation markers (small red text on light backgrounds) |
 | `--red-soft` | `#fbe6e0` | Highlighted source (`:target`), selection, citation hover |
 | `--night` | `#141414` | Header, hero, footer, CTA band |

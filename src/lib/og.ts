@@ -25,7 +25,7 @@ const loadFonts = () =>
 const mark =
   'data:image/svg+xml;base64,' +
   Buffer.from(
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><path d="M12 6h16v28l-8-6.2-8 6.2z" fill="#e2492f"/><path d="M20 10.5l1.7 4.8 4.8 1.7-4.8 1.7-1.7 4.8-1.7-4.8-4.8-1.7 4.8-1.7z" fill="#fbfaf6"/></svg>',
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><path d="M12 6h16v28l-8-6.2-8 6.2z" fill="#d13f26"/><path d="M20 10.5l1.7 4.8 4.8 1.7-4.8 1.7-1.7 4.8-1.7-4.8-4.8-1.7 4.8-1.7z" fill="#fbfaf6"/></svg>',
   ).toString('base64');
 
 type Node = { type: string; props: Record<string, unknown> };
