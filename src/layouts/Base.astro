@@ -33,6 +33,8 @@ const year = new Date().getFullYear();
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex, follow" />}
     <meta name="theme-color" content="#141414" />
+    <!-- Bing Webmaster Tools ownership. Keep it: removing it unverifies the site. -->
+    <meta name="msvalidate.01" content="5CBEE0A63ED87D55CEB2D705661B018F" />
     <!-- Preload only the faces every page uses above the fold; italic serif and Inter 600 load normally. -->
     <Font cssVariable="--font-serif" preload={[{ style: 'normal' }]} />
     <Font cssVariable="--font-sans" preload={[{ weight: '400' }]} />
