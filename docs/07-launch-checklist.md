@@ -16,12 +16,12 @@ Nothing here costs money. Steps marked **You** need your accounts.
 
 ## Next
 
+- [x] Google Search Console: domain property `llcfieldguide.me`, verified by the DNS TXT record (`google-site-verification=…`, keep it in Cloudflare DNS or verification is lost). Sitemap `https://llcfieldguide.me/sitemap-index.xml` submitted (status: Success). Indexing requested on Dec 3, 2026 for: home, `/llc/`, `/llc/cheapest-states/`, `/non-resident/form-us-llc/`, `/llc/wyoming/`, `/llc/delaware/`.
+- [ ] **You**: Bing Webmaster Tools (https://www.bing.com/webmasters) → sign in → *Import from Google Search Console*. This also covers DuckDuckGo and Yahoo, which use Bing's index.
 - [ ] **You**: free trademark search for "LLC Field Guide" at https://tmsearch.uspto.gov/ (look for live marks in classes 35, 36 or 41).
-- [ ] **You**: Google Search Console → *Add property* → *Domain* → `llcfieldguide.me` → verify with the DNS TXT record (Claude can add it in Cloudflare) → submit `https://llcfieldguide.me/sitemap-index.xml`.
-- [ ] **You**: Bing Webmaster Tools → *Import from Google Search Console*.
-- [ ] In Search Console, request indexing for: home, `/llc/`, `/llc/cheapest-states/`, `/non-resident/form-us-llc/` and the top state guides.
-- [ ] Send a test email to hello@llcfieldguide.me and check it arrives.
-- [ ] Optional: a DMARC record `_dmarc` TXT `v=DMARC1; p=none; rua=mailto:hello@llcfieldguide.me` (Cloudflare → Email → DMARC Management can create it).
+- [ ] Send a test email to hello@llcfieldguide.me from a different address and check it arrives.
+- [ ] Optional: a DMARC record (Cloudflare → Email → DMARC Management can create it).
+- [ ] In about a week: Search Console → *Pages* to see what's indexed, and *URL inspection* → *Request indexing* for a few more state guides (Google allows a limited number of requests each day).
 
 ## After launch
 
