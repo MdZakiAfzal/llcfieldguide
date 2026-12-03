@@ -41,7 +41,8 @@ Tokens live in `src/styles/global.css` (`:root`). Every text/background pair pas
 
 ## Typography
 
-- **Headings, wordmark, big numbers:** Instrument Serif 400 (normal + italic). Italic red is reserved for one emphasised word in a headline ("the *official* numbers").
+- **Headings, wordmark, card titles, step numerals:** Instrument Serif 400 (normal + italic). Italic red is reserved for one emphasised word in a headline ("the *official* numbers").
+- **Data values** (stat tiles such as "$400" or "Online or by mail", chart figures, the calculator total): Inter 600 with tabular figures. The condensed serif reads too thin for numbers people scan.
 - **Body, UI, tables, h3:** Inter 400 and 600. Bold is 600.
 - Both are Open Font License, downloaded at build time and self-hosted (no third-party requests): four woff2 files, about 91 KB total, preloaded with metric-matched fallbacks. Configured in `astro.config.mjs` → `fonts`.
 - **Numbers** in tables, cards and stat tiles use tabular figures so columns line up.
