@@ -4,18 +4,24 @@ import Base from '../layouts/Base.astro';
 import TileMap from '../components/TileMap.astro';
 import StateSearch from '../components/StateSearch.astro';
 import { SITE } from '../config/site';
-import { usd, formationFee, yearlyStateCost, yearlyLabel, recurringBreakdown, shortDue, longDate } from '../lib/format';
+import { usd, formationFee, yearlyStateCost, yearlyLabel, recurringBreakdown, shortDue } from '../lib/format';
 
 const states = (await getCollection('states', (s) => s.data.status === 'verified'))
   .map((e) => e.data)
   .sort((a, b) => a.name.localeCompare(b.name));
 const slugs = states.map((s) => s.slug);
-const guides = (await getCollection('guides', (g) => g.data.section === 'non-resident' && g.data.status === 'verified')).sort((a, b) => a.data.order - b.data.order);
+const guides = (await getCollection('guides', (g) => g.data.section === 'non-resident' && g.data.status === 'verified'))
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 3);
 
-// Bar chart: cheapest to form first. Bars are scaled to the largest single fee shown.
-const byCost = [...states].sort((a, b) => formationFee(a) - formationFee(b) || yearlyStateCost(a) - yearlyStateCost(b));
-const max = Math.max(1, ...states.flatMap((s) => [formationFee(s), yearlyStateCost(s)]));
-const pct = (n: number) => `${((n / max) * 100).toFixed(1)}%`;
+// Featured cards: the states people search for most (and non-residents weigh up), when verified.
+const FEATURED = ['wyoming', 'delaware', 'new-mexico', 'florida', 'texas', 'california'];
+const featured = FEATURED.map((slug) => states.find((s) => s.slug === slug)).filter((s) => !!s);
+const others = states.filter((s) => !FEATURED.includes(s.slug));
+
+// Two short rankings instead of a full chart; the full ranking lives on /llc/cheapest-states/.
+const cheapestToForm = [...states].sort((a, b) => formationFee(a) - formationFee(b) || yearlyStateCost(a) - yearlyStateCost(b)).slice(0, 5);
+const lowestYearly = [...states].sort((a, b) => yearlyStateCost(a) - yearlyStateCost(b) || formationFee(a) - formationFee(b)).slice(0, 5);
 
 const jsonLd = [
   { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: SITE.url, description: SITE.description },
@@ -47,20 +53,19 @@ const jsonLd = [
     <div class="section-head">
       <div>
         <p class="eyebrow">State guides</p>
-        <h2 id="guides">Verified so far</h2>
+        <h2 id="guides">Popular states</h2>
       </div>
-      <p class="muted">Every figure is cited to the official source on its guide.</p>
+      <a href="/llc/">All {states.length} states, side by side →</a>
     </div>
     <div class="cards">
       {
-        states.map((s) => {
+        featured.map((s) => {
           const rb = recurringBreakdown(s);
           const o = rb.fixed[0];
           const biennialOnly = rb.fixed.length > 0 && rb.fixed.every((x) => x.frequency === 'biennial');
           return (
             <a class="card" href={`/llc/${s.slug}/`}>
               <h3>{s.name}</h3>
-              <span class="badge">Verified {longDate(s.lastVerified)}</span>
               <dl>
                 <dt>Formation fee</dt>
                 <dd>{usd(formationFee(s))}</dd>
@@ -68,49 +73,20 @@ const jsonLd = [
                 <dd>{usd(rb.annual > 0 ? rb.annual : rb.biennial)}{rb.canBeHigher && '+'}</dd>
                 <dt>{o ? 'Due' : 'Annual report'}</dt>
                 <dd>{o ? shortDue(o) : 'Not required'}</dd>
-                {s.llc.publication.required && <><dt>Newspaper notice</dt><dd>Required</dd></>}
               </dl>
-              <span class="go">Read the {s.name} guide →</span>
+              <span class="go">{s.name} guide →</span>
             </a>
           );
         })
       }
     </div>
-  </section>
-
-  <section class="section" aria-labelledby="glance">
-    <div class="section-head">
-      <div>
-        <p class="eyebrow">At a glance</p>
-        <h2 id="glance">What each state charges you</h2>
+    {others.length > 0 && (
+      <div class="state-chips">
+        <span>More verified states:</span>
+        {others.map((s) => <a href={`/llc/${s.slug}/`}>{s.name}</a>)}
       </div>
-      <a href="/llc/">Full fee table →</a>
-    </div>
-    <div class="bars">
-      {
-        byCost.map((s) => (
-          <div class="bar-row">
-            <a href={`/llc/${s.slug}/`}>{s.name}</a>
-            <div>
-              <div class="bar-line">
-                <span class="bar form" style={`--w:${pct(formationFee(s))}`} />
-                <span>{usd(formationFee(s))} to form</span>
-              </div>
-              <div class="bar-line">
-                <span class={yearlyStateCost(s) ? 'bar year' : 'bar zero'} style={`--w:${pct(yearlyStateCost(s))}`} />
-                <span>{yearlyLabel(s)} per year after</span>
-              </div>
-            </div>
-          </div>
-        ))
-      }
-    </div>
-    <p class="bars-legend">
-      <span><i style="background:var(--ink)"></i>One-time state filing fee</span>
-      <span><i style="background:var(--red)"></i>Yearly state fee</span>
-      <span>"+" = can be higher</span>
-      <span>Fees due every two years shown per year</span>
-    </p>
+    )}
+    <p class="muted small-note">Every figure is cited to the official source on its state's guide.</p>
   </section>
 
   {guides.length > 0 && (
@@ -134,6 +110,27 @@ const jsonLd = [
     </section>
   )}
 
+  <section class="section" aria-labelledby="glance">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">At a glance</p>
+        <h2 id="glance">Cheapest states so far</h2>
+      </div>
+      <a href="/llc/cheapest-states/">Full ranking →</a>
+    </div>
+    <div class="rank-pair">
+      <div class="rank">
+        <h3>Lowest fee to form</h3>
+        <ol>{cheapestToForm.map((s) => <li><a href={`/llc/${s.slug}/`}>{s.name}</a><span>{usd(formationFee(s))}</span></li>)}</ol>
+      </div>
+      <div class="rank">
+        <h3>Lowest yearly state fee</h3>
+        <ol>{lowestYearly.map((s) => <li><a href={`/llc/${s.slug}/`}>{s.name}</a><span>{yearlyLabel(s)}</span></li>)}</ol>
+      </div>
+    </div>
+    <p class="muted small-note">State fees only. "+" = can be higher; fees due every two years are shown per year.</p>
+  </section>
+
   <section class="section" aria-labelledby="plan">
     <div class="section-head">
       <div>
@@ -147,15 +144,15 @@ const jsonLd = [
         <p class="muted" style="margin:8px 0 0;font-size:.92rem">State fees plus your agent and service costs, totalled over 1–5 years.</p>
         <span class="go">Open the calculator →</span>
       </a>
-      <a class="card" href="/llc/cheapest-states/">
-        <h3>Cheapest states to form an LLC</h3>
-        <p class="muted" style="margin:8px 0 0;font-size:.92rem">Every verified state ranked by the fee to form and the yearly fee.</p>
-        <span class="go">See the ranking →</span>
-      </a>
       <a class="card" href="/compare/wyoming-vs-delaware-vs-new-mexico-llc/">
         <h3>Wyoming vs Delaware vs New Mexico</h3>
         <p class="muted" style="margin:8px 0 0;font-size:.92rem">The three states non-US founders weigh up most, side by side.</p>
         <span class="go">Compare →</span>
+      </a>
+      <a class="card" href="/guides/registered-agent-cost/">
+        <h3>Registered agent costs</h3>
+        <p class="muted" style="margin:8px 0 0;font-size:.92rem">Being your own agent vs published prices from eight companies.</p>
+        <span class="go">Read the guide →</span>
       </a>
     </div>
   </section>
@@ -184,16 +181,6 @@ const jsonLd = [
         <h3>Dated and re-checked</h3>
         <p>Every guide shows when it was last verified. After {SITE.staleAfterDays} days it's flagged until we check it again.</p>
       </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="cta-band">
-      <div>
-        <h2>Not sure which state to pick?</h2>
-        <p>Compare formation and yearly fees for every verified state side by side.</p>
-      </div>
-      <a class="btn" href="/llc/">Compare state fees</a>
     </div>
   </section>
 </Base>

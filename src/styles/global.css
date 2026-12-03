@@ -300,3 +300,20 @@ a.card:hover { border-color: var(--ink); color: var(--ink); transform: translate
 .flow a:hover { color: var(--red-text); }
 .flow li.abroad { border-color: var(--red); background: var(--red-soft); }
 .flow-note { font-size: 0.82rem; color: var(--ink-2); margin-top: -1em; }
+
+/* home: compact state links and short rankings */
+.state-chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 18px; font-size: 0.88rem; }
+.state-chips span { color: var(--ink-2); margin-right: 4px; }
+.state-chips a { padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink); text-decoration: none; }
+.state-chips a:hover { border-color: var(--ink); color: var(--ink); }
+.small-note { font-size: 0.85rem; margin-top: 12px; }
+.rank-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 720px) { .rank-pair { grid-template-columns: 1fr; } }
+.rank { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px 10px; }
+.rank h3 { margin: 0 0 8px; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); }
+.rank ol { list-style: none; counter-reset: r; padding: 0; margin: 0; }
+.rank li { counter-increment: r; display: flex; align-items: baseline; gap: 10px; padding: 9px 0; border-top: 1px solid var(--line); margin: 0; }
+.rank li:first-child { border-top: 0; }
+.rank li a { flex: 1; color: var(--ink); text-decoration: none; font-weight: 600; }
+.rank li a:hover { color: var(--red-text); }
+.rank li span { font-variant-numeric: tabular-nums; font-weight: 600; }
