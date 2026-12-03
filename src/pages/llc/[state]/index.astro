@@ -30,7 +30,7 @@ const f = llc.formation;
 const ra = llc.registeredAgent;
 
 // Citations: state sources first, then the federal ones this template uses.
-const sources = [...s.sources, FEDERAL_SOURCES.irsEin, FEDERAL_SOURCES.irsSs4];
+const sources = [...s.sources, FEDERAL_SOURCES.irsEin, FEDERAL_SOURCES.irsSs4, FEDERAL_SOURCES.irsIrmEin];
 const cite = citer(sources);
 
 const notesEntry = await getEntry('stateNotes', s.slug);
@@ -48,12 +48,13 @@ const procSrc = f.processing.flatMap((p) => p.src ?? f.src);
 const formationNotes = f.notes.map((n) => noteParts(n, f.src));
 const raNotes = ra.notes.map((n) => noteParts(n, ra.src));
 const lcFirst = (x: string) => x.charAt(0).toLowerCase() + x.slice(1);
-const primary = llc.recurring[0];
 const stale = isStale(s.lastVerified);
 const raRequired = ra.physicalAddressRequired;
 
 // Recurring costs: what every LLC pays vs. fees that only apply in some cases.
 const rb = recurringBreakdown(s);
+// The obligation every LLC owes (not a fee that only applies in some cases) drives the 'Due' tile and summaries.
+const primary = rb.fixed[0];
 const onlyBiennial = rb.fixed.length > 0 && rb.fixed.every((o) => o.frequency === 'biennial');
 const tileLabel = onlyBiennial ? 'State fee every 2 years' : 'Yearly state fee';
 const tileValue = `${usd(rb.annual > 0 ? rb.annual : rb.biennial)}${rb.canBeHigher ? '+' : ''}`;
@@ -65,7 +66,7 @@ const tileNote =
 // Tiles cite each obligation's primary source only; the full citations sit next to each fee further down.
 const recurringSrc = llc.recurring.length ? llc.recurring.map((o) => o.src[0]) : (llc.recurringNote?.src ?? f.src);
 const chargeText = (o: (typeof llc.recurring)[number]) =>
-  o.fee.amount === 0 && o.fee.basis === 'flat' ? `nothing for the ${o.name}, which you still file ${o.frequency === 'biennial' ? 'every two years' : 'every year'}` : `${feeLabel(o)} ${freqText(o)} for the ${o.name}`;
+  o.fee.amount === 0 && o.fee.basis === 'flat' ? `nothing for the ${o.name}, which you still file ${o.frequency === 'biennial' ? 'every two years' : o.frequency === 'quarterly' ? 'every quarter' : 'every year'}` : `${feeLabel(o)} ${freqText(o)} for the ${o.name}`;
 
 const title = `How to Form an LLC in ${s.name} (${year}): Fees, Steps & Annual Costs`;
 const description =
@@ -82,7 +83,7 @@ const crumbs = [
 
 const toc = [
   ['quick-facts', 'Quick facts'],
-  ['cost', `What a ${s.name} LLC costs`],
+  ['cost', `What an LLC costs in ${s.name}`],
   ['steps', 'Step-by-step'],
   ['registered-agent', 'Registered agent rules'],
   ['ongoing', 'Annual requirements'],
@@ -196,7 +197,7 @@ const jsonLd = [
         <div><dt>Newspaper publication</dt><dd>{llc.publication.required ? 'Required' : 'Not required'}<Cite refs={cite(llc.publication.src)} /></dd></div>
       </dl>
 
-      <h2 id="cost">What a {s.name} LLC costs</h2>
+      <h2 id="cost">What an LLC costs in {s.name}</h2>
       <p>These are the state's own fees. They don't include optional extras like a formation service or a paid registered agent.</p>
       <div class="table-wrap">
         <table>
@@ -213,7 +214,7 @@ const jsonLd = [
                   {o.fee.formula && <><br /><small>{o.fee.formula}</small></>}
                   <Cite refs={cite(o.src)} />
                 </td>
-                <td class="nowrap">{o.frequency === 'biennial' ? 'Every 2 years' : 'Every year'}{o.fee.basis === 'conditional' && ', if it applies'}</td>
+                <td class="nowrap">{o.frequency === 'biennial' ? 'Every 2 years' : o.frequency === 'quarterly' ? 'Every quarter' : 'Every year'}{o.fee.basis === 'conditional' && ', if it applies'}</td>
                 <td class="num">{o.fee.basis === 'conditional' ? (o.fee.amount > 0 ? `${usd(o.fee.amount)}+` : 'Varies') : feeLabel(o)}</td>
               </tr>
             ))}
@@ -281,8 +282,11 @@ const jsonLd = [
           <p>
             An EIN is your LLC's federal tax ID. Banks and payment processors ask for it. The IRS doesn't charge for it.<Cite refs={cite(['irs-ein'])} />{' '}
             You can apply online if you have {EIN.onlineRequires}.<Cite refs={cite(['irs-ein'])} />{' '}
-            If you don't, for example as an owner living outside the US with no SSN or ITIN, you apply by fax, mail or phone
-            using Form SS-4. By fax the IRS says you'll generally get the EIN {EIN.international.faxTurnaround}.<Cite refs={cite(['irs-ss4'])} />
+            If you don't, for example as an owner living outside the US with no SSN or ITIN, apply by fax or mail using Form
+            SS-4. By fax the IRS says you'll generally get the EIN {EIN.international.faxTurnaround}.<Cite refs={cite(['irs-ss4'])} />{' '}
+            The IRS phone line for international applicants is meant for businesses formed outside the US, so plan on fax or
+            mail for a {s.name} LLC.<Cite refs={cite(['irs-irm-ein'])} />{' '}
+            Step by step: <a href="/non-resident/ein-without-ssn/">how to get an EIN without an SSN</a>.
           </p>
         </li>
         <li>

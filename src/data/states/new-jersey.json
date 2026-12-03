@@ -1,0 +1,406 @@
+{
+  "slug": "new-jersey",
+  "name": "New Jersey",
+  "abbr": "NJ",
+  "status": "verified",
+  "lastVerified": "2026-12-03",
+  "sources": [
+    {
+      "id": "nj-dores-home",
+      "title": "Division of Revenue and Enterprise Services",
+      "publisher": "New Jersey Department of the Treasury",
+      "url": "https://www.nj.gov/treasury/revenue/",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "nj-getting-registered",
+      "title": "Getting Registered",
+      "publisher": "New Jersey Division of Revenue and Enterprise Services",
+      "url": "https://www.nj.gov/treasury/revenue/gettingregistered.shtml",
+      "accessed": "2026-12-03",
+      "kind": "instructions"
+    },
+    {
+      "id": "nj-fees",
+      "title": "Registry Fee Schedules",
+      "publisher": "New Jersey Division of Revenue and Enterprise Services",
+      "url": "https://www.nj.gov/treasury/revenue/fees.shtml",
+      "accessed": "2026-12-03",
+      "kind": "fee-schedule"
+    },
+    {
+      "id": "nj-bf-portal",
+      "title": "New Jersey's Online Business Formation",
+      "publisher": "New Jersey Division of Revenue and Enterprise Services",
+      "url": "https://www.njportal.com/DOR/BusinessFormation/Home/Welcome",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "nj-legacy-reg",
+      "title": "Business Registration Forms and Information (Legacy Reg Form, rev. 08/25), including the Public Records Filing for New Business Entity",
+      "publisher": "New Jersey Division of Revenue and Enterprise Services",
+      "url": "https://www.nj.gov/treasury/revenue/pdf/Legacy-Reg-Form-0825.pdf",
+      "accessed": "2026-12-03",
+      "kind": "form"
+    },
+    {
+      "id": "nj-ar-portal",
+      "title": "Annual Reports and Change Services",
+      "publisher": "New Jersey Division of Revenue and Enterprise Services",
+      "url": "https://www.njportal.com/DOR/AnnualReports/",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "nj-bnj-annual",
+      "title": "Taxes and Annual Report",
+      "publisher": "State of New Jersey, Business.NJ.gov",
+      "url": "https://business.nj.gov/pages/filings-and-accounting",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "nj-reinstate",
+      "title": "Reinstate a Revoked or Voided Business",
+      "publisher": "New Jersey Division of Revenue and Enterprise Services",
+      "url": "https://www.nj.gov/treasury/revenue/reinstate.shtml",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "nj-reinstate-fees",
+      "title": "Reinstatement Fees",
+      "publisher": "New Jersey Division of Revenue and Enterprise Services",
+      "url": "https://www.nj.gov/treasury/revenue/reinstatefees.shtml",
+      "accessed": "2026-12-03",
+      "kind": "fee-schedule"
+    },
+    {
+      "id": "nj-fee-notice-2019",
+      "title": "Important Changes to Filing Fees (effective July 1, 2019)",
+      "publisher": "New Jersey Division of Revenue and Enterprise Services",
+      "url": "https://www.nj.gov/treasury/revenue/pdf/Notice-Filing-Fees7-1-19-r4.pdf",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "nj-a5325",
+      "title": "Assembly Bill No. 5325 (2026): Reduces business formation fees (as introduced)",
+      "publisher": "New Jersey Legislature",
+      "url": "https://pub.njleg.state.nj.us/Bills/2026/A5500/5325_I1.PDF",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "nj-gov-signing",
+      "title": "Governor Sherrill signs bills into law (June 30, 2026), including A-5325/S-4534",
+      "publisher": "Office of the Governor of New Jersey",
+      "url": "https://www.nj.gov/governor/news/2026/20260630e.shtml",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "nj-rullca",
+      "title": "P.L.2012, c.50: Revised Uniform Limited Liability Company Act (N.J.S.A. 42:2C-1 et seq.), as enacted",
+      "publisher": "New Jersey Legislature",
+      "url": "https://www.njleg.state.nj.us/2012/Bills/PL12/50_.PDF",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    }
+  ],
+  "agency": {
+    "name": "New Jersey Division of Revenue and Enterprise Services (DORES)",
+    "url": "https://www.nj.gov/treasury/revenue/",
+    "onlineFilingUrl": "https://www.njportal.com/DOR/BusinessFormation/Home/Welcome",
+    "businessSearchUrl": "https://www.njportal.com/DOR/BusinessNameSearch/Search/Availability",
+    "src": [
+      "nj-dores-home",
+      "nj-bf-portal"
+    ]
+  },
+  "llc": {
+    "statute": {
+      "citation": "New Jersey Revised Uniform Limited Liability Company Act, N.J.S.A. 42:2C-1 et seq.",
+      "url": "https://www.njleg.state.nj.us/2012/Bills/PL12/50_.PDF",
+      "src": [
+        "nj-rullca"
+      ]
+    },
+    "formation": {
+      "document": "Certificate of Formation",
+      "formUrl": "https://www.nj.gov/treasury/revenue/pdf/Legacy-Reg-Form-0825.pdf",
+      "methods": [
+        "online",
+        "mail",
+        "in-person"
+      ],
+      "fees": [
+        {
+          "method": "online",
+          "amount": 100,
+          "note": "Pay by credit card or e-check",
+          "src": [
+            "nj-fees",
+            "nj-getting-registered",
+            "nj-bf-portal"
+          ]
+        },
+        {
+          "method": "mail",
+          "amount": 100,
+          "note": "Mail the paper Public Records Filing for New Business Entity to DORES in Trenton, or upload it through DORES's online Fax Filing service. Pay by check or money order payable to the Treasurer, State of New Jersey, or by credit card.",
+          "src": [
+            "nj-fees",
+            "nj-legacy-reg"
+          ]
+        },
+        {
+          "method": "in-person",
+          "amount": 100,
+          "note": "Over-the-counter delivery at 33 West State Street, Trenton, is for expedited filings",
+          "src": [
+            "nj-fees",
+            "nj-legacy-reg"
+          ]
+        }
+      ],
+      "processing": [],
+      "expedite": [
+        {
+          "label": "Expedited service",
+          "amount": 25,
+          "time": "Within 8.5 business hours. Over-the-counter filings only.",
+          "src": [
+            "nj-fees",
+            "nj-legacy-reg"
+          ]
+        },
+        {
+          "label": "Same-day service",
+          "amount": 50,
+          "time": "Same day. Fax filing service only.",
+          "src": [
+            "nj-fees",
+            "nj-legacy-reg"
+          ]
+        },
+        {
+          "label": "2-hour service",
+          "amount": 500,
+          "time": "Within 2 hours (per document)",
+          "src": [
+            "nj-fees",
+            "nj-legacy-reg"
+          ]
+        },
+        {
+          "label": "1-hour service",
+          "amount": 1000,
+          "time": "Within 1 hour (per document)",
+          "src": [
+            "nj-fees",
+            "nj-legacy-reg"
+          ]
+        }
+      ],
+      "notes": [
+        {
+          "text": "The fee dropped from $125 to $100 on July 1, 2026. DORES's paper filing packet still lists the old $125 fee, but its current fee schedule shows $100.",
+          "src": [
+            "nj-fees",
+            "nj-a5325",
+            "nj-legacy-reg"
+          ]
+        },
+        {
+          "text": "After the Certificate of Formation is filed, you must also register the LLC for tax and employer purposes on Form NJ-REG, within 60 days. There's no fee. This registration is what gets you a Business Registration Certificate, which you need for public contracts.",
+          "src": [
+            "nj-getting-registered",
+            "nj-legacy-reg"
+          ]
+        },
+        {
+          "text": "To file online you need your registered agent's email address. The state sends registered agent notifications there.",
+          "src": [
+            "nj-bf-portal"
+          ]
+        }
+      ],
+      "src": [
+        "nj-getting-registered",
+        "nj-fees",
+        "nj-rullca"
+      ]
+    },
+    "nameReservation": {
+      "available": true,
+      "fee": 50,
+      "duration": "120 days",
+      "src": [
+        "nj-fees",
+        "nj-rullca"
+      ]
+    },
+    "registeredAgent": {
+      "physicalAddressRequired": true,
+      "whoMayServe": "Your registered agent must be an individual who lives in New Jersey or a business with authority to do business in New Jersey. The registered office must have a New Jersey street address. You can list a P.O. box only together with the street address.",
+      "canBeOwnAgent": true,
+      "ownAgentConditions": "if you live in New Jersey",
+      "notes": [
+        {
+          "text": "DORES sends a reminder of each annual report to your registered agent about 60 days before it's due.",
+          "src": [
+            "nj-legacy-reg"
+          ]
+        }
+      ],
+      "statute": "N.J.S.A. 42:2C-14",
+      "src": [
+        "nj-rullca",
+        "nj-legacy-reg"
+      ]
+    },
+    "recurring": [
+      {
+        "id": "annual-report",
+        "name": "Annual Report",
+        "agency": "New Jersey Division of Revenue and Enterprise Services",
+        "frequency": "annual",
+        "fee": {
+          "amount": 75,
+          "basis": "flat"
+        },
+        "due": {
+          "type": "anniversary-month",
+          "day": "last"
+        },
+        "dueText": "Due every year by the last day of your LLC's anniversary month, the month it was formed. You must file even if you don't get a reminder from the state.",
+        "consequence": "If you miss two annual reports in a row, the state moves a New Jersey LLC to an inactive list. It's still an LLC and its members keep their limited liability, but another business can take its name. To reinstate, you pay a $75 reinstatement fee plus the current and all past-due annual report fees. If you reinstate more than two years after that, you also need a tax clearance certificate.",
+        "howToFile": "Online only, through DORES's Annual Reports service, using your business entity ID and formation date. Pay by credit card or e-check. DORES sends a reminder to your registered agent about 60 days before the due date.",
+        "filingUrl": "https://www.njportal.com/DOR/AnnualReports/",
+        "src": [
+          "nj-bnj-annual",
+          "nj-fees",
+          "nj-legacy-reg",
+          "nj-rullca",
+          "nj-reinstate",
+          "nj-reinstate-fees",
+          "nj-ar-portal"
+        ]
+      }
+    ],
+    "privacy": {
+      "membersListedInFormation": false,
+      "details": "The Certificate of Formation only has to give the LLC's name and its registered agent and office, so members aren't listed. Everything on the filed form is public. Each annual report must give the names and addresses of the LLC's managing members or managers.",
+      "src": [
+        "nj-rullca",
+        "nj-legacy-reg"
+      ]
+    },
+    "publication": {
+      "required": false,
+      "details": "New Jersey's LLC Act doesn't require new LLCs to publish a notice in a newspaper.",
+      "src": [
+        "nj-rullca"
+      ]
+    },
+    "operatingAgreement": {
+      "requiredByStatute": false,
+      "details": "Under New Jersey's LLC Act an operating agreement can be oral, in a record, implied, or any combination of these. Where it doesn't cover a matter, the Act's rules apply.",
+      "src": [
+        "nj-rullca"
+      ]
+    },
+    "foreignRegistration": {
+      "document": "Certificate of Registration for a foreign LLC",
+      "fee": 100,
+      "note": "It was $125 before July 1, 2026.",
+      "src": [
+        "nj-fees",
+        "nj-a5325"
+      ]
+    },
+    "otherFees": [
+      {
+        "item": "Amendment to the Certificate of Formation",
+        "amount": 100,
+        "src": [
+          "nj-fees"
+        ]
+      },
+      {
+        "item": "Change of registered office or agent",
+        "amount": 25,
+        "src": [
+          "nj-fees"
+        ]
+      },
+      {
+        "item": "Reinstatement",
+        "amount": 75,
+        "note": "Plus the current and all past-due annual report fees",
+        "src": [
+          "nj-reinstate-fees",
+          "nj-fees"
+        ]
+      },
+      {
+        "item": "Short-form standing certificate",
+        "amount": 50,
+        "src": [
+          "nj-fees"
+        ]
+      },
+      {
+        "item": "Long-form standing certificate",
+        "amount": 100,
+        "src": [
+          "nj-fees"
+        ]
+      },
+      {
+        "item": "Alternate name registration (DBA)",
+        "amount": 50,
+        "src": [
+          "nj-fees"
+        ]
+      },
+      {
+        "item": "Certificate of Cancellation (closing the LLC)",
+        "amount": 100,
+        "src": [
+          "nj-fees"
+        ]
+      },
+      {
+        "item": "Business registration (Form NJ-REG)",
+        "amount": 0,
+        "note": "Required within 60 days of forming the LLC",
+        "src": [
+          "nj-legacy-reg",
+          "nj-getting-registered"
+        ]
+      }
+    ]
+  },
+  "changes": [
+    {
+      "date": "2026-07-01",
+      "summary": "New Jersey cut the Certificate of Formation fee from $125 to $100 and the foreign LLC registration fee from $125 to $100. The governor signed the law (A-5325/S-4534) on June 30, 2026.",
+      "src": [
+        "nj-a5325",
+        "nj-gov-signing",
+        "nj-fees"
+      ]
+    },
+    {
+      "date": "2019-07-01",
+      "summary": "The annual report fee rose from $50 to $75 for reports due on or after July 1, 2019, and the $200 reinstatement assessment for LLCs was eliminated.",
+      "src": [
+        "nj-fee-notice-2019"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,466 @@
+{
+  "slug": "michigan",
+  "name": "Michigan",
+  "abbr": "MI",
+  "status": "verified",
+  "lastVerified": "2026-12-03",
+  "sources": [
+    {
+      "id": "mi-corps-home",
+      "title": "Corporations Division",
+      "publisher": "Michigan Department of Licensing and Regulatory Affairs",
+      "url": "https://www.michigan.gov/lara/bureau-list/cscl/corps",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "mi-faq",
+      "title": "Corporations Division Frequently Asked Questions",
+      "publisher": "Michigan Department of Licensing and Regulatory Affairs",
+      "url": "https://www.michigan.gov/lara/bureau-list/cscl/corps/frequently-asked-questions",
+      "accessed": "2026-12-03",
+      "kind": "faq"
+    },
+    {
+      "id": "mi-fees",
+      "title": "Corporations Division Filing Fees",
+      "publisher": "Michigan Department of Licensing and Regulatory Affairs",
+      "url": "https://www.michigan.gov/lara/-/media/Project/Websites/lara/cscl/Folder6/Filing_Fees.pdf",
+      "accessed": "2026-12-03",
+      "kind": "fee-schedule"
+    },
+    {
+      "id": "mi-form-700",
+      "title": "Articles of Organization (Form CSCL/CD-700, Rev. 07/25)",
+      "publisher": "Michigan Department of Licensing and Regulatory Affairs",
+      "url": "https://www.michigan.gov/lara/-/media/Project/Websites/lara/cscl/NonImages_new/Corps/forms/llc/700-0725.pdf",
+      "accessed": "2026-12-03",
+      "kind": "form"
+    },
+    {
+      "id": "mi-form-272",
+      "title": "Expedited Service Request (Form CSCL/CD-272)",
+      "publisher": "Michigan Department of Licensing and Regulatory Affairs",
+      "url": "https://www.michigan.gov/lara/-/media/Project/Websites/lara/cscl/NonImages_new/Corps/forms/272_08-15.pdf",
+      "accessed": "2026-12-03",
+      "kind": "form"
+    },
+    {
+      "id": "mi-form-540",
+      "title": "Application for Reservation of Name (Form CSCL/CD-540, Rev. 07/25)",
+      "publisher": "Michigan Department of Licensing and Regulatory Affairs",
+      "url": "https://www.michigan.gov/lara/-/media/Project/Websites/lara/cscl/NonImages_new/Corps/forms/corporation/540-0725.pdf",
+      "accessed": "2026-12-03",
+      "kind": "form"
+    },
+    {
+      "id": "mi-form-760",
+      "title": "Application for Certificate of Authority to Transact Business (Form CSCL/CD-760, Rev. 07/25)",
+      "publisher": "Michigan Department of Licensing and Regulatory Affairs",
+      "url": "https://www.michigan.gov/lara/-/media/Project/Websites/lara/cscl/NonImages_new/Corps/forms/llc/760-0725.pdf",
+      "accessed": "2026-12-03",
+      "kind": "form"
+    },
+    {
+      "id": "mi-annual-filings",
+      "title": "Limited Liability Companies: Annual Filings",
+      "publisher": "Michigan Department of Licensing and Regulatory Affairs",
+      "url": "https://www.michigan.gov/lara/bureau-list/cscl/corps/limited-liability-co/filling-requirements-continued/annual-filings",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "mi-resident-agent",
+      "title": "Limited Liability Companies: Resident Agent and Registered Office",
+      "publisher": "Michigan Department of Licensing and Regulatory Affairs",
+      "url": "https://www.michigan.gov/lara/bureau-list/cscl/corps/limited-liability-co/filing/resident-agent-and-registered-office",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "mi-restore",
+      "title": "Restore my LLC",
+      "publisher": "Michigan Department of Licensing and Regulatory Affairs",
+      "url": "https://www.michigan.gov/lara/bureau-list/cscl/corps/how-do-i/renewals/restore-my-llc",
+      "accessed": "2026-12-03",
+      "kind": "instructions"
+    },
+    {
+      "id": "mi-veterans",
+      "title": "Waiver of fees for veterans",
+      "publisher": "Michigan Department of Licensing and Regulatory Affairs",
+      "url": "https://www.michigan.gov/lara/bureau-list/cscl/corps/how-do-i/services/waiver-of-fees-for-veterans",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "mi-mibrp",
+      "title": "MiBusiness Registry Portal",
+      "publisher": "Michigan Department of Licensing and Regulatory Affairs",
+      "url": "https://www.michigan.gov/lara/bureau-list/cscl/corps/mibrp",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "mi-mibrp-release",
+      "title": "Michigan Launches New MiBusiness Registry Portal to Improve Business Filing Services (June 30, 2025)",
+      "publisher": "Michigan Department of Licensing and Regulatory Affairs",
+      "url": "https://www.michigan.gov/lara/news-releases/2025/06/30/michigan-launches-new-mibusiness-registry-portal-to-improve-business-filing-services",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "mi-act-23",
+      "title": "Michigan Limited Liability Company Act, Act 23 of 1993 (index)",
+      "publisher": "Michigan Legislature",
+      "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-Act-23-of-1993",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "mi-mcl-4102",
+      "title": "MCL 450.4102 (definitions)",
+      "publisher": "Michigan Legislature",
+      "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-450-4102",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "mi-mcl-4203",
+      "title": "MCL 450.4203 (articles of organization; contents)",
+      "publisher": "Michigan Legislature",
+      "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-450-4203",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "mi-mcl-4205",
+      "title": "MCL 450.4205 (reserving a name)",
+      "publisher": "Michigan Legislature",
+      "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-450-4205",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "mi-mcl-4207",
+      "title": "MCL 450.4207 (registered office and resident agent; annual statement)",
+      "publisher": "Michigan Legislature",
+      "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-450-4207",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "mi-mcl-4207a",
+      "title": "MCL 450.4207a (certificate of good standing; failure to file annual statements)",
+      "publisher": "Michigan Legislature",
+      "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-450-4207a",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "mi-mcl-4215",
+      "title": "MCL 450.4215 (operating agreement of a one-member LLC)",
+      "publisher": "Michigan Legislature",
+      "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-450-4215",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "mi-mcl-5101",
+      "title": "MCL 450.5101 (filing fees; veteran fee waiver)",
+      "publisher": "Michigan Legislature",
+      "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-450-5101",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    }
+  ],
+  "agency": {
+    "name": "Michigan Department of Licensing and Regulatory Affairs (LARA), Corporations Division",
+    "url": "https://www.michigan.gov/lara/bureau-list/cscl/corps",
+    "onlineFilingUrl": "https://mibusinessregistry.lara.state.mi.us/",
+    "businessSearchUrl": "https://mibusinessregistry.lara.state.mi.us/search/business",
+    "src": [
+      "mi-corps-home",
+      "mi-faq"
+    ]
+  },
+  "llc": {
+    "statute": {
+      "citation": "Michigan Limited Liability Company Act, 1993 PA 23 (MCL 450.4101 to 450.5200)",
+      "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-Act-23-of-1993",
+      "src": [
+        "mi-act-23"
+      ]
+    },
+    "formation": {
+      "document": "Articles of Organization",
+      "formId": "CSCL/CD-700",
+      "formUrl": "https://www.michigan.gov/lara/-/media/Project/Websites/lara/cscl/NonImages_new/Corps/forms/llc/700-0725.pdf",
+      "methods": [
+        "online",
+        "mail",
+        "in-person"
+      ],
+      "fees": [
+        {
+          "method": "online",
+          "amount": 50,
+          "note": "File in the MiBusiness Registry Portal; pay by debit or credit card",
+          "src": [
+            "mi-fees",
+            "mi-faq"
+          ]
+        },
+        {
+          "method": "mail",
+          "amount": 50,
+          "note": "Pay by check or money order payable to the State of Michigan",
+          "src": [
+            "mi-fees",
+            "mi-form-700"
+          ]
+        },
+        {
+          "method": "in-person",
+          "amount": 50,
+          "note": "By appointment at the Corporations Division in Lansing; pay by check, money order or credit card",
+          "src": [
+            "mi-form-700",
+            "mi-faq"
+          ]
+        }
+      ],
+      "processing": [],
+      "expedite": [
+        {
+          "label": "24-hour service",
+          "amount": 50,
+          "time": "Within 24 hours (on top of the $50 filing fee)",
+          "src": [
+            "mi-fees",
+            "mi-form-272"
+          ]
+        },
+        {
+          "label": "Same-day service",
+          "amount": 100,
+          "time": "Same day, if the Division receives the document by 1:00 p.m. Eastern",
+          "src": [
+            "mi-fees",
+            "mi-form-272"
+          ]
+        },
+        {
+          "label": "2-hour service",
+          "amount": 500,
+          "time": "Within 2 hours, if received by 3:00 p.m. Eastern",
+          "src": [
+            "mi-fees",
+            "mi-form-272"
+          ]
+        },
+        {
+          "label": "1-hour service",
+          "amount": 1000,
+          "time": "Within 1 hour, if received by 4:00 p.m. Eastern",
+          "src": [
+            "mi-fees",
+            "mi-form-272"
+          ]
+        }
+      ],
+      "notes": [
+        {
+          "text": "You need a MiLogin for Business account to file online.",
+          "src": [
+            "mi-faq"
+          ]
+        },
+        {
+          "text": "Your Articles take effect on the date they're filed, unless you state a later effective date within 90 days.",
+          "src": [
+            "mi-form-700"
+          ]
+        },
+        {
+          "text": "The $50 fee is waived if veterans will hold a majority of the LLC's initial membership interests. You file a signed affidavit and proof of veteran status with the Articles.",
+          "src": [
+            "mi-mcl-5101",
+            "mi-veterans"
+          ]
+        }
+      ],
+      "src": [
+        "mi-form-700",
+        "mi-faq",
+        "mi-fees"
+      ]
+    },
+    "nameReservation": {
+      "available": true,
+      "fee": 25,
+      "duration": "Until the end of the sixth full calendar month after the month you file",
+      "src": [
+        "mi-mcl-4205",
+        "mi-form-540",
+        "mi-fees"
+      ]
+    },
+    "registeredAgent": {
+      "physicalAddressRequired": true,
+      "whoMayServe": "Michigan calls this your resident agent. It can be an individual who lives in Michigan and whose home or business office is the registered office. It can also be a Michigan corporation or LLC, or an out-of-state corporation or LLC authorized to do business in Michigan, whose business office is the registered office. The registered office needs a Michigan street address; you can add a separate mailing address, such as a P.O. box.",
+      "canBeOwnAgent": true,
+      "ownAgentConditions": "if you live in Michigan and your home or business office is the registered office",
+      "notes": [
+        {
+          "text": "The Corporations Division puts the resident agent's name on the public record.",
+          "src": [
+            "mi-faq"
+          ]
+        }
+      ],
+      "statute": "MCL 450.4207",
+      "src": [
+        "mi-mcl-4207",
+        "mi-resident-agent",
+        "mi-form-700"
+      ]
+    },
+    "recurring": [
+      {
+        "id": "annual-statement",
+        "name": "Annual Statement",
+        "agency": "Michigan LARA, Corporations Division",
+        "frequency": "annual",
+        "fee": {
+          "amount": 25,
+          "basis": "flat",
+          "formula": "The LLC Act sets the fee at $25 through September 30, 2027, and $15 after that."
+        },
+        "due": {
+          "type": "fixed",
+          "month": 2,
+          "day": 15
+        },
+        "dueText": "Due by February 15 each year. The statement confirms your resident agent and registered office.",
+        "firstDue": "February 15 of the year after you form the LLC. If you form it after September 30, you skip that one, and your first statement is due February 15 a year later.",
+        "late": "LARA lists no late fee for a regular LLC: a past-due statement still costs $25. Professional LLCs, which pay $75, owe a $50 late fee after February 15.",
+        "consequence": "If you miss two years in a row, LARA sends a notice. If you don't file the missing statements and fees within 60 days, the LLC loses its good standing: it can't get a certificate of good standing, other businesses can take its name, and LARA won't file other documents for it. The LLC still exists and can keep doing business. To restore it, you file a $50 Certificate of Restoration of Good Standing and pay $25 for each missing statement.",
+        "howToFile": "Online only, in the MiBusiness Registry Portal, with a MiLogin for Business account. LARA stopped accepting paper annual statements on June 23, 2025. It sends reminders by email, or by postcard if you haven't signed up for email.",
+        "filingUrl": "https://mibusinessregistry.lara.state.mi.us/",
+        "src": [
+          "mi-mcl-4207",
+          "mi-mcl-5101",
+          "mi-fees",
+          "mi-faq",
+          "mi-mcl-4207a",
+          "mi-annual-filings",
+          "mi-mibrp"
+        ]
+      }
+    ],
+    "privacy": {
+      "membersListedInFormation": false,
+      "details": "The Articles of Organization give the LLC's name, purpose, resident agent and registered office, any limit on its duration, and whether managers run it. They don't name members or managers. The organizers who sign are on the record, and filed documents can be viewed in the state's business search. The yearly statement only confirms the resident agent and registered office.",
+      "src": [
+        "mi-mcl-4203",
+        "mi-form-700",
+        "mi-mcl-4207"
+      ]
+    },
+    "publication": {
+      "required": false,
+      "details": "Michigan's LLC Act doesn't require new LLCs to publish a notice in a newspaper.",
+      "src": [
+        "mi-act-23",
+        "mi-mcl-4203"
+      ]
+    },
+    "operatingAgreement": {
+      "requiredByStatute": false,
+      "details": "Michigan's LLC Act doesn't require one. It defines an operating agreement as a written agreement among the members, and a one-member LLC's agreement is enforceable.",
+      "src": [
+        "mi-mcl-4102",
+        "mi-mcl-4215"
+      ]
+    },
+    "foreignRegistration": {
+      "document": "Application for Certificate of Authority to Transact Business (Form CSCL/CD-760)",
+      "fee": 50,
+      "src": [
+        "mi-form-760",
+        "mi-mcl-5101",
+        "mi-fees"
+      ]
+    },
+    "otherFees": [
+      {
+        "item": "Certificate of Amendment to the Articles of Organization",
+        "amount": 25,
+        "src": [
+          "mi-fees",
+          "mi-mcl-5101"
+        ]
+      },
+      {
+        "item": "Restated Articles of Organization",
+        "amount": 50,
+        "src": [
+          "mi-fees",
+          "mi-mcl-5101"
+        ]
+      },
+      {
+        "item": "Certificate of Assumed Name (DBA)",
+        "amount": 25,
+        "src": [
+          "mi-fees",
+          "mi-mcl-5101"
+        ]
+      },
+      {
+        "item": "Change of registered office or resident agent",
+        "amount": 5,
+        "src": [
+          "mi-fees",
+          "mi-mcl-5101"
+        ]
+      },
+      {
+        "item": "Certificate of Restoration of Good Standing",
+        "amount": 50,
+        "note": "Plus $25 for each missing annual statement",
+        "src": [
+          "mi-fees",
+          "mi-restore"
+        ]
+      },
+      {
+        "item": "Certificate of Dissolution",
+        "amount": 10,
+        "src": [
+          "mi-fees",
+          "mi-mcl-5101"
+        ]
+      },
+      {
+        "item": "Certificate of good standing",
+        "amount": 10,
+        "note": "$12.50 with expedited service",
+        "src": [
+          "mi-fees"
+        ]
+      }
+    ]
+  },
+  "changes": [
+    {
+      "date": "2025-06-23",
+      "summary": "Michigan launched the MiBusiness Registry Portal. Annual statements must now be filed online, and paper ones aren't accepted. Certificate and copy orders go through the portal instead of by phone, and filing needs a MiLogin for Business account instead of the old CID and PIN.",
+      "src": [
+        "mi-mibrp",
+        "mi-mibrp-release"
+      ]
+    }
+  ]
+}

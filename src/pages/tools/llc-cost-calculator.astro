@@ -20,7 +20,7 @@ const data = states.map((s) => {
     biennial: rb.biennial,
     annualNames: rb.fixed.filter((o) => o.frequency === 'annual').map((o) => o.name),
     biennialNames: rb.fixed.filter((o) => o.frequency === 'biennial').map((o) => o.name),
-    firstDue: s.llc.recurring[0] ? dueSummary(s.llc.recurring[0]) : '',
+    firstDue: rb.fixed[0] ? dueSummary(rb.fixed[0]) : '',
     conditional: rb.conditional.map((o) => ({ name: o.name, appliesIf: o.fee.appliesIf ?? '', amount: o.fee.amount })),
     publication: s.llc.publication.required,
     raRequired: s.llc.registeredAgent.physicalAddressRequired,

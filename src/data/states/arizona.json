@@ -1,0 +1,469 @@
+{
+  "slug": "arizona",
+  "name": "Arizona",
+  "abbr": "AZ",
+  "status": "verified",
+  "lastVerified": "2026-12-03",
+  "sources": [
+    {
+      "id": "az-acc-corporations",
+      "title": "Corporations Division (Business Services)",
+      "publisher": "Arizona Corporation Commission",
+      "url": "https://azcc.gov/corporations",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "az-acc-llc-fees",
+      "title": "Schedule of Fees: Limited Liability Companies (Rev. 3.2026)",
+      "publisher": "Arizona Corporation Commission",
+      "url": "https://azcc.gov/docs/default-source/corps-files/fee-schedules/fee-schedule-llcs646a1cd0d6b24246ab2253aecbc3ab40.pdf",
+      "accessed": "2026-12-03",
+      "kind": "fee-schedule"
+    },
+    {
+      "id": "az-acc-accelerated",
+      "title": "Same Day/Next Day Services",
+      "publisher": "Arizona Corporation Commission",
+      "url": "https://azcc.gov/corporations/accelerated-services",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "az-acc-fee-payment",
+      "title": "Fee and Payment Info",
+      "publisher": "Arizona Corporation Commission",
+      "url": "https://www.azcc.gov/corporations/fee-and-payment-info",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "az-acc-faqs",
+      "title": "Business Services FAQs",
+      "publisher": "Arizona Corporation Commission",
+      "url": "https://www.azcc.gov/faqs/BusinessServicesFAQs",
+      "accessed": "2026-12-03",
+      "kind": "faq"
+    },
+    {
+      "id": "az-acc-10-steps",
+      "title": "How to Start a Business (Ten Steps to Starting a Business)",
+      "publisher": "Arizona Corporation Commission",
+      "url": "https://www.azcc.gov/corporations/10-steps-to-starting-a-business-in-arizona",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "az-acc-notices",
+      "title": "Corporations Division Notices",
+      "publisher": "Arizona Corporation Commission",
+      "url": "https://www.azcc.gov/corporations/notices",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "az-acc-llc-forms",
+      "title": "LLC Forms",
+      "publisher": "Arizona Corporation Commission",
+      "url": "https://azcc.gov/corporations/forms/llc-forms",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "az-acc-l010i",
+      "title": "Instructions L010i: Articles of Organization (Rev. 7/2021)",
+      "publisher": "Arizona Corporation Commission",
+      "url": "https://azcc.gov/docs/default-source/corps-files/instructions/l010i-instructions-articles-of-organization88bf60ed7df74158a58145c66f72aa90.pdf",
+      "accessed": "2026-12-03",
+      "kind": "instructions"
+    },
+    {
+      "id": "az-acc-l010",
+      "title": "Articles of Organization (Form L010, Rev. 10/2020)",
+      "publisher": "Arizona Corporation Commission",
+      "url": "https://azcc.gov/docs/default-source/corps-files/forms/l010-articles-of-organizationc30bf6131a40424786c1fd169bacd88d.pdf",
+      "accessed": "2026-12-03",
+      "kind": "form"
+    },
+    {
+      "id": "az-ars-title29",
+      "title": "Arizona Revised Statutes, Title 29, Chapter 7 (Arizona Limited Liability Company Act)",
+      "publisher": "Arizona State Legislature",
+      "url": "https://www.azleg.gov/arsDetail/?title=29",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "az-ars-29-3102",
+      "title": "A.R.S. § 29-3102 (definitions, including operating agreement)",
+      "publisher": "Arizona State Legislature",
+      "url": "https://www.azleg.gov/ars/29/03102.htm",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "az-ars-29-3113",
+      "title": "A.R.S. § 29-3113 (reservation of name)",
+      "publisher": "Arizona State Legislature",
+      "url": "https://www.azleg.gov/ars/29/03113.htm",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "az-ars-29-3115",
+      "title": "A.R.S. § 29-3115 (statutory agent)",
+      "publisher": "Arizona State Legislature",
+      "url": "https://www.azleg.gov/ars/29/03115.htm",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "az-ars-29-3201",
+      "title": "A.R.S. § 29-3201 (formation; articles of organization; publication)",
+      "publisher": "Arizona State Legislature",
+      "url": "https://www.azleg.gov/ars/29/03201.htm",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "az-ars-29-3213",
+      "title": "A.R.S. § 29-3213 (fees; filing services)",
+      "publisher": "Arizona State Legislature",
+      "url": "https://www.azleg.gov/ars/29/03213.htm",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "az-ars-29-3708",
+      "title": "A.R.S. § 29-3708 (administrative dissolution)",
+      "publisher": "Arizona State Legislature",
+      "url": "https://www.azleg.gov/ars/29/03708.htm",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "az-ars-29-3709",
+      "title": "A.R.S. § 29-3709 (reinstatement)",
+      "publisher": "Arizona State Legislature",
+      "url": "https://www.azleg.gov/ars/29/03709.htm",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    }
+  ],
+  "agency": {
+    "name": "Arizona Corporation Commission, Corporations Division",
+    "url": "https://azcc.gov/corporations",
+    "onlineFilingUrl": "https://arizonabusinesscenter.azcc.gov/",
+    "businessSearchUrl": "https://arizonabusinesscenter.azcc.gov/businesssearch",
+    "src": [
+      "az-acc-corporations",
+      "az-acc-10-steps"
+    ]
+  },
+  "llc": {
+    "statute": {
+      "citation": "Arizona Limited Liability Company Act, A.R.S. Title 29, Chapter 7 (§§ 29-3101 to 29-4202)",
+      "url": "https://www.azleg.gov/arsDetail/?title=29",
+      "src": [
+        "az-ars-title29"
+      ]
+    },
+    "formation": {
+      "document": "Articles of Organization",
+      "formId": "L010",
+      "formUrl": "https://azcc.gov/docs/default-source/corps-files/forms/l010-articles-of-organizationc30bf6131a40424786c1fd169bacd88d.pdf",
+      "methods": [
+        "online",
+        "mail",
+        "in-person",
+        "fax"
+      ],
+      "fees": [
+        {
+          "method": "online",
+          "amount": 50,
+          "note": "Filed through Arizona Business Center",
+          "src": [
+            "az-acc-llc-fees",
+            "az-acc-10-steps"
+          ]
+        },
+        {
+          "method": "mail",
+          "amount": 50,
+          "note": "Pay by check or money order payable to \"Arizona Corporation Commission\"; include a Cover Sheet",
+          "src": [
+            "az-acc-llc-fees",
+            "az-acc-l010i",
+            "az-acc-fee-payment"
+          ]
+        },
+        {
+          "method": "in-person",
+          "amount": 50,
+          "note": "Phoenix or Tucson office; pay by card, check or money order (cash only in Phoenix, no bills over $20)",
+          "src": [
+            "az-acc-llc-fees",
+            "az-acc-l010i",
+            "az-acc-fee-payment"
+          ]
+        },
+        {
+          "method": "fax",
+          "amount": 50,
+          "note": "You need a money-on-deposit (MOD) account with the Commission to pay for a fax filing",
+          "src": [
+            "az-acc-llc-fees",
+            "az-acc-faqs"
+          ]
+        }
+      ],
+      "processing": [],
+      "expedite": [
+        {
+          "label": "Expedited processing",
+          "amount": 35,
+          "time": "Typically 3–5 days ($85 total with the filing fee)",
+          "src": [
+            "az-acc-faqs",
+            "az-acc-llc-fees",
+            "az-acc-l010i"
+          ]
+        },
+        {
+          "label": "Next-day service",
+          "amount": 100,
+          "time": "Examined by 5:00 p.m. the next business day if received by 5:00 p.m. Online, fax or walk-in only.",
+          "src": [
+            "az-acc-accelerated",
+            "az-acc-llc-fees"
+          ]
+        },
+        {
+          "label": "Same-day service",
+          "amount": 200,
+          "time": "Examined by 5:00 p.m. the same business day if received by 10:00 a.m. Online, fax or walk-in only.",
+          "src": [
+            "az-acc-accelerated",
+            "az-acc-llc-fees"
+          ]
+        },
+        {
+          "label": "2-hour service",
+          "amount": 400,
+          "time": "Examined within 2 hours if received by 3:00 p.m. Online, fax or walk-in only.",
+          "src": [
+            "az-acc-accelerated",
+            "az-acc-llc-fees"
+          ]
+        }
+      ],
+      "notes": [
+        {
+          "text": "Regular processing typically takes 14–16 days. The Commission posts current processing times each week.",
+          "src": [
+            "az-acc-faqs",
+            "az-acc-l010i"
+          ]
+        },
+        {
+          "text": "Same-day, next-day and 2-hour service guarantee when your filing is examined, not that it's approved. For a new LLC, the clock doesn't start until your statutory agent has accepted the appointment.",
+          "src": [
+            "az-acc-accelerated"
+          ]
+        },
+        {
+          "text": "Your statutory agent must accept the appointment. Online, the agent accepts from their Arizona Business Center dashboard; on paper, include the Statutory Agent Acceptance (form M002). Articles are rejected if no acceptance is on file when they're examined.",
+          "src": [
+            "az-acc-faqs",
+            "az-acc-l010i"
+          ]
+        },
+        {
+          "text": "On paper you must attach either the Member Structure Attachment or the Manager Structure Attachment. Articles without one are rejected.",
+          "src": [
+            "az-acc-l010i",
+            "az-acc-l010"
+          ]
+        },
+        {
+          "text": "The $50 may not be the whole cost. If your statutory agent's street address is outside Maricopa and Pima counties, you must also arrange newspaper publication within 60 days (see Publication).",
+          "src": [
+            "az-acc-l010i",
+            "az-ars-29-3201"
+          ]
+        },
+        {
+          "text": "A Commission notice from August 2024 says card payments carry a managed service fee of 2.2% per transaction, with a $2 minimum.",
+          "src": [
+            "az-acc-notices"
+          ]
+        },
+        {
+          "text": "Since June 16, 2025, you need two forms of ID to file in person.",
+          "src": [
+            "az-acc-notices"
+          ]
+        }
+      ],
+      "src": [
+        "az-acc-l010i",
+        "az-acc-llc-fees",
+        "az-ars-29-3213",
+        "az-ars-29-3201"
+      ]
+    },
+    "nameReservation": {
+      "available": true,
+      "fee": 10,
+      "duration": "120 days; it can't be renewed",
+      "src": [
+        "az-acc-llc-fees",
+        "az-ars-29-3113",
+        "az-acc-llc-forms",
+        "az-acc-10-steps"
+      ]
+    },
+    "registeredAgent": {
+      "physicalAddressRequired": true,
+      "whoMayServe": "Arizona calls the registered agent a statutory agent. It can be an individual who lives in Arizona and is at least 18, or a corporation or LLC formed in Arizona or authorized to do business there. The LLC can't be its own agent. The agent needs a physical street address in Arizona (not a PO box) and a mailing address, which can be a PO box; an individual agent's mailing address must also be in Arizona.",
+      "canBeOwnAgent": true,
+      "ownAgentConditions": "if you're at least 18 and a full-time Arizona resident with an Arizona street address; you serve as an individual, because the LLC itself can't be its own agent",
+      "notes": [
+        {
+          "text": "Official notices from the Commission go to the statutory agent's mailing address, and the agent's addresses are public online.",
+          "src": [
+            "az-acc-l010i"
+          ]
+        },
+        {
+          "text": "If the LLC goes 60 days in a row without a statutory agent, the Commission can start administrative dissolution.",
+          "src": [
+            "az-ars-29-3708",
+            "az-acc-faqs"
+          ]
+        }
+      ],
+      "statute": "A.R.S. § 29-3115",
+      "src": [
+        "az-ars-29-3115",
+        "az-acc-faqs",
+        "az-acc-l010i"
+      ]
+    },
+    "recurring": [],
+    "recurringNote": {
+      "text": "Arizona LLCs don't file annual reports with the Arizona Corporation Commission; only corporations do. Separately, the Commission adopted an \"attestation of existence\" policy in May 2025: each January it would send an electronic notice to LLCs that haven't filed anything in two years, asking them to confirm online that they still exist, and start administrative dissolution if there's no response within 60 days. Its posted notice still lists the start date as to be determined.",
+      "src": [
+        "az-acc-faqs",
+        "az-acc-notices"
+      ]
+    },
+    "privacy": {
+      "membersListedInFormation": true,
+      "details": "The Articles of Organization must list the name and address of each member if the LLC is member-managed. If it's manager-managed, they list each manager plus every member who owns 20% or more. Everything filed with the Commission is public, including the statutory agent's and principal addresses, and any required newspaper notice repeats the same information.",
+      "src": [
+        "az-ars-29-3201",
+        "az-acc-l010i",
+        "az-acc-faqs"
+      ]
+    },
+    "publication": {
+      "required": true,
+      "details": "Within 60 days after the Commission files your Articles of Organization, a notice of the filing must be published three times in a row in a newspaper of general circulation in the county of your statutory agent's street address. The notice contains the information the Articles must include, such as the members or managers. You don't publish in a newspaper if your statutory agent's street address is in Maricopa or Pima County: the Commission posts the notice on its website automatically. Don't publish until the Commission approves the Articles; the approval letter tells you whether and how to publish. Filing the newspaper's affidavit of publication with the Commission is optional.",
+      "src": [
+        "az-ars-29-3201",
+        "az-acc-l010i",
+        "az-acc-faqs"
+      ]
+    },
+    "operatingAgreement": {
+      "requiredByStatute": false,
+      "details": "The Commission's instructions say an operating agreement isn't required by statute, and Arizona law lets it be oral, implied, in a record or a combination. Don't file it with the Commission, but the LLC must keep a copy with its records.",
+      "src": [
+        "az-acc-l010i",
+        "az-acc-faqs",
+        "az-ars-29-3102"
+      ]
+    },
+    "foreignRegistration": {
+      "document": "Foreign Registration Statement",
+      "fee": 150,
+      "src": [
+        "az-acc-llc-fees",
+        "az-ars-29-3213"
+      ]
+    },
+    "otherFees": [
+      {
+        "item": "Articles of Amendment",
+        "amount": 25,
+        "note": "Needed to add or remove members or managers",
+        "src": [
+          "az-acc-llc-fees",
+          "az-ars-29-3213",
+          "az-acc-faqs"
+        ]
+      },
+      {
+        "item": "Statement of Change (principal address or statutory agent)",
+        "amount": 5,
+        "src": [
+          "az-acc-llc-fees",
+          "az-ars-29-3213"
+        ]
+      },
+      {
+        "item": "Statement of Change (manager or member addresses)",
+        "amount": 5,
+        "src": [
+          "az-acc-llc-fees",
+          "az-ars-29-3213"
+        ]
+      },
+      {
+        "item": "Certificate of Good Standing",
+        "amount": 10,
+        "note": "Regular processing takes about 7–10 business days; $45 total for an instant online copy",
+        "src": [
+          "az-acc-llc-fees",
+          "az-acc-faqs"
+        ]
+      },
+      {
+        "item": "Articles of Termination",
+        "amount": 35,
+        "src": [
+          "az-acc-llc-fees",
+          "az-ars-29-3213"
+        ]
+      },
+      {
+        "item": "Application for Reinstatement",
+        "amount": 100,
+        "note": "Plus all fees and penalties owed; available for up to six years after administrative dissolution",
+        "src": [
+          "az-acc-llc-fees",
+          "az-ars-29-3213",
+          "az-ars-29-3709"
+        ]
+      }
+    ]
+  },
+  "changes": [
+    {
+      "date": "2026-01-12",
+      "summary": "Arizona Business Center replaced eCorp as the Commission's online filing and business search portal.",
+      "src": [
+        "az-acc-notices"
+      ]
+    },
+    {
+      "date": "2025-05-08",
+      "summary": "The Commission voted to adopt anti-fraud policies: two forms of ID for filings (in person from June 16, 2025), an optional LLC Signing Authority Form, and a yearly attestation of existence for LLCs that haven't filed anything in two years. The notice still lists the online start dates as to be determined.",
+      "src": [
+        "az-acc-notices"
+      ]
+    }
+  ]
+}

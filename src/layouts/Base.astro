@@ -85,6 +85,7 @@ const footerStates = (await getCollection('states', (s) => s.data.status === 've
             <li><a href="/llc/cheapest-states/">Cheapest states</a></li>
             <li><a href="/compare/">Compare states</a></li>
             <li><a href="/tools/llc-cost-calculator/">Cost calculator</a></li>
+            <li><a href="/non-resident/">Non-resident founders</a></li>
             {footerStates.map((s) => <li><a href={`/llc/${s.slug}/`}>{s.name} LLC</a></li>)}
           </ul>
         </nav>

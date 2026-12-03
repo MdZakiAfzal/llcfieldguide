@@ -23,7 +23,7 @@ const ordinal = (n: number) => {
   return n + (s[(v - 20) % 10] || s[v] || s[0]);
 };
 
-const every = (o: Obligation) => (o.frequency === 'biennial' ? 'every two years' : 'each year');
+const every = (o: Obligation) => (o.frequency === 'biennial' ? 'every two years' : o.frequency === 'quarterly' ? 'each quarter' : 'each year');
 
 /** Short, consistent wording for a due rule. Official wording stays in `dueText`. */
 export function dueSummary(o: Obligation): string {
@@ -46,7 +46,7 @@ export function dueSummary(o: Obligation): string {
 export function shortDue(o: Obligation): string {
   const rule = o.due;
   const mon = (m: number) => MONTHS[m - 1].slice(0, 3);
-  const two = o.frequency === 'biennial' ? ', every 2 years' : '';
+  const two = o.frequency === 'biennial' ? ', every 2 years' : o.frequency === 'quarterly' ? ', quarterly' : '';
   switch (rule.type) {
     case 'fixed':
       return `${MONTHS[rule.month - 1]} ${rule.day}${two}`;
@@ -59,7 +59,7 @@ export function shortDue(o: Obligation): string {
   }
 }
 
-export const freqText = (o: Obligation) => (o.frequency === 'biennial' ? 'every two years' : 'per year');
+export const freqText = (o: Obligation) => (o.frequency === 'biennial' ? 'every two years' : o.frequency === 'quarterly' ? 'per quarter' : 'per year');
 
 export function feeLabel(o: Obligation): string {
   if (o.fee.basis === 'conditional') return o.fee.amount > 0 ? `${usd(o.fee.amount)}+ if it applies` : 'Varies, if it applies';
@@ -70,7 +70,7 @@ export function feeLabel(o: Obligation): string {
 export function recurringBreakdown(s: StateData) {
   const fixed = s.llc.recurring.filter((o) => o.fee.basis !== 'conditional');
   const conditional = s.llc.recurring.filter((o) => o.fee.basis === 'conditional');
-  const annual = fixed.filter((o) => o.frequency === 'annual').reduce((n, o) => n + o.fee.amount, 0);
+  const annual = fixed.filter((o) => o.frequency !== 'biennial').reduce((n, o) => n + o.fee.amount * (o.frequency === 'quarterly' ? 4 : 1), 0);
   const biennial = fixed.filter((o) => o.frequency === 'biennial').reduce((n, o) => n + o.fee.amount, 0);
   const canBeHigher = conditional.length > 0 || fixed.some((o) => o.fee.basis === 'minimum');
   return { fixed, conditional, annual, biennial, canBeHigher };
@@ -94,7 +94,7 @@ export const formationFee = (s: StateData) => Math.min(...s.llc.formation.fees.m
 export const yearlyStateCost = (s: StateData) =>
   s.llc.recurring
     .filter((o) => o.fee.basis !== 'conditional')
-    .reduce((sum, o) => sum + (o.frequency === 'biennial' ? o.fee.amount / 2 : o.fee.amount), 0);
+    .reduce((sum, o) => sum + (o.frequency === 'biennial' ? o.fee.amount / 2 : o.frequency === 'quarterly' ? o.fee.amount * 4 : o.fee.amount), 0);
 
 export const isStale = (iso: string, now = new Date()) =>
   (now.getTime() - new Date(iso + 'T00:00:00Z').getTime()) / 86_400_000 > SITE.staleAfterDays;

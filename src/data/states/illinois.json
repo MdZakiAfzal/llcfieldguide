@@ -1,0 +1,419 @@
+{
+  "slug": "illinois",
+  "name": "Illinois",
+  "abbr": "IL",
+  "status": "verified",
+  "lastVerified": "2026-12-03",
+  "sources": [
+    {
+      "id": "il-bs-home",
+      "title": "Business Services",
+      "publisher": "Illinois Secretary of State",
+      "url": "https://www.ilsos.gov/departments/business-services.html",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "il-llc-online",
+      "title": "Information for Forming an LLC Online",
+      "publisher": "Illinois Secretary of State",
+      "url": "https://www.ilsos.gov/departments/business-services/organization/llc-instructions.html",
+      "accessed": "2026-12-03",
+      "kind": "instructions"
+    },
+    {
+      "id": "il-ar-online",
+      "title": "Information for Filing an LLC Annual Report Online",
+      "publisher": "Illinois Secretary of State",
+      "url": "https://www.ilsos.gov/departments/business-services/annual-reports/llc-instructions.html",
+      "accessed": "2026-12-03",
+      "kind": "instructions"
+    },
+    {
+      "id": "il-llc-forms-fees",
+      "title": "Limited Liability Company Publications and Forms (forms and fees table)",
+      "publisher": "Illinois Secretary of State",
+      "url": "https://www.ilsos.gov/publications/business-services/llc.html",
+      "accessed": "2026-12-03",
+      "kind": "fee-schedule"
+    },
+    {
+      "id": "il-guide-c334",
+      "title": "Guide for Organizing Domestic Limited Liability Companies (C 334)",
+      "publisher": "Illinois Secretary of State",
+      "url": "https://www.ilsos.gov/content/dam/publications/pdf_publications/c334.pdf",
+      "accessed": "2026-12-03",
+      "kind": "instructions"
+    },
+    {
+      "id": "il-form-llc55",
+      "title": "Articles of Organization (Form LLC-5.5)",
+      "publisher": "Illinois Secretary of State",
+      "url": "https://www.ilsos.gov/content/dam/publications/pdf_publications/llc55.pdf",
+      "accessed": "2026-12-03",
+      "kind": "form"
+    },
+    {
+      "id": "il-form-llc501",
+      "title": "Limited Liability Company Annual Report (Form LLC-50.1)",
+      "publisher": "Illinois Secretary of State",
+      "url": "https://www.ilsos.gov/content/dam/publications/pdf_publications/llc501.pdf",
+      "accessed": "2026-12-03",
+      "kind": "form"
+    },
+    {
+      "id": "il-form-llc455",
+      "title": "Application for Admission to Transact Business (Form LLC-45.5)",
+      "publisher": "Illinois Secretary of State",
+      "url": "https://www.ilsos.gov/content/dam/publications/pdf_publications/llc455.pdf",
+      "accessed": "2026-12-03",
+      "kind": "form"
+    },
+    {
+      "id": "il-ilcs-805-180",
+      "title": "Limited Liability Company Act, 805 ILCS 180 (table of contents)",
+      "publisher": "Illinois General Assembly",
+      "url": "https://www.ilga.gov/legislation/ilcs/ilcs3.asp?ActID=2290&ChapterID=65",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "il-ilcs-1-15",
+      "title": "805 ILCS 180/1-15 (reservation of name)",
+      "publisher": "Illinois General Assembly",
+      "url": "https://www.ilga.gov/legislation/ilcs/documents/080501800K1-15.htm",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "il-ilcs-1-35",
+      "title": "805 ILCS 180/1-35 (registered office and registered agent)",
+      "publisher": "Illinois General Assembly",
+      "url": "https://www.ilga.gov/legislation/ilcs/documents/080501800K1-35.htm",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "il-ilcs-5-5",
+      "title": "805 ILCS 180/5-5 (articles of organization)",
+      "publisher": "Illinois General Assembly",
+      "url": "https://www.ilga.gov/legislation/ilcs/documents/080501800K5-5.htm",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "il-ilcs-15-5",
+      "title": "805 ILCS 180/15-5 (operating agreement)",
+      "publisher": "Illinois General Assembly",
+      "url": "https://www.ilga.gov/legislation/ilcs/documents/080501800K15-5.htm",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "il-ilcs-35-25",
+      "title": "805 ILCS 180/35-25 (grounds for administrative dissolution)",
+      "publisher": "Illinois General Assembly",
+      "url": "https://www.ilga.gov/legislation/ilcs/documents/080501800K35-25.htm",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "il-ilcs-50-1",
+      "title": "805 ILCS 180/50-1 (annual reports)",
+      "publisher": "Illinois General Assembly",
+      "url": "https://www.ilga.gov/legislation/ilcs/documents/080501800K50-1.htm",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "il-ilcs-50-10",
+      "title": "805 ILCS 180/50-10 (fees)",
+      "publisher": "Illinois General Assembly",
+      "url": "https://www.ilga.gov/legislation/ilcs/documents/080501800K50-10.htm",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "il-ilcs-50-15",
+      "title": "805 ILCS 180/50-15 (penalty)",
+      "publisher": "Illinois General Assembly",
+      "url": "https://www.ilga.gov/legislation/ilcs/documents/080501800K50-15.htm",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    }
+  ],
+  "agency": {
+    "name": "Illinois Secretary of State, Department of Business Services",
+    "url": "https://www.ilsos.gov/departments/business-services.html",
+    "onlineFilingUrl": "https://apps.ilsos.gov/llcarticles/index.jsp",
+    "businessSearchUrl": "https://apps.ilsos.gov/businessentitysearch/",
+    "src": [
+      "il-bs-home",
+      "il-llc-online"
+    ]
+  },
+  "llc": {
+    "statute": {
+      "citation": "Illinois Limited Liability Company Act, 805 ILCS 180",
+      "url": "https://www.ilga.gov/legislation/ilcs/ilcs3.asp?ActID=2290&ChapterID=65",
+      "src": [
+        "il-ilcs-805-180"
+      ]
+    },
+    "formation": {
+      "document": "Articles of Organization",
+      "formId": "LLC-5.5",
+      "formUrl": "https://www.ilsos.gov/content/dam/publications/pdf_publications/llc55.pdf",
+      "methods": [
+        "online",
+        "mail",
+        "in-person"
+      ],
+      "fees": [
+        {
+          "method": "online",
+          "amount": 150,
+          "note": "Pay by credit card. A payment processor fee is added, and the state doesn't recommend debit cards.",
+          "src": [
+            "il-llc-online"
+          ]
+        },
+        {
+          "method": "mail",
+          "amount": 150,
+          "note": "Send two copies, one with original signatures. Pay by certified check, cashier's check, Illinois attorney's or CPA's check, or money order payable to the Secretary of State.",
+          "src": [
+            "il-form-llc55",
+            "il-guide-c334"
+          ]
+        },
+        {
+          "method": "in-person",
+          "amount": 150,
+          "note": "At a Department of Business Services office, including Springfield and Chicago",
+          "src": [
+            "il-llc-forms-fees",
+            "il-bs-home"
+          ]
+        }
+      ],
+      "processing": [
+        {
+          "method": "online",
+          "time": "Up to 10 business days (standard service). The confirmation is emailed once the Department approves the Articles.",
+          "src": [
+            "il-llc-online"
+          ]
+        }
+      ],
+      "expedite": [
+        {
+          "label": "Expedited service",
+          "amount": 100,
+          "time": "24 hours when you file online ($250 total). For a paper filing, you must request it in person in Springfield or Chicago, not by mail.",
+          "src": [
+            "il-llc-online",
+            "il-llc-forms-fees",
+            "il-guide-c334"
+          ]
+        }
+      ],
+      "notes": [
+        {
+          "text": "You can file online only if your LLC doesn't need a specific purpose or special provisions in its Articles.",
+          "src": [
+            "il-llc-online"
+          ]
+        },
+        {
+          "text": "The Articles must list the name and business address of every manager and of any member with the authority of a manager.",
+          "src": [
+            "il-llc-online",
+            "il-ilcs-5-5"
+          ]
+        },
+        {
+          "text": "The Articles take effect on the filing date, or on a later date you choose up to 60 days after filing.",
+          "src": [
+            "il-ilcs-5-5",
+            "il-form-llc55"
+          ]
+        },
+        {
+          "text": "A series LLC, which can set up separate series, costs $400 to form ($500 with 24-hour service online), plus $50 for each series' Certificate of Designation.",
+          "src": [
+            "il-llc-online",
+            "il-ilcs-50-10"
+          ]
+        }
+      ],
+      "src": [
+        "il-form-llc55",
+        "il-llc-online",
+        "il-ilcs-50-10"
+      ]
+    },
+    "nameReservation": {
+      "available": true,
+      "fee": 25,
+      "duration": "90 days, renewable by filing again",
+      "src": [
+        "il-ilcs-1-15",
+        "il-guide-c334",
+        "il-ilcs-50-10"
+      ]
+    },
+    "registeredAgent": {
+      "physicalAddressRequired": true,
+      "whoMayServe": "Your registered agent must be an individual who lives in Illinois or an entity authorized to do business in Illinois. The registered office must be in Illinois and have a street address (a P.O. box alone isn't accepted), and it must be the same as the agent's business office.",
+      "canBeOwnAgent": true,
+      "ownAgentConditions": "if you live in Illinois; an organizer, manager, member or employee can be the agent",
+      "notes": [
+        {
+          "text": "The Secretary of State mails all its correspondence to your registered agent at the registered office, so keep those details current.",
+          "src": [
+            "il-llc-online",
+            "il-guide-c334"
+          ]
+        },
+        {
+          "text": "If you don't keep a registered agent and registered office, the state can dissolve the LLC.",
+          "src": [
+            "il-guide-c334",
+            "il-ilcs-35-25"
+          ]
+        }
+      ],
+      "statute": "805 ILCS 180/1-35",
+      "src": [
+        "il-ilcs-1-35",
+        "il-llc-online",
+        "il-guide-c334"
+      ]
+    },
+    "recurring": [
+      {
+        "id": "annual-report",
+        "name": "Annual Report",
+        "agency": "Illinois Secretary of State",
+        "frequency": "annual",
+        "fee": {
+          "amount": 75,
+          "basis": "flat",
+          "formula": "Add $50 for each series, if your LLC has series with a Certificate of Designation in effect."
+        },
+        "due": {
+          "type": "other"
+        },
+        "dueText": "Due before the first day of your LLC's anniversary month (the month it was organized) each year. You can file it during the 60 days before that date. For example, an LLC organized on September 15 files before September 1.",
+        "dueShort": "Before the 1st of your formation month",
+        "late": "Your LLC becomes delinquent and not in good standing if the report isn't in by the due date. If it still isn't filed within 60 days after the due date, you owe a $100 penalty, plus another $100 for each year or part of a year of delinquency starting with the second year.",
+        "consequence": "While the report is overdue, the Secretary of State won't file other documents for your LLC. If it isn't filed within 120 days of the LLC becoming delinquent, the LLC is administratively dissolved. Reinstatement costs $200 plus the fees and penalties owed.",
+        "howToFile": "Online by credit or debit card (a payment processor fee is added), or on paper with Form LLC-50.1. About 45 days before the due date, the state sends a pre-filled report to your registered agent. You can't change your registered agent or office in the online report: file it showing no changes, then file the change separately.",
+        "filingUrl": "https://apps.ilsos.gov/llcarpt/",
+        "src": [
+          "il-guide-c334",
+          "il-ilcs-50-1",
+          "il-ilcs-50-15",
+          "il-ilcs-50-10",
+          "il-ar-online",
+          "il-form-llc501"
+        ]
+      }
+    ],
+    "privacy": {
+      "membersListedInFormation": true,
+      "details": "The Articles must give the name and business address of every manager and of any member with the authority of a manager, so the members who run a member-managed LLC are listed. Each organizer's name and address is on them too. The annual report repeats the managers and managing members every year.",
+      "src": [
+        "il-ilcs-5-5",
+        "il-form-llc55",
+        "il-ilcs-50-1"
+      ]
+    },
+    "publication": {
+      "required": false,
+      "details": "Illinois's LLC Act doesn't require new LLCs to publish a notice in a newspaper.",
+      "src": [
+        "il-ilcs-5-5"
+      ]
+    },
+    "operatingAgreement": {
+      "requiredByStatute": false,
+      "details": "Illinois's LLC Act says the members may enter into an operating agreement. Where it doesn't cover a matter, the Act's rules apply.",
+      "src": [
+        "il-ilcs-15-5"
+      ]
+    },
+    "foreignRegistration": {
+      "document": "Application for Admission to Transact Business (Form LLC-45.5)",
+      "fee": 150,
+      "note": "$400 for a series LLC",
+      "src": [
+        "il-form-llc455",
+        "il-ilcs-50-10",
+        "il-llc-forms-fees"
+      ]
+    },
+    "otherFees": [
+      {
+        "item": "Articles of Amendment",
+        "amount": 50,
+        "src": [
+          "il-llc-forms-fees",
+          "il-ilcs-50-10"
+        ]
+      },
+      {
+        "item": "Statement of Change of Registered Agent and/or Registered Office",
+        "amount": 25,
+        "src": [
+          "il-llc-forms-fees",
+          "il-ilcs-50-10"
+        ]
+      },
+      {
+        "item": "Reinstatement after administrative dissolution",
+        "amount": 200,
+        "note": "Plus $100 for each year or part of a year, starting with the second year of delinquency",
+        "src": [
+          "il-guide-c334",
+          "il-ilcs-50-10"
+        ]
+      },
+      {
+        "item": "Certificate of Good Standing",
+        "amount": 25,
+        "src": [
+          "il-llc-forms-fees",
+          "il-guide-c334"
+        ]
+      },
+      {
+        "item": "Statement of Termination (closing the LLC)",
+        "amount": 5,
+        "src": [
+          "il-llc-forms-fees",
+          "il-ilcs-50-10"
+        ]
+      },
+      {
+        "item": "Certificate of Designation (each series of a series LLC)",
+        "amount": 50,
+        "src": [
+          "il-llc-forms-fees",
+          "il-ilcs-50-10"
+        ]
+      },
+      {
+        "item": "Application to Adopt an Assumed Name (DBA)",
+        "amount": 150,
+        "note": "$150 in a year ending in 0 or 5, then $30 less each year, down to $30 in a year ending in 4 or 9. Renewal is $150.",
+        "src": [
+          "il-ilcs-50-10",
+          "il-guide-c334"
+        ]
+      }
+    ]
+  },
+  "changes": []
+}

@@ -45,7 +45,7 @@ const rows = [
   }),
   row('Ongoing state fees', (s) => ({ text: recurringSummary(s), src: recurringSrc(s) })),
   row('Annual filing due', (s) => {
-    const o = s.llc.recurring[0];
+    const o = recurringBreakdown(s).fixed[0];
     return o ? { text: dueSummary(o), src: o.src.slice(0, 1) } : { text: 'No annual report', src: s.llc.recurringNote?.src };
   }),
   row('Late penalty', (s) => {

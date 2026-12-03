@@ -1,0 +1,435 @@
+{
+  "slug": "pennsylvania",
+  "name": "Pennsylvania",
+  "abbr": "PA",
+  "status": "verified",
+  "lastVerified": "2026-12-03",
+  "sources": [
+    {
+      "id": "pa-dos-business",
+      "title": "Business (Bureau of Corporations and Charitable Organizations)",
+      "publisher": "Pennsylvania Department of State",
+      "url": "https://www.pa.gov/agencies/dos/programs/business",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "pa-dos-llc",
+      "title": "Pennsylvania Limited Liability Company",
+      "publisher": "Pennsylvania Department of State",
+      "url": "https://www.pa.gov/agencies/dos/programs/business/types-of-filings-and-registrations/pennsylvania-limited-liability-company",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "pa-dos-fees",
+      "title": "Fees and Payments (Bureau fee schedule)",
+      "publisher": "Pennsylvania Department of State",
+      "url": "https://www.pa.gov/agencies/dos/programs/business/fees-and-payments",
+      "accessed": "2026-12-03",
+      "kind": "fee-schedule"
+    },
+    {
+      "id": "pa-dos-annual-reports",
+      "title": "Annual Reports",
+      "publisher": "Pennsylvania Department of State",
+      "url": "https://www.pa.gov/agencies/dos/programs/business/types-of-filings-and-registrations/annual-reports",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "pa-dos-faq",
+      "title": "Frequently Asked Questions (business registration)",
+      "publisher": "Pennsylvania Department of State",
+      "url": "https://www.pa.gov/agencies/dos/resources/business-resources/frequently-asked-questions",
+      "accessed": "2026-12-03",
+      "kind": "faq"
+    },
+    {
+      "id": "pa-dos-guide",
+      "title": "A Guide to Business Registration in Pennsylvania",
+      "publisher": "Pennsylvania Department of State",
+      "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dos/programs/business/guides/Business-Guide.pdf",
+      "accessed": "2026-12-03",
+      "kind": "instructions"
+    },
+    {
+      "id": "pa-dos-forms",
+      "title": "Registration Forms and Documents",
+      "publisher": "Pennsylvania Department of State",
+      "url": "https://www.pa.gov/agencies/dos/resources/business-resources/forms-and-documents1",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "pa-dos-veteran",
+      "title": "Business fee exemption for veteran-owned and reservist-owned small businesses",
+      "publisher": "Pennsylvania Department of State",
+      "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dos/programs/business/Veterans-business-fee-exemption-final.pdf",
+      "accessed": "2026-12-03",
+      "kind": "instructions"
+    },
+    {
+      "id": "pa-stat-109",
+      "title": "15 Pa.C.S. § 109 (name of commercial registered office provider in lieu of registered address)",
+      "publisher": "Pennsylvania General Assembly",
+      "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=15&div=0&chapter=1&section=9&subsctn=0",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "pa-stat-146",
+      "title": "15 Pa.C.S. § 146 (annual report)",
+      "publisher": "Pennsylvania General Assembly",
+      "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=15&div=0&chapter=1&section=46&subsctn=0",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "pa-stat-153",
+      "title": "15 Pa.C.S. § 153 (fee schedule)",
+      "publisher": "Pennsylvania General Assembly",
+      "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=15&div=0&chapter=1&section=53&subsctn=0",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "pa-stat-381",
+      "title": "15 Pa.C.S. § 381 (grounds for administrative dissolution)",
+      "publisher": "Pennsylvania General Assembly",
+      "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=15&div=0&chapter=3&section=81&subsctn=0",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "pa-stat-382",
+      "title": "15 Pa.C.S. § 382 (administrative dissolution procedure and effect)",
+      "publisher": "Pennsylvania General Assembly",
+      "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=15&div=0&chapter=3&section=82&subsctn=0",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "pa-stat-8812",
+      "title": "15 Pa.C.S. § 8812 (definitions, including \"operating agreement\")",
+      "publisher": "Pennsylvania General Assembly",
+      "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=15&div=0&chapter=88&section=12&subsctn=0",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "pa-stat-8821",
+      "title": "15 Pa.C.S. § 8821 (formation of limited liability company and certificate of organization)",
+      "publisher": "Pennsylvania General Assembly",
+      "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=15&div=0&chapter=88&section=21&subsctn=0",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "pa-stat-8825",
+      "title": "15 Pa.C.S. § 8825 (registered office)",
+      "publisher": "Pennsylvania General Assembly",
+      "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=15&div=0&chapter=88&section=25&subsctn=0",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    }
+  ],
+  "agency": {
+    "name": "Pennsylvania Department of State, Bureau of Corporations and Charitable Organizations",
+    "url": "https://www.pa.gov/agencies/dos/programs/business",
+    "onlineFilingUrl": "https://file.dos.pa.gov/",
+    "businessSearchUrl": "https://file.dos.pa.gov/search/business",
+    "src": [
+      "pa-dos-business",
+      "pa-dos-guide"
+    ]
+  },
+  "llc": {
+    "statute": {
+      "citation": "Pennsylvania Uniform Limited Liability Company Act of 2016, 15 Pa.C.S. Chapter 88, with the general provisions of 15 Pa.C.S. Chapters 1 and 3",
+      "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=15&div=0&chapter=88&section=21&subsctn=0",
+      "src": [
+        "pa-stat-8821",
+        "pa-stat-8812"
+      ]
+    },
+    "formation": {
+      "document": "Certificate of Organization",
+      "formId": "DSCB:15-8821",
+      "methods": [
+        "online",
+        "mail",
+        "in-person"
+      ],
+      "fees": [
+        {
+          "method": "online",
+          "amount": 125,
+          "note": "Filed in Business Filing Services (file.dos.pa.gov) after a one-time account registration; pay by credit card",
+          "src": [
+            "pa-dos-fees",
+            "pa-dos-guide"
+          ]
+        },
+        {
+          "method": "mail",
+          "amount": 125,
+          "note": "Pay by check or money order made payable to the Pennsylvania Department of State",
+          "src": [
+            "pa-dos-fees",
+            "pa-dos-guide"
+          ]
+        },
+        {
+          "method": "in-person",
+          "amount": 125,
+          "note": "Delivered to the Bureau at 401 North Street, Room 206, Harrisburg",
+          "src": [
+            "pa-dos-fees",
+            "pa-dos-guide"
+          ]
+        }
+      ],
+      "processing": [],
+      "expedite": [
+        {
+          "label": "Same-day service",
+          "amount": 100,
+          "time": "Completed the same day if received before 10:00 a.m.",
+          "src": [
+            "pa-dos-fees",
+            "pa-stat-153"
+          ]
+        },
+        {
+          "label": "3-hour service",
+          "amount": 300,
+          "time": "Completed within 3 hours if received before 2:00 p.m.",
+          "src": [
+            "pa-dos-fees",
+            "pa-stat-153"
+          ]
+        },
+        {
+          "label": "1-hour service",
+          "amount": 1000,
+          "time": "Completed within 1 hour if received before 4:00 p.m.",
+          "src": [
+            "pa-dos-fees",
+            "pa-stat-153"
+          ]
+        }
+      ],
+      "notes": [
+        {
+          "text": "File the Certificate of Organization together with a Docketing Statement (DSCB:15-134A).",
+          "src": [
+            "pa-dos-llc",
+            "pa-dos-guide"
+          ]
+        },
+        {
+          "text": "The Department of State asks you to allow 15 business days for processing.",
+          "src": [
+            "pa-dos-faq"
+          ]
+        },
+        {
+          "text": "Expedited service is on top of the $125 fee and isn't accepted by mail. You can request it with an online filing in Business Filing Services or in person.",
+          "src": [
+            "pa-dos-fees",
+            "pa-dos-forms"
+          ]
+        },
+        {
+          "text": "A small business owned and controlled by veterans or reservists doesn't pay the $125 fee if a veteran or reservist signs the Certificate of Organization and attaches proof of status, such as a DD-214.",
+          "src": [
+            "pa-dos-veteran"
+          ]
+        },
+        {
+          "text": "LLCs that provide certain professional services (for example law, medicine, dentistry or public accounting) must form as a restricted professional company. Those companies also file a Certificate of Annual Registration with a fee of at least $500 by April 15 each year.",
+          "src": [
+            "pa-dos-llc",
+            "pa-dos-fees"
+          ]
+        }
+      ],
+      "src": [
+        "pa-dos-llc",
+        "pa-stat-8821",
+        "pa-dos-fees"
+      ]
+    },
+    "nameReservation": {
+      "available": true,
+      "fee": 70,
+      "duration": "120 days",
+      "src": [
+        "pa-dos-fees",
+        "pa-dos-guide",
+        "pa-stat-153"
+      ]
+    },
+    "registeredAgent": {
+      "physicalAddressRequired": true,
+      "whoMayServe": "Pennsylvania doesn't use registered agents. Instead, your LLC must keep a registered office in Pennsylvania: a street address (a P.O. box alone isn't accepted), or the name of a Commercial Registered Office Provider (CROP) you have a contract with. Legal papers can be served at the registered office on file.",
+      "canBeOwnAgent": true,
+      "ownAgentConditions": "if your LLC has a Pennsylvania street address it can list as its registered office",
+      "notes": [
+        {
+          "text": "Only providers on the Department of State's list can be named as a CROP. Naming a CROP without a contract for its services can bring civil and criminal penalties.",
+          "src": [
+            "pa-dos-guide",
+            "pa-stat-109"
+          ]
+        },
+        {
+          "text": "You can change the registered office by filing a change of registered office ($5) or by including the new address in your annual report.",
+          "src": [
+            "pa-dos-fees",
+            "pa-stat-8825"
+          ]
+        }
+      ],
+      "statute": "15 Pa.C.S. §§ 109, 8825",
+      "src": [
+        "pa-dos-faq",
+        "pa-dos-guide",
+        "pa-stat-8825"
+      ]
+    },
+    "recurring": [
+      {
+        "id": "annual-report",
+        "name": "Annual Report (DSCB:15-146)",
+        "agency": "Pennsylvania Department of State",
+        "frequency": "annual",
+        "fee": {
+          "amount": 7,
+          "basis": "flat"
+        },
+        "due": {
+          "type": "window",
+          "start": {
+            "month": 1,
+            "day": 1
+          },
+          "end": {
+            "month": 9,
+            "day": 30
+          }
+        },
+        "dueText": "File between January 1 and September 30 each year, starting the year after your LLC is formed. An LLC with a not-for-profit purpose pays $0.",
+        "firstDue": "Between January 1 and September 30 of the year after your LLC is formed. You don't file one in the year you form.",
+        "consequence": "Starting with annual reports due in 2027, an LLC that hasn't filed within six months after the due date can be administratively dissolved. The Department of State first sends a notice and gives you 60 days to file. A dissolved LLC can only wind up its affairs or apply for reinstatement, and its name becomes available to other businesses. There's no time limit on reinstatement.",
+        "howToFile": "Online in Business Filing Services: search for your LLC, choose File Annual Report (no PIN needed) and pay by credit card. Online reports are approved automatically and available within minutes; paper reports go into the regular processing queue. There's no expedited service for annual reports. The Department mails a reminder to your registered office at least two months before the deadline (if you use a CROP, the CROP gets it instead), but not receiving it doesn't excuse a late report.",
+        "filingUrl": "https://file.dos.pa.gov/",
+        "src": [
+          "pa-dos-annual-reports",
+          "pa-stat-146",
+          "pa-stat-381",
+          "pa-stat-382"
+        ]
+      }
+    ],
+    "privacy": {
+      "membersListedInFormation": false,
+      "details": "The Certificate of Organization only has to state the LLC's name and registered office, and each organizer must be listed and sign it. Members aren't listed. The annual report, though, must name at least one governor (a manager, or a member who takes part in managing the LLC), and the Department of State shows annual report information on its public business search.",
+      "src": [
+        "pa-stat-8821",
+        "pa-dos-guide",
+        "pa-dos-annual-reports"
+      ]
+    },
+    "publication": {
+      "required": false,
+      "details": "The Department of State says no advertising is required when you form a domestic LLC. (Pennsylvania corporations, by contrast, must advertise their incorporation in newspapers.)",
+      "src": [
+        "pa-dos-llc",
+        "pa-dos-guide"
+      ]
+    },
+    "operatingAgreement": {
+      "requiredByStatute": false,
+      "details": "Pennsylvania's LLC law defines the operating agreement as the agreement of all the members, including a sole member, whether oral, implied, in record form, or a combination.",
+      "src": [
+        "pa-stat-8812"
+      ]
+    },
+    "foreignRegistration": {
+      "document": "Foreign Registration Statement (DSCB:15-412)",
+      "fee": 250,
+      "note": "A registered foreign LLC also files the $7 annual report by September 30. If its registration is terminated for not filing, it can't reinstate; it has to register again with a new Foreign Registration Statement.",
+      "src": [
+        "pa-dos-fees",
+        "pa-dos-guide",
+        "pa-dos-annual-reports"
+      ]
+    },
+    "otherFees": [
+      {
+        "item": "Change of registered office",
+        "amount": 5,
+        "src": [
+          "pa-dos-fees",
+          "pa-stat-153"
+        ]
+      },
+      {
+        "item": "Reinstatement after administrative dissolution (online)",
+        "amount": 35,
+        "note": "Plus $15 for each annual report not previously paid",
+        "src": [
+          "pa-dos-fees",
+          "pa-stat-153"
+        ]
+      },
+      {
+        "item": "Reinstatement after administrative dissolution (paper)",
+        "amount": 40,
+        "note": "Plus $15 for each annual report not previously paid",
+        "src": [
+          "pa-dos-fees",
+          "pa-stat-153"
+        ]
+      },
+      {
+        "item": "Subsistence certificate (proof your LLC exists)",
+        "amount": 40,
+        "src": [
+          "pa-dos-fees",
+          "pa-dos-guide"
+        ]
+      },
+      {
+        "item": "Name availability search by written request",
+        "amount": 15,
+        "note": "Up to three names",
+        "src": [
+          "pa-dos-fees",
+          "pa-dos-guide"
+        ]
+      },
+      {
+        "item": "Certified copies",
+        "amount": 55,
+        "note": "Plus $3 per page",
+        "src": [
+          "pa-dos-fees"
+        ]
+      }
+    ]
+  },
+  "changes": [
+    {
+      "date": "2025-01-01",
+      "summary": "Act 122 of 2022 created a yearly annual report for most Pennsylvania entities, including LLCs, starting in 2025, and repealed the old decennial report. LLCs file between January 1 and September 30 for $7. Administrative dissolution for not filing applies starting with annual reports due in 2027.",
+      "src": [
+        "pa-dos-annual-reports",
+        "pa-stat-146",
+        "pa-stat-381"
+      ]
+    }
+  ]
+}

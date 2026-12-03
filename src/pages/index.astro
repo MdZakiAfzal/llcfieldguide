@@ -10,6 +10,7 @@ const states = (await getCollection('states', (s) => s.data.status === 'verified
   .map((e) => e.data)
   .sort((a, b) => a.name.localeCompare(b.name));
 const slugs = states.map((s) => s.slug);
+const guides = (await getCollection('guides', (g) => g.data.section === 'non-resident' && g.data.status === 'verified')).sort((a, b) => a.data.order - b.data.order);
 
 // Bar chart: cheapest to form first. Bars are scaled to the largest single fee shown.
 const byCost = [...states].sort((a, b) => formationFee(a) - formationFee(b) || yearlyStateCost(a) - yearlyStateCost(b));
@@ -53,8 +54,8 @@ const jsonLd = [
     <div class="cards">
       {
         states.map((s) => {
-          const o = s.llc.recurring[0];
           const rb = recurringBreakdown(s);
+          const o = rb.fixed[0];
           const biennialOnly = rb.fixed.length > 0 && rb.fixed.every((x) => x.frequency === 'biennial');
           return (
             <a class="card" href={`/llc/${s.slug}/`}>
@@ -111,6 +112,27 @@ const jsonLd = [
       <span>Fees due every two years shown per year</span>
     </p>
   </section>
+
+  {guides.length > 0 && (
+    <section class="section" aria-labelledby="nonres">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Founders outside the US</p>
+          <h2 id="nonres">Forming a US LLC from abroad</h2>
+        </div>
+        <a href="/non-resident/">All non-resident guides →</a>
+      </div>
+      <div class="cards">
+        {guides.map((g) => (
+          <a class="card" href={`/non-resident/${g.id}/`}>
+            <h3>{g.data.title.replace(/\s*\(\d{4}\)$/, '')}</h3>
+            <p class="muted" style="margin:8px 0 0;font-size:.92rem">{g.data.description}</p>
+            <span class="go">Read the guide →</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
 
   <section class="section" aria-labelledby="plan">
     <div class="section-head">

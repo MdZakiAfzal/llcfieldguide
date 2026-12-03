@@ -37,7 +37,8 @@ So one verified state = 3 pages, and the topic guides are written alongside the 
 - Per-state annual report pages (with .ics calendar reminders) and registered agent pages: 3 pages per verified state
 - Curated comparisons (WY/DE/NM, WY/DE, WY/NM, WY/NV), cheapest-states ranking, LLC cost calculator
 - Branded share images for every page; 404, robots.txt, security headers; launch checklist (`07-launch-checklist.md`)
-- In research: 4 launch guides (pillar, EIN without SSN, ITIN vs EIN, Form 5472) and 9 more states (NC, PA, OH, MI, IL, NJ, VA, WA, AZ)
+- Published after checking every quote against saved official files: the 4 launch guides (pillar, EIN without SSN, ITIN vs EIN, Form 5472) and 9 more states (NC, PA, OH, MI, IL, NJ, VA, WA, AZ). **18 states verified, 76 pages built.**
+- Live re-checks where sites allow it (GA, FL, NV, OH, IRS SS-4). Virginia, Illinois and Arizona block access from outside the US, so their figures rest on recent archived copies of the official pages (capture dates in each state's verification notes); re-check them from a US connection when possible.
 
 ## Phase 1: build the launch set (Mon Dec 7 → Fri Dec 11)
 

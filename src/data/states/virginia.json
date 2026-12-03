@@ -1,0 +1,442 @@
+{
+  "slug": "virginia",
+  "name": "Virginia",
+  "abbr": "VA",
+  "status": "verified",
+  "lastVerified": "2026-12-03",
+  "sources": [
+    {
+      "id": "va-scc-llc-forms-fees",
+      "title": "Forms and Fees: Virginia Limited Liability Companies",
+      "publisher": "Virginia State Corporation Commission",
+      "url": "https://www.scc.virginia.gov/businesses/forms-and-fees/virginia-limited-liability-companies/",
+      "accessed": "2026-12-03",
+      "kind": "fee-schedule"
+    },
+    {
+      "id": "va-scc-foreign-llc",
+      "title": "Forms and Fees: Foreign Limited Liability Companies",
+      "publisher": "Virginia State Corporation Commission",
+      "url": "https://www.scc.virginia.gov/businesses/forms-and-fees/foreign-limited-liability-companies/",
+      "accessed": "2026-12-03",
+      "kind": "fee-schedule"
+    },
+    {
+      "id": "va-scc-llc1011",
+      "title": "Articles of Organization of a Virginia Limited Liability Company (Form LLC1011, rev. 01/26)",
+      "publisher": "Virginia State Corporation Commission",
+      "url": "https://www.scc.virginia.gov/media/sccvirginiagov-home/business-home/forms-and-fees/virginia-limited-liability-companies/llc1011.docx",
+      "accessed": "2026-12-03",
+      "kind": "form"
+    },
+    {
+      "id": "va-scc-llc-faq",
+      "title": "Limited Liability Company FAQs",
+      "publisher": "Virginia State Corporation Commission",
+      "url": "https://www.scc.virginia.gov/businesses/business-faqs/llc-faqs/",
+      "accessed": "2026-12-03",
+      "kind": "faq"
+    },
+    {
+      "id": "va-scc-howto-form",
+      "title": "How-To Guide: Form a Virginia Limited Liability Company in the Clerk's Information System",
+      "publisher": "Virginia State Corporation Commission",
+      "url": "https://www.scc.virginia.gov/media/sccvirginiagov-home/business-home/business-faqs/llc-faqs/How-To-Guide-Form-a-Virginia-Limited-Liability-Company.pdf",
+      "accessed": "2026-12-03",
+      "kind": "instructions"
+    },
+    {
+      "id": "va-scc-cis-faq",
+      "title": "Clerk's Information System (CIS) FAQs",
+      "publisher": "Virginia State Corporation Commission",
+      "url": "https://www.scc.virginia.gov/businesses/business-faqs/cis-faq/",
+      "accessed": "2026-12-03",
+      "kind": "faq"
+    },
+    {
+      "id": "va-scc-general-faq",
+      "title": "General Business FAQs",
+      "publisher": "Virginia State Corporation Commission",
+      "url": "https://www.scc.virginia.gov/businesses/business-faqs/general-faqs/",
+      "accessed": "2026-12-03",
+      "kind": "faq"
+    },
+    {
+      "id": "va-scc-expedited",
+      "title": "Online Expedited Services",
+      "publisher": "Virginia State Corporation Commission",
+      "url": "https://www.scc.virginia.gov/businesses/about-the-clerks-office/expedited-services/",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "va-scc-business-home",
+      "title": "Business Home",
+      "publisher": "Virginia State Corporation Commission",
+      "url": "https://www.scc.virginia.gov/businesses/",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "va-scc-new-business",
+      "title": "Resources for New Businesses",
+      "publisher": "Virginia State Corporation Commission",
+      "url": "https://www.scc.virginia.gov/businesses/new-business-resources/resources-new-businesses/",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "va-scc-arf-faq",
+      "title": "Annual Registration Fees (Business FAQs)",
+      "publisher": "Virginia State Corporation Commission",
+      "url": "https://www.scc.virginia.gov/businesses/business-faqs/annual-registration-fees/",
+      "accessed": "2026-12-03",
+      "kind": "faq"
+    },
+    {
+      "id": "va-scc-maintaining",
+      "title": "Maintaining Your Business",
+      "publisher": "Virginia State Corporation Commission",
+      "url": "https://www.scc.virginia.gov/businesses/maintaining-your-business/",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "va-scc-ra-faq",
+      "title": "Registered Agent, Registered Office, & Principal Office FAQs",
+      "publisher": "Virginia State Corporation Commission",
+      "url": "https://www.scc.virginia.gov/businesses/business-faqs/registered-agents/",
+      "accessed": "2026-12-03",
+      "kind": "faq"
+    },
+    {
+      "id": "va-scc-certificates",
+      "title": "Certificates and Copies",
+      "publisher": "Virginia State Corporation Commission",
+      "url": "https://www.scc.virginia.gov/businesses/about-the-clerks-office/business-copies-and-certificate-documents/",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "va-code-ch12",
+      "title": "Code of Virginia, Title 13.1, Chapter 12 (Virginia Limited Liability Company Act)",
+      "publisher": "Virginia General Assembly (Virginia Law)",
+      "url": "https://law.lis.virginia.gov/vacode/title13.1/chapter12/",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "va-code-1005",
+      "title": "Code of Virginia § 13.1-1005 (fees)",
+      "publisher": "Virginia General Assembly (Virginia Law)",
+      "url": "https://law.lis.virginia.gov/vacode/title13.1/chapter12/section13.1-1005/",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "va-code-1011",
+      "title": "Code of Virginia § 13.1-1011 (articles of organization)",
+      "publisher": "Virginia General Assembly (Virginia Law)",
+      "url": "https://law.lis.virginia.gov/vacode/title13.1/chapter12/section13.1-1011/",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "va-code-1013",
+      "title": "Code of Virginia § 13.1-1013 (reserved name)",
+      "publisher": "Virginia General Assembly (Virginia Law)",
+      "url": "https://law.lis.virginia.gov/vacode/title13.1/chapter12/section13.1-1013/",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "va-code-1015",
+      "title": "Code of Virginia § 13.1-1015 (registered office and registered agent)",
+      "publisher": "Virginia General Assembly (Virginia Law)",
+      "url": "https://law.lis.virginia.gov/vacode/title13.1/chapter12/section13.1-1015/",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "va-code-1023",
+      "title": "Code of Virginia § 13.1-1023 (operating agreement)",
+      "publisher": "Virginia General Assembly (Virginia Law)",
+      "url": "https://law.lis.virginia.gov/vacode/title13.1/chapter12/section13.1-1023/",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "va-code-1050-2",
+      "title": "Code of Virginia § 13.1-1050.2 (automatic cancellation of limited liability company existence)",
+      "publisher": "Virginia General Assembly (Virginia Law)",
+      "url": "https://law.lis.virginia.gov/vacode/title13.1/chapter12/section13.1-1050.2/",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "va-code-1062",
+      "title": "Code of Virginia § 13.1-1062 (annual registration fees)",
+      "publisher": "Virginia General Assembly (Virginia Law)",
+      "url": "https://law.lis.virginia.gov/vacode/title13.1/chapter12/section13.1-1062/",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "va-code-1064",
+      "title": "Code of Virginia § 13.1-1064 (penalty for failure to timely pay annual registration fees)",
+      "publisher": "Virginia General Assembly (Virginia Law)",
+      "url": "https://law.lis.virginia.gov/vacode/title13.1/chapter12/section13.1-1064/",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    }
+  ],
+  "agency": {
+    "name": "Virginia State Corporation Commission, Office of the Clerk",
+    "url": "https://www.scc.virginia.gov/businesses/",
+    "onlineFilingUrl": "https://cis.scc.virginia.gov/",
+    "businessSearchUrl": "https://cis.scc.virginia.gov/",
+    "src": [
+      "va-scc-business-home",
+      "va-scc-cis-faq",
+      "va-scc-arf-faq"
+    ]
+  },
+  "llc": {
+    "statute": {
+      "citation": "Virginia Limited Liability Company Act, Va. Code Title 13.1, Chapter 12 (§ 13.1-1000 et seq.)",
+      "url": "https://law.lis.virginia.gov/vacode/title13.1/chapter12/",
+      "src": [
+        "va-code-ch12"
+      ]
+    },
+    "formation": {
+      "document": "Articles of Organization",
+      "formId": "LLC1011",
+      "formUrl": "https://www.scc.virginia.gov/media/sccvirginiagov-home/business-home/forms-and-fees/virginia-limited-liability-companies/llc1011.docx",
+      "methods": [
+        "online",
+        "mail",
+        "in-person"
+      ],
+      "fees": [
+        {
+          "method": "online",
+          "amount": 100,
+          "note": "Filed in the Clerk's Information System (CIS); pay by credit card, with no extra fee for paying online",
+          "src": [
+            "va-scc-llc-forms-fees",
+            "va-scc-general-faq"
+          ]
+        },
+        {
+          "method": "mail",
+          "amount": 100,
+          "note": "Pay by check or money order to the State Corporation Commission",
+          "src": [
+            "va-scc-llc1011",
+            "va-scc-general-faq"
+          ]
+        },
+        {
+          "method": "in-person",
+          "amount": 100,
+          "note": "Delivered to the Clerk's Office in Richmond; pay by credit card, check, money order or cash",
+          "src": [
+            "va-scc-llc1011",
+            "va-scc-general-faq"
+          ]
+        }
+      ],
+      "processing": [
+        {
+          "method": "online",
+          "time": "Usually approved right away: you get a receipt email and an acceptance email after checkout. If you attach your own articles, expect a delay of five business days while the SCC reviews them.",
+          "src": [
+            "va-scc-llc-faq",
+            "va-scc-howto-form"
+          ]
+        }
+      ],
+      "expedite": [],
+      "notes": [
+        {
+          "text": "The online form builds the Articles of Organization for you, and CIS checks for common errors so the filing skips Clerk's Office review. Names with restricted words, and any articles you attach, are reviewed by staff first.",
+          "src": [
+            "va-scc-llc-faq",
+            "va-scc-cis-faq"
+          ]
+        },
+        {
+          "text": "The SCC offers paid expedited review only for filings submitted online through CIS: a response by 4:00 p.m. the next business day for $50 or $100, or the same business day for $200. CIS shows the option on the payment page only when the filing qualifies. Paper filings can't be expedited.",
+          "src": [
+            "va-scc-expedited"
+          ]
+        },
+        {
+          "text": "The SCC doesn't issue business licenses. Most businesses formed in Virginia need a local business license from the city or county where they operate.",
+          "src": [
+            "va-scc-new-business"
+          ]
+        }
+      ],
+      "src": [
+        "va-scc-llc-forms-fees",
+        "va-scc-llc1011",
+        "va-code-1005"
+      ]
+    },
+    "nameReservation": {
+      "available": true,
+      "fee": 10,
+      "duration": "120 days, renewable for another 120 days by filing in the 45 days before it expires",
+      "src": [
+        "va-scc-llc-forms-fees",
+        "va-code-1013",
+        "va-code-1005"
+      ]
+    },
+    "registeredAgent": {
+      "physicalAddressRequired": true,
+      "whoMayServe": "Virginia limits who can serve. An individual agent must live in Virginia and be a member or manager of the LLC (or a member, manager, officer, director, general partner or trustee of an entity that is a member or manager of the LLC), or a member of the Virginia State Bar. A corporation, LLC or registered limited liability partnership authorized to do business in Virginia can also serve, but the LLC can't be its own agent. The registered office must be the agent's physical business address in Virginia. Virtual offices and mail drops aren't accepted, and a PO box is allowed only in a town with fewer than 2,000 people and no street address.",
+      "canBeOwnAgent": true,
+      "ownAgentConditions": "if you live in Virginia and are a member or manager of the LLC (or a member of the Virginia State Bar), with a Virginia business address for the registered office",
+      "notes": [
+        {
+          "text": "The SCC mails annual registration fee notices to the registered office, and the registered office address is public.",
+          "src": [
+            "va-scc-ra-faq",
+            "va-scc-general-faq"
+          ]
+        },
+        {
+          "text": "If your agent resigns, you have 31 days to appoint a new one. Otherwise the SCC sends a notice, and the LLC is automatically canceled if you don't fix it by the last day of the second month after that notice.",
+          "src": [
+            "va-scc-ra-faq",
+            "va-code-1050-2"
+          ]
+        }
+      ],
+      "statute": "Va. Code § 13.1-1015",
+      "src": [
+        "va-code-1015",
+        "va-scc-ra-faq",
+        "va-scc-llc1011"
+      ]
+    },
+    "recurring": [
+      {
+        "id": "annual-registration-fee",
+        "name": "Annual Registration Fee",
+        "agency": "Virginia State Corporation Commission",
+        "frequency": "annual",
+        "fee": {
+          "amount": 50,
+          "basis": "flat"
+        },
+        "due": {
+          "type": "anniversary-month",
+          "day": "last"
+        },
+        "dueText": "Due every year by the last day of the month your LLC was formed. For example, an LLC formed in July pays by July 31. The SCC mails an assessment notice to your registered agent about two months before the due date, and you can't pay until the fee has been assessed.",
+        "firstDue": "By the last day of your formation month in the year after you form. For example, an LLC formed in March 2026 first pays by March 31, 2027.",
+        "late": "$25 penalty if the SCC hasn't received your payment by the due date, even if the due date falls on a weekend or holiday.",
+        "consequence": "If the fee still isn't paid by the last day of the third month after the due date, the LLC's existence is automatically canceled. You can reinstate within five years for $100 plus the unpaid fees.",
+        "howToFile": "Pay online in the Clerk's Information System by credit card, with no processing fee, or pay by mail or in person. Online you must pay the full amount, including any penalty. This fee is the only yearly SCC requirement listed for LLCs; the annual report requirement applies to corporations.",
+        "filingUrl": "https://cis.scc.virginia.gov/",
+        "src": [
+          "va-scc-arf-faq",
+          "va-scc-maintaining",
+          "va-code-1062",
+          "va-code-1064",
+          "va-code-1050-2",
+          "va-scc-llc-forms-fees"
+        ]
+      }
+    ],
+    "privacy": {
+      "membersListedInFormation": false,
+      "details": "The Articles of Organization give the LLC's name, principal office address, registered agent and registered office, and the organizers sign them. They don't list members or managers, and the SCC says it doesn't keep a record of them. If you serve as your own registered agent, your name and that Virginia address are public.",
+      "src": [
+        "va-scc-llc1011",
+        "va-code-1011",
+        "va-scc-llc-faq",
+        "va-scc-ra-faq"
+      ]
+    },
+    "publication": {
+      "required": false,
+      "details": "Virginia law doesn't require new LLCs to publish a notice in a newspaper.",
+      "src": [
+        "va-code-1011",
+        "va-code-ch12"
+      ]
+    },
+    "operatingAgreement": {
+      "requiredByStatute": false,
+      "details": "Under Virginia's LLC Act, an operating agreement doesn't have to be in writing unless the articles of organization or a written operating agreement say so. Don't file it with the SCC; the SCC asks you not to attach operating agreements to your Articles.",
+      "src": [
+        "va-code-1023",
+        "va-scc-llc-faq"
+      ]
+    },
+    "foreignRegistration": {
+      "document": "Application for a Certificate of Registration to Transact Business in Virginia (Form LLC1052)",
+      "fee": 100,
+      "src": [
+        "va-scc-foreign-llc",
+        "va-code-1005"
+      ]
+    },
+    "otherFees": [
+      {
+        "item": "Articles of Amendment (including a name change)",
+        "amount": 25,
+        "src": [
+          "va-scc-llc-forms-fees",
+          "va-code-1005"
+        ]
+      },
+      {
+        "item": "Articles of Cancellation",
+        "amount": 25,
+        "src": [
+          "va-scc-llc-forms-fees",
+          "va-code-1005"
+        ]
+      },
+      {
+        "item": "Reinstatement",
+        "amount": 100,
+        "note": "Plus the unpaid annual registration fees and penalties",
+        "src": [
+          "va-scc-llc-forms-fees",
+          "va-scc-maintaining"
+        ]
+      },
+      {
+        "item": "Change of registered agent or registered office",
+        "amount": 0,
+        "src": [
+          "va-scc-llc-forms-fees"
+        ]
+      },
+      {
+        "item": "Certificate of Fact of Existence",
+        "amount": 6,
+        "note": "Instant download from CIS. The SCC issues good standing certificates only to corporations.",
+        "src": [
+          "va-scc-certificates"
+        ]
+      },
+      {
+        "item": "Certified copy of a filed document",
+        "amount": 6,
+        "note": "Per request online, with no per-page charge",
+        "src": [
+          "va-scc-certificates"
+        ]
+      }
+    ]
+  },
+  "changes": []
+}

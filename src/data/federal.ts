@@ -10,7 +10,7 @@ export const FEDERAL_SOURCES = {
     title: 'Get an employer identification number',
     publisher: 'Internal Revenue Service',
     url: 'https://www.irs.gov/businesses/small-businesses-self-employed/get-an-employer-identification-number',
-    accessed: '2026-12-02',
+    accessed: '2026-12-03',
     kind: 'agency-page',
   },
   irsSs4: {
@@ -18,7 +18,15 @@ export const FEDERAL_SOURCES = {
     title: 'Instructions for Form SS-4 (Rev. December 2025)',
     publisher: 'Internal Revenue Service',
     url: 'https://www.irs.gov/instructions/iss4',
-    accessed: '2026-12-02',
+    accessed: '2026-12-03',
+    kind: 'instructions',
+  },
+  irsIrmEin: {
+    id: 'irs-irm-ein',
+    title: 'Internal Revenue Manual 21.7.13, Assigning Employer Identification Numbers (EINs)',
+    publisher: 'Internal Revenue Service',
+    url: 'https://www.irs.gov/irm/part21/irm_21-007-013r',
+    accessed: '2026-12-03',
     kind: 'instructions',
   },
 } satisfies Record<string, Source>;

@@ -27,7 +27,7 @@ const rec = llc.recurring;
 const cite = citer(s.sources);
 const year = s.lastVerified.slice(0, 4);
 const stale = isStale(s.lastVerified);
-const hasReport = rec.length > 0;
+const hasReport = rec.some((o) => o.fee.basis !== 'conditional');
 const names = rec.map((o) => o.name);
 const reinstatement = llc.otherFees.filter((x) => /reinstat/i.test(x.item));
 
@@ -41,7 +41,7 @@ const description = hasReport
 
 // Data for the calendar reminder (only rules with a computable date).
 const reminders = rec
-  .filter((o) => o.due.type !== 'other')
+  .filter((o) => o.due.type !== 'other' && o.frequency !== 'quarterly')
   .map((o) => ({ name: o.name, agency: o.agency, frequency: o.frequency, due: o.due, conditional: o.fee.basis === 'conditional' }));
 const needsFormationMonth = reminders.some((r) => r.due.type === 'anniversary-month');
 
@@ -71,7 +71,8 @@ const jsonLd = [
       <Disclosure />
       <div class="box takeaways">
         <strong>Short answer</strong>
-        {hasReport ? (
+        {!hasReport && llc.recurringNote && <p style="margin:8px 0 0">{llc.recurringNote.text}<Cite refs={cite(llc.recurringNote.src)} /></p>}
+        {rec.length > 0 ? (
           <ul>
             {rec.map((o) => (
               <li>
@@ -79,15 +80,13 @@ const jsonLd = [
                 {o.fee.basis === 'conditional'
                   ? `${o.fee.amount ? `from ${usd(o.fee.amount)}` : 'amount varies'}, only if ${o.fee.appliesIf}`
                   : o.fee.amount === 0
-                    ? `no fee, but you still file it ${o.frequency === 'biennial' ? 'every two years' : 'every year'}`
+                    ? `no fee, but you still file it ${o.frequency === 'biennial' ? 'every two years' : o.frequency === 'quarterly' ? 'every quarter' : 'every year'}`
                     : `${feeLabel(o)} ${freqText(o)}`}
                 . Due: {dueSummary(o)}.<Cite refs={cite(o.src)} />
               </li>
             ))}
           </ul>
-        ) : (
-          <p>{llc.recurringNote?.text}{llc.recurringNote && <Cite refs={cite(llc.recurringNote.src)} />}</p>
-        )}
+        ) : null}
       </div>
 
       {rec.map((o) => (
@@ -95,7 +94,7 @@ const jsonLd = [
           <h2 id={o.id}>{o.name}</h2>
           <dl class="facts">
             <div><dt>Fee</dt><dd>{feeLabel(o)}<Cite refs={cite(o.src)} /></dd></div>
-            <div><dt>How often</dt><dd>{o.frequency === 'biennial' ? 'Every two years' : 'Every year'}{o.fee.basis === 'conditional' && ', if it applies'}</dd></div>
+            <div><dt>How often</dt><dd>{o.frequency === 'biennial' ? 'Every two years' : o.frequency === 'quarterly' ? 'Every quarter' : 'Every year'}{o.fee.basis === 'conditional' && ', if it applies'}</dd></div>
             <div><dt>Due</dt><dd>{dueSummary(o)}</dd></div>
             <div><dt>Filed with</dt><dd>{o.agency}</dd></div>
           </dl>

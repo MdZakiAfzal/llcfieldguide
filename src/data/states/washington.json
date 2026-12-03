@@ -1,0 +1,502 @@
+{
+  "slug": "washington",
+  "name": "Washington",
+  "abbr": "WA",
+  "status": "verified",
+  "lastVerified": "2026-12-03",
+  "sources": [
+    {
+      "id": "wa-sos-corps-home",
+      "title": "Corporations & Charities",
+      "publisher": "Washington Secretary of State",
+      "url": "https://www.sos.wa.gov/corporations-charities",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "wa-sos-fees",
+      "title": "Fee Schedules & Priority Services",
+      "publisher": "Washington Secretary of State",
+      "url": "https://www.sos.wa.gov/corporations-charities/frequently-asked-questions-faqs/fee-schedules-priority-services",
+      "accessed": "2026-12-03",
+      "kind": "fee-schedule"
+    },
+    {
+      "id": "wa-sos-llc-page",
+      "title": "Limited Liability Company (LLC) & Professional LLC (PLLC) Filing Resource Page",
+      "publisher": "Washington Secretary of State",
+      "url": "https://www.sos.wa.gov/corporations-charities/business-entities/limited-liability-company-llc-professional-llc-pllc-filing-resource-page",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "wa-sos-start-llc-online",
+      "title": "Certificate of Formation with Initial Report of a Limited Liability Company: Online Instructions",
+      "publisher": "Washington Secretary of State",
+      "url": "https://www.sos.wa.gov/corporations-charities/business-entities/online-filing-instructions/start-domestic-wa-limited-liability-company-llc-online",
+      "accessed": "2026-12-03",
+      "kind": "instructions"
+    },
+    {
+      "id": "wa-sos-cof-form",
+      "title": "Certificate of Formation – Limited Liability Company (form and instructions, revised 6.2025)",
+      "publisher": "Washington Secretary of State",
+      "url": "https://www.sos.wa.gov/sites/default/files/2025-12/6.2025%20-%20Certificate%20of%20Formation%20-%20LLC%20%28Fillable%20Form%29.pdf",
+      "accessed": "2026-12-03",
+      "kind": "form"
+    },
+    {
+      "id": "wa-sos-initial-report",
+      "title": "Initial Report (Multiple Entity Types): Online Instructions",
+      "publisher": "Washington Secretary of State",
+      "url": "https://www.sos.wa.gov/corporations-charities/business-entities/online-filing-instructions/submit-initial-report-multiple-entity-types-online",
+      "accessed": "2026-12-03",
+      "kind": "instructions"
+    },
+    {
+      "id": "wa-sos-annual-reports",
+      "title": "Annual Report Requirement: Annual Reports with the Secretary of State",
+      "publisher": "Washington Secretary of State",
+      "url": "https://www.sos.wa.gov/corporations-charities/business-entities/maintain-business-compliance/annual-reports",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "wa-sos-ccfs-faq",
+      "title": "Online Filing System Tools & Resources",
+      "publisher": "Washington Secretary of State",
+      "url": "https://www.sos.wa.gov/corporations-charities/frequently-asked-questions-faqs/online-filing-system-tools-resources",
+      "accessed": "2026-12-03",
+      "kind": "faq"
+    },
+    {
+      "id": "wa-sos-steps-after",
+      "title": "Steps after Registration with the Secretary of State",
+      "publisher": "Washington Secretary of State",
+      "url": "https://www.sos.wa.gov/corporations-charities/business-entities/start-or-register-business/steps-after-registration-secretary-state",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "wa-sos-registered-agents",
+      "title": "Registered Agent Requirement: Maintaining a Registered Agent",
+      "publisher": "Washington Secretary of State",
+      "url": "https://www.sos.wa.gov/corporations-charities/business-entities/maintain-business-compliance/registered-agents",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "wa-sos-governors-faq",
+      "title": "Governors, Officers, Directors, Members, & Managers (FAQ)",
+      "publisher": "Washington Secretary of State",
+      "url": "https://www.sos.wa.gov/corporations-charities/frequently-asked-questions-faqs/governors-officers-directors-members-managers",
+      "accessed": "2026-12-03",
+      "kind": "faq"
+    },
+    {
+      "id": "wa-dor-business-license",
+      "title": "Apply for a business license",
+      "publisher": "Washington State Department of Revenue",
+      "url": "https://dor.wa.gov/open-business/apply-business-license",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "wa-wac-434-112-075",
+      "title": "WAC 434-112-075 (online services)",
+      "publisher": "Washington State Legislature",
+      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=434-112-075",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "wa-wac-434-112-080",
+      "title": "WAC 434-112-080 (same-day and expedited service; special fees)",
+      "publisher": "Washington State Legislature",
+      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=434-112-080",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "wa-wac-434-112-085",
+      "title": "WAC 434-112-085 (fees and penalties)",
+      "publisher": "Washington State Legislature",
+      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=434-112-085",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "wa-rcw-25-15-904",
+      "title": "RCW 25.15.904 (short title: Washington limited liability company act)",
+      "publisher": "Washington State Legislature",
+      "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=25.15.904",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "wa-rcw-25-15-006",
+      "title": "RCW 25.15.006 (definitions, including limited liability company agreement)",
+      "publisher": "Washington State Legislature",
+      "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=25.15.006",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "wa-rcw-25-15-071",
+      "title": "RCW 25.15.071 (formation; certificate of formation)",
+      "publisher": "Washington State Legislature",
+      "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=25.15.071",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "wa-rcw-23-95-255",
+      "title": "RCW 23.95.255 (initial or annual report for secretary of state)",
+      "publisher": "Washington State Legislature",
+      "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=23.95.255",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "wa-rcw-23-95-310",
+      "title": "RCW 23.95.310 (reservation of name)",
+      "publisher": "Washington State Legislature",
+      "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=23.95.310",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "wa-rcw-23-95-415",
+      "title": "RCW 23.95.415 (designation of registered agent)",
+      "publisher": "Washington State Legislature",
+      "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=23.95.415",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "wa-rcw-23-95-605",
+      "title": "RCW 23.95.605 (administrative dissolution; grounds)",
+      "publisher": "Washington State Legislature",
+      "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=23.95.605",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "wa-rcw-23-95-610",
+      "title": "RCW 23.95.610 (administrative dissolution; procedure and effect)",
+      "publisher": "Washington State Legislature",
+      "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=23.95.610",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "wa-rcw-23-95-615",
+      "title": "RCW 23.95.615 (reinstatement)",
+      "publisher": "Washington State Legislature",
+      "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=23.95.615",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    }
+  ],
+  "agency": {
+    "name": "Washington Secretary of State, Corporations and Charities Division",
+    "url": "https://www.sos.wa.gov/corporations-charities",
+    "onlineFilingUrl": "https://ccfs.sos.wa.gov/",
+    "businessSearchUrl": "https://ccfs.sos.wa.gov/",
+    "src": [
+      "wa-sos-corps-home",
+      "wa-sos-ccfs-faq"
+    ]
+  },
+  "llc": {
+    "statute": {
+      "citation": "Washington Limited Liability Company Act, chapter 25.15 RCW, with chapter 23.95 RCW for filings, names, registered agents and annual reports",
+      "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=25.15",
+      "src": [
+        "wa-rcw-25-15-904",
+        "wa-rcw-25-15-071"
+      ]
+    },
+    "formation": {
+      "document": "Certificate of Formation",
+      "formUrl": "https://www.sos.wa.gov/sites/default/files/2025-12/6.2025%20-%20Certificate%20of%20Formation%20-%20LLC%20%28Fillable%20Form%29.pdf",
+      "methods": [
+        "online",
+        "mail",
+        "in-person"
+      ],
+      "fees": [
+        {
+          "method": "online",
+          "amount": 200,
+          "note": "$180 filing fee plus a $20 online processing fee, filed in the Corporations and Charities Filing System (CCFS)",
+          "src": [
+            "wa-sos-start-llc-online",
+            "wa-wac-434-112-075",
+            "wa-wac-434-112-085"
+          ]
+        },
+        {
+          "method": "mail",
+          "amount": 180,
+          "note": "Pay by check or money order payable to \"Secretary of State\"",
+          "src": [
+            "wa-sos-cof-form",
+            "wa-sos-llc-page"
+          ]
+        },
+        {
+          "method": "in-person",
+          "amount": 180,
+          "note": "The Secretary of State accepts cash, checks, money orders, Visa, MasterCard and American Express",
+          "src": [
+            "wa-sos-llc-page",
+            "wa-sos-fees"
+          ]
+        }
+      ],
+      "processing": [
+        {
+          "method": "online",
+          "time": "Typically finalized within five business days",
+          "src": [
+            "wa-sos-ccfs-faq"
+          ]
+        },
+        {
+          "method": "mail",
+          "time": "Processed within 15 business days",
+          "src": [
+            "wa-wac-434-112-080"
+          ]
+        }
+      ],
+      "expedite": [
+        {
+          "label": "Expedited service",
+          "amount": 100,
+          "time": "Generally processed within three working days. Add it at checkout online, or write \"EXPEDITE\" on the envelope when you mail the form.",
+          "src": [
+            "wa-sos-start-llc-online",
+            "wa-sos-fees",
+            "wa-wac-434-112-080"
+          ]
+        }
+      ],
+      "notes": [
+        {
+          "text": "Washington's online form is a Certificate of Formation with Initial Report. The initial report lists your principal office and the LLC's governors. Filing it with the certificate costs nothing extra. If you defer it, you must file it within 120 days for $10, and online filing adds the $20 processing fee.",
+          "src": [
+            "wa-sos-start-llc-online",
+            "wa-sos-cof-form",
+            "wa-sos-initial-report",
+            "wa-wac-434-112-085"
+          ]
+        },
+        {
+          "text": "Forming the LLC doesn't give you a state business license. The Secretary of State tells new LLCs to wait one business day after formation and then file a Business License Application with the Department of Revenue. The Department requires one if, for example, you'll hire employees within 90 days, collect sales tax, do business under another name, need an endorsement, or have gross income of $12,000 or more a year. The application fee varies.",
+          "src": [
+            "wa-sos-steps-after",
+            "wa-dor-business-license"
+          ]
+        },
+        {
+          "text": "The fee schedule and WAC 434-112-080 list a $150 same-day service for filings at the front counter. The Secretary of State's LLC page says that fee isn't being charged yet: same-day front-counter filings are charged the $100 expedite fee and processed that day if received before 3:30 p.m.",
+          "src": [
+            "wa-sos-llc-page",
+            "wa-sos-fees",
+            "wa-wac-434-112-080"
+          ]
+        },
+        {
+          "text": "You must give an email address for both the registered agent and the principal office.",
+          "src": [
+            "wa-sos-start-llc-online",
+            "wa-sos-cof-form"
+          ]
+        }
+      ],
+      "src": [
+        "wa-sos-cof-form",
+        "wa-sos-llc-page",
+        "wa-wac-434-112-085"
+      ]
+    },
+    "nameReservation": {
+      "available": true,
+      "fee": 30,
+      "duration": "180 days; it can't be renewed, and you file it by mail or in person, not online",
+      "src": [
+        "wa-sos-llc-page",
+        "wa-rcw-23-95-310",
+        "wa-wac-434-112-085"
+      ]
+    },
+    "registeredAgent": {
+      "physicalAddressRequired": true,
+      "whoMayServe": "Any person or business that consents to accept legal papers for the LLC can be its registered agent. The agent needs a physical street address in Washington (no PO boxes or private mailboxes) and an email address, and must sign a consent to serve. You can name a commercial registered agent from the Secretary of State's public list, or a noncommercial agent such as yourself.",
+      "canBeOwnAgent": true,
+      "ownAgentConditions": "if you have a physical street address in Washington and sign the consent to serve",
+      "notes": [
+        {
+          "text": "If you don't have a physical address in Washington, the Secretary of State suggests hiring a commercial registered agent.",
+          "src": [
+            "wa-sos-registered-agents"
+          ]
+        }
+      ],
+      "statute": "RCW 25.15.021 and RCW 23.95.405–.415",
+      "src": [
+        "wa-sos-registered-agents",
+        "wa-rcw-23-95-415",
+        "wa-sos-cof-form"
+      ]
+    },
+    "recurring": [
+      {
+        "id": "annual-report",
+        "name": "Annual Report",
+        "agency": "Washington Secretary of State",
+        "frequency": "annual",
+        "fee": {
+          "amount": 70,
+          "basis": "flat"
+        },
+        "due": {
+          "type": "anniversary-month",
+          "day": "last"
+        },
+        "dueText": "Due every year by the last day of the month your LLC was formed, which the Secretary of State calls its expiration date. You can file up to 180 days early, and filing early doesn't change next year's due date.",
+        "late": "$25 delinquency fee, so a late report costs $95.",
+        "consequence": "Missing the due date puts the LLC in delinquent status. If the report is more than 120 days late, the Secretary of State can start administrative dissolution, and the LLC then has 60 days after the notice to fix it. A dissolved LLC can reinstate within five years by paying a $140 penalty plus the annual report fee for each year it missed.",
+        "howToFile": "File online in CCFS, where the $20 online processing fee doesn't apply to annual reports, or on paper by mail or in person. The Secretary of State sends a reminder by mail and email 60 days before the due date, but not getting one doesn't excuse a late report.",
+        "filingUrl": "https://ccfs.sos.wa.gov/",
+        "src": [
+          "wa-sos-annual-reports",
+          "wa-sos-llc-page",
+          "wa-sos-fees",
+          "wa-wac-434-112-085",
+          "wa-wac-434-112-075",
+          "wa-rcw-23-95-605",
+          "wa-rcw-23-95-610"
+        ]
+      }
+    ],
+    "privacy": {
+      "membersListedInFormation": true,
+      "details": "The Certificate of Formation names the registered agent, the principal office and each person forming the LLC, with their addresses. The initial report, filed with it or within 120 days, lists the LLC's governors. For an LLC, members count as governors, and so do managers. Each annual report lists the governors again, and everything you file is public record.",
+      "src": [
+        "wa-rcw-25-15-071",
+        "wa-sos-cof-form",
+        "wa-sos-governors-faq",
+        "wa-rcw-23-95-255"
+      ]
+    },
+    "publication": {
+      "required": false,
+      "details": "Washington law doesn't require new LLCs to publish a notice in a newspaper.",
+      "src": [
+        "wa-rcw-25-15-071"
+      ]
+    },
+    "operatingAgreement": {
+      "requiredByStatute": false,
+      "details": "Washington's LLC Act defines the LLC agreement as one that can be oral, implied, in a record, or a combination of these. The Secretary of State's LLC page says LLCs must also create an operating agreement, but the office doesn't record it, so don't file it.",
+      "src": [
+        "wa-rcw-25-15-006",
+        "wa-sos-llc-page"
+      ]
+    },
+    "foreignRegistration": {
+      "document": "Foreign Registration Statement",
+      "fee": 180,
+      "note": "Plus any applicable back fees. Online filing adds the $20 processing fee.",
+      "src": [
+        "wa-sos-llc-page",
+        "wa-wac-434-112-085",
+        "wa-wac-434-112-075"
+      ]
+    },
+    "otherFees": [
+      {
+        "item": "Online processing fee",
+        "amount": 20,
+        "note": "Added to most online filings. It doesn't apply to annual reports, registered agent changes or certificates.",
+        "src": [
+          "wa-wac-434-112-075",
+          "wa-sos-ccfs-faq"
+        ]
+      },
+      {
+        "item": "Initial report filed later (deferred)",
+        "amount": 10,
+        "note": "Free if filed with the Certificate of Formation; otherwise due within 120 days of formation",
+        "src": [
+          "wa-wac-434-112-085",
+          "wa-sos-initial-report",
+          "wa-rcw-23-95-255"
+        ]
+      },
+      {
+        "item": "Amended Certificate of Formation",
+        "amount": 30,
+        "src": [
+          "wa-sos-llc-page",
+          "wa-wac-434-112-085"
+        ]
+      },
+      {
+        "item": "Amended Annual Report",
+        "amount": 10,
+        "note": "Updates your record between annual reports; it doesn't replace the annual report",
+        "src": [
+          "wa-sos-llc-page",
+          "wa-wac-434-112-085"
+        ]
+      },
+      {
+        "item": "Certificate of existence (good standing)",
+        "amount": 20,
+        "src": [
+          "wa-sos-fees",
+          "wa-wac-434-112-085"
+        ]
+      },
+      {
+        "item": "Change of registered agent",
+        "amount": 0,
+        "src": [
+          "wa-sos-fees",
+          "wa-wac-434-112-085"
+        ]
+      },
+      {
+        "item": "Certificate of Dissolution",
+        "amount": 0,
+        "src": [
+          "wa-sos-fees",
+          "wa-wac-434-112-085"
+        ]
+      },
+      {
+        "item": "Reinstatement after administrative dissolution",
+        "amount": 140,
+        "note": "Plus all missed annual report fees; available for five years after dissolution",
+        "src": [
+          "wa-sos-llc-page",
+          "wa-wac-434-112-085",
+          "wa-rcw-23-95-615"
+        ]
+      }
+    ]
+  },
+  "changes": [
+    {
+      "date": "2025-08-13",
+      "summary": "Online filers can add expedited processing in the CCFS cart for $100 per item, typically finalized within three business days. The $20 online processing fee still applies on top.",
+      "src": [
+        "wa-sos-ccfs-faq"
+      ]
+    }
+  ]
+}

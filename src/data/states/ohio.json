@@ -1,0 +1,422 @@
+{
+  "slug": "ohio",
+  "name": "Ohio",
+  "abbr": "OH",
+  "status": "verified",
+  "lastVerified": "2026-12-03",
+  "sources": [
+    {
+      "id": "oh-sos-businesses",
+      "title": "Business Services",
+      "publisher": "Ohio Secretary of State",
+      "url": "https://www.ohiosos.gov/businesses/",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "oh-sos-fees",
+      "title": "Filing Forms & Fee Schedule",
+      "publisher": "Ohio Secretary of State",
+      "url": "https://www.ohiosos.gov/business/business-filing-forms",
+      "accessed": "2026-12-03",
+      "kind": "fee-schedule"
+    },
+    {
+      "id": "oh-form-610",
+      "title": "Articles of Organization for a Domestic Limited Liability Company (Form 610) and instructions",
+      "publisher": "Ohio Secretary of State",
+      "url": "https://www.ohiosos.gov/globalassets/business/forms/610.pdf",
+      "accessed": "2026-12-03",
+      "kind": "form"
+    },
+    {
+      "id": "oh-form-534b",
+      "title": "Name Reservation / Transfer / Cancellation (Form 534B)",
+      "publisher": "Ohio Secretary of State",
+      "url": "https://www.ohiosos.gov/globalassets/business/forms/534b.pdf",
+      "accessed": "2026-12-03",
+      "kind": "form"
+    },
+    {
+      "id": "oh-form-617",
+      "title": "Registration of a Foreign Limited Liability Company (Form 617)",
+      "publisher": "Ohio Secretary of State",
+      "url": "https://www.ohiosos.gov/globalassets/business/forms/617.pdf",
+      "accessed": "2026-12-03",
+      "kind": "form"
+    },
+    {
+      "id": "oh-sos-faq",
+      "title": "Frequently Asked Questions (business filings)",
+      "publisher": "Ohio Secretary of State",
+      "url": "https://www.ohiosos.gov/businesses/information-on-starting-and-maintaining-a-business/frequently-asked-questions/",
+      "accessed": "2026-12-03",
+      "kind": "faq"
+    },
+    {
+      "id": "oh-sos-reinstatement",
+      "title": "Reinstatement Limitations",
+      "publisher": "Ohio Secretary of State",
+      "url": "https://www.ohiosos.gov/businesses/reinstatement-limitations/",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "oh-sos-sb98",
+      "title": "Senate Bill 98 Summary",
+      "publisher": "Ohio Secretary of State",
+      "url": "https://www.ohiosos.gov/globalassets/business/sb-98-summary.pdf",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "oh-orc-1706",
+      "title": "Ohio Revised Code Chapter 1706 (Ohio Revised Limited Liability Company Act)",
+      "publisher": "Ohio Legislative Service Commission (codes.ohio.gov)",
+      "url": "https://codes.ohio.gov/ohio-revised-code/chapter-1706",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "oh-orc-1706-09",
+      "title": "Ohio Revised Code § 1706.09 (legal agents of limited liability companies)",
+      "publisher": "Ohio Legislative Service Commission (codes.ohio.gov)",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-1706.09",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "oh-orc-111-16",
+      "title": "Ohio Revised Code § 111.16 (Secretary of State filing fees)",
+      "publisher": "Ohio Legislative Service Commission (codes.ohio.gov)",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-111.16",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "oh-tax-cat",
+      "title": "Commercial Activity Tax (CAT)",
+      "publisher": "Ohio Department of Taxation",
+      "url": "https://tax.ohio.gov/business/commercial-activity-tax",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "oh-tax-due-dates",
+      "title": "Tax Due Dates",
+      "publisher": "Ohio Department of Taxation",
+      "url": "https://tax.ohio.gov/help-center/resources/duedates",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "oh-orc-5751-01",
+      "title": "Ohio Revised Code § 5751.01 (commercial activity tax definitions, including \"exclusion amount\")",
+      "publisher": "Ohio Legislative Service Commission (codes.ohio.gov)",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-5751.01",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "oh-orc-5751-03",
+      "title": "Ohio Revised Code § 5751.03 (commercial activity tax rate and computation)",
+      "publisher": "Ohio Legislative Service Commission (codes.ohio.gov)",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-5751.03",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    }
+  ],
+  "agency": {
+    "name": "Ohio Secretary of State, Business Services Division",
+    "url": "https://www.ohiosos.gov/businesses/",
+    "onlineFilingUrl": "https://www.ohiobusinesscentral.gov/",
+    "businessSearchUrl": "https://businesssearch.ohiosos.gov/",
+    "src": [
+      "oh-sos-businesses",
+      "oh-sos-fees"
+    ]
+  },
+  "llc": {
+    "statute": {
+      "citation": "Ohio Revised Limited Liability Company Act, Ohio Rev. Code Chapter 1706",
+      "url": "https://codes.ohio.gov/ohio-revised-code/chapter-1706",
+      "src": [
+        "oh-orc-1706"
+      ]
+    },
+    "formation": {
+      "document": "Articles of Organization",
+      "formId": "Form 610",
+      "formUrl": "https://www.ohiosos.gov/globalassets/business/forms/610.pdf",
+      "methods": [
+        "online",
+        "mail"
+      ],
+      "fees": [
+        {
+          "method": "online",
+          "amount": 99,
+          "note": "Filed through Ohio Business Central",
+          "src": [
+            "oh-sos-fees",
+            "oh-orc-111-16"
+          ]
+        },
+        {
+          "method": "mail",
+          "amount": 99,
+          "note": "Pay by check or money order made payable to Ohio Secretary of State",
+          "src": [
+            "oh-form-610",
+            "oh-sos-fees",
+            "oh-orc-111-16"
+          ]
+        }
+      ],
+      "processing": [
+        {
+          "method": "mail",
+          "time": "3 to 7 business days with regular service",
+          "src": [
+            "oh-form-610"
+          ]
+        }
+      ],
+      "expedite": [
+        {
+          "label": "Expedite Service 1",
+          "amount": 100,
+          "time": "Processed within 2 business days after receipt",
+          "src": [
+            "oh-form-610"
+          ]
+        },
+        {
+          "label": "Expedite Service 2",
+          "amount": 200,
+          "time": "Processed within 1 business day after receipt",
+          "src": [
+            "oh-form-610"
+          ]
+        },
+        {
+          "label": "Expedite Service 3",
+          "amount": 300,
+          "time": "Processed within 4 hours if received by 1:00 p.m. (otherwise by noon the next business day). In-person delivery required.",
+          "src": [
+            "oh-form-610"
+          ]
+        }
+      ],
+      "notes": [
+        {
+          "text": "Expedite fees are on top of the $99 filing fee. Expedited filings can be submitted online, mailed to P.O. Box 1390 in Columbus, or delivered to the Secretary of State's Client Service Center at 180 Civic Center Dr., Columbus.",
+          "src": [
+            "oh-sos-fees",
+            "oh-form-610"
+          ]
+        },
+        {
+          "text": "Your statutory agent must sign an acceptance of the appointment, which is part of the Articles of Organization. There's no fee for this original appointment.",
+          "src": [
+            "oh-form-610",
+            "oh-sos-faq",
+            "oh-orc-1706-09"
+          ]
+        },
+        {
+          "text": "Don't put a Social Security number or tax ID number anywhere on the form. The Secretary of State can't file a document that contains one.",
+          "src": [
+            "oh-form-610"
+          ]
+        }
+      ],
+      "src": [
+        "oh-form-610",
+        "oh-sos-fees",
+        "oh-orc-1706"
+      ]
+    },
+    "nameReservation": {
+      "available": true,
+      "fee": 39,
+      "duration": "180 days",
+      "src": [
+        "oh-form-534b",
+        "oh-sos-fees",
+        "oh-orc-111-16"
+      ]
+    },
+    "registeredAgent": {
+      "physicalAddressRequired": true,
+      "whoMayServe": "Ohio calls this your statutory agent. It must be an individual who lives in Ohio, or a business entity with an Ohio business address that's allowed to do business in Ohio. The agent's address must be in Ohio and be either the agent's home or a usual place of business that's open during normal business hours. P.O. boxes and commercial mail receiving agencies (private mailbox stores) aren't allowed.",
+      "canBeOwnAgent": true,
+      "ownAgentConditions": "if you live in Ohio",
+      "notes": [
+        {
+          "text": "If the agent dies, resigns, moves out of Ohio or changes address, file a Statutory Agent Update ($25).",
+          "src": [
+            "oh-orc-1706-09",
+            "oh-sos-faq",
+            "oh-sos-fees"
+          ]
+        },
+        {
+          "text": "If your LLC doesn't keep a statutory agent on file, the Secretary of State sends a notice. If you don't fix it within 30 days, the LLC's articles are canceled. You can reinstate within two years of the cancellation; after that the cancellation is permanent.",
+          "src": [
+            "oh-orc-1706-09",
+            "oh-sos-reinstatement"
+          ]
+        }
+      ],
+      "statute": "Ohio Rev. Code § 1706.09",
+      "src": [
+        "oh-orc-1706-09",
+        "oh-form-610",
+        "oh-sos-faq"
+      ]
+    },
+    "recurring": [
+      {
+        "id": "commercial-activity-tax",
+        "name": "Commercial Activity Tax (CAT)",
+        "agency": "Ohio Department of Taxation",
+        "frequency": "quarterly",
+        "fee": {
+          "amount": 0,
+          "basis": "conditional",
+          "appliesIf": "the LLC has more than $6 million a year in Ohio taxable gross receipts",
+          "formula": "0.26% of Ohio taxable gross receipts above the $6 million exclusion. Gross receipts are your total receipts, without subtracting the cost of goods sold or other expenses."
+        },
+        "due": {
+          "type": "other"
+        },
+        "dueText": "The CAT is an annual tax, but you file a return and pay every quarter: by May 10 for the first quarter, August 10 for the second, November 10 for the third and February 10 for the fourth. You apply the full $6 million exclusion on your first quarterly return of the year and carry any unused part to later quarters that year.",
+        "dueShort": "Quarterly: May 10, Aug 10, Nov 10, Feb 10",
+        "firstDue": "Register within 30 days of going over $6 million in Ohio taxable gross receipts. After registering, it takes about 3 business days before you can file returns.",
+        "howToFile": "Register for the CAT with the Ohio Department of Taxation through the Ohio Business Gateway, then file quarterly returns and make payments. You need an FEIN or SSN to register. Registering late can cost a penalty of up to $100 a month, up to $1,000.",
+        "filingUrl": "https://tax.ohio.gov/business/commercial-activity-tax",
+        "src": [
+          "oh-tax-cat",
+          "oh-tax-due-dates",
+          "oh-orc-5751-03",
+          "oh-orc-5751-01"
+        ]
+      }
+    ],
+    "recurringNote": {
+      "text": "Ohio doesn't require LLCs to file an annual report. You do have to keep a statutory agent on file with the Secretary of State and report any change to it.",
+      "src": [
+        "oh-sos-faq",
+        "oh-orc-1706-09"
+      ]
+    },
+    "privacy": {
+      "membersListedInFormation": false,
+      "details": "The Articles of Organization give the LLC's name and its statutory agent's name and Ohio address, and the organizers sign them. Members and managers aren't listed, and the Secretary of State says it doesn't list the owners or officers of registered businesses.",
+      "src": [
+        "oh-form-610",
+        "oh-orc-1706",
+        "oh-sos-faq"
+      ]
+    },
+    "publication": {
+      "required": false,
+      "details": "Ohio doesn't require a newspaper notice to form an LLC. Under the LLC Act, the LLC is formed when the Secretary of State files its Articles of Organization, or at a later date or time the Articles specify.",
+      "src": [
+        "oh-orc-1706"
+      ]
+    },
+    "operatingAgreement": {
+      "requiredByStatute": false,
+      "details": "Ohio's LLC Act defines the operating agreement as any valid written or oral agreement of the members, or a written declaration of a sole member. The Secretary of State doesn't require or record operating agreements.",
+      "src": [
+        "oh-orc-1706",
+        "oh-sos-faq"
+      ]
+    },
+    "foreignRegistration": {
+      "document": "Registration of a Foreign Limited Liability Company (Form 617)",
+      "fee": 99,
+      "src": [
+        "oh-form-617",
+        "oh-sos-fees",
+        "oh-orc-111-16"
+      ]
+    },
+    "otherFees": [
+      {
+        "item": "Statutory Agent Update (Form 521)",
+        "amount": 25,
+        "src": [
+          "oh-sos-fees"
+        ]
+      },
+      {
+        "item": "Certificate of Amendment or Restatement (Form 611)",
+        "amount": 50,
+        "src": [
+          "oh-sos-fees"
+        ]
+      },
+      {
+        "item": "Certificate of Correction (Form 612)",
+        "amount": 50,
+        "src": [
+          "oh-sos-fees"
+        ]
+      },
+      {
+        "item": "Certificate of Dissolution (Form 616)",
+        "amount": 50,
+        "src": [
+          "oh-sos-fees"
+        ]
+      },
+      {
+        "item": "Reinstatement and appointment of agent (Form 525A)",
+        "amount": 25,
+        "note": "Must be filed within two years of cancellation",
+        "src": [
+          "oh-sos-fees",
+          "oh-orc-111-16",
+          "oh-sos-reinstatement"
+        ]
+      },
+      {
+        "item": "Preclearance review of a filing",
+        "amount": 50,
+        "note": "Optional; 1 to 2 business days after receipt",
+        "src": [
+          "oh-form-610"
+        ]
+      }
+    ]
+  },
+  "changes": [
+    {
+      "date": "2025-01-01",
+      "summary": "The Commercial Activity Tax exclusion rose to $6 million of Ohio taxable gross receipts for 2025 and later, up from $3 million in 2024. Businesses at or below the exclusion don't owe the CAT.",
+      "src": [
+        "oh-tax-cat",
+        "oh-orc-5751-01"
+      ]
+    },
+    {
+      "date": "2024-10-24",
+      "summary": "Senate Bill 98 took effect. A statutory agent's address must now be the agent's Ohio home or usual place of business, not a P.O. box, and a canceled LLC must reinstate within two years or be canceled permanently.",
+      "src": [
+        "oh-sos-sb98",
+        "oh-orc-1706-09",
+        "oh-sos-reinstatement"
+      ]
+    },
+    {
+      "date": "2024-01-01",
+      "summary": "Ohio ended the Commercial Activity Tax annual minimum tax and raised the exclusion from $150,000 to $3 million of taxable gross receipts for 2024.",
+      "src": [
+        "oh-tax-cat"
+      ]
+    }
+  ]
+}

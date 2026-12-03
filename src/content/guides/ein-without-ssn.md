@@ -4,7 +4,7 @@ seoTitle: "EIN Without an SSN or ITIN: Form SS-4 for Foreign Owners (2026)"
 description: "No SSN or ITIN? You can still get an EIN for your US LLC. You can't apply online, so you send Form SS-4 by fax or mail. Here's how, line by line."
 section: non-resident
 eyebrow: Non-resident founders
-status: draft
+status: verified
 lastVerified: "2026-12-03"
 order: 20
 takeaways:
@@ -109,7 +109,7 @@ So if you formed your LLC in a US state, plan on fax or mail.
 
 1. **Form the LLC first.** The IRS says to register your entity with your state before you apply for an EIN. [[irs-ein-info]] Our [state-by-state fee pages](/llc/) show what that costs.
 2. **Download Form SS-4 from IRS.gov.** The fillable version, once completed, is suitable for faxing or mailing. [[irs-ss4]]
-3. **Fill it in** using the line notes below. Have it complete before you send it.
+3. **Fill it in** using the line notes below.
 4. **Sign and date it.** [[irs-ss4]] If you name a third-party designee, the IRS manual says the authorization needs a date, title and handwritten signature. An electronic signature isn't accepted for that authorization. [[irs-irm-ein]]
 5. **Fax or mail it once.** Include your fax number so the IRS can fax the EIN back to you. [[irs-ss4]] Use only one method for each entity, so you don't end up with two EINs. [[irs-ss4]]
 

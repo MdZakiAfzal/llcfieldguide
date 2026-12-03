@@ -1,0 +1,416 @@
+{
+  "slug": "north-carolina",
+  "name": "North Carolina",
+  "abbr": "NC",
+  "status": "verified",
+  "lastVerified": "2026-12-03",
+  "sources": [
+    {
+      "id": "nc-sos-br",
+      "title": "Business Registration Division",
+      "publisher": "North Carolina Department of the Secretary of State",
+      "url": "https://www.sosnc.gov/divisions/business_registration",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "nc-online-services",
+      "title": "Online Business Services",
+      "publisher": "North Carolina Department of the Secretary of State",
+      "url": "https://www.sosnc.gov/divisions/business_registration/online_business_services",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "nc-sos-forms",
+      "title": "Business Registration Forms (with filing fees)",
+      "publisher": "North Carolina Department of the Secretary of State",
+      "url": "https://www.sosnc.gov/forms/by_title/_Business_Registration",
+      "accessed": "2026-12-03",
+      "kind": "fee-schedule"
+    },
+    {
+      "id": "nc-l01",
+      "title": "Limited Liability Company Articles of Organization (Form L-01) and instructions",
+      "publisher": "North Carolina Department of the Secretary of State",
+      "url": "https://www.sosnc.gov/webfiles/documents/forms/Business_Registration/limited_liability_companies/articles_of_organization.pdf",
+      "accessed": "2026-12-03",
+      "kind": "form"
+    },
+    {
+      "id": "nc-faq-creating",
+      "title": "Business Registration FAQ: Creating or Registering a Business",
+      "publisher": "North Carolina Department of the Secretary of State",
+      "url": "https://www.sosnc.gov/frequently_asked_questions/by_title/_BRD_FAQ_Creating_Business",
+      "accessed": "2026-12-03",
+      "kind": "faq"
+    },
+    {
+      "id": "nc-faq-payment",
+      "title": "Business Registration FAQ: Payment (including expedited fees)",
+      "publisher": "North Carolina Department of the Secretary of State",
+      "url": "https://www.sosnc.gov/frequently_asked_questions/by_title/_BRD_FAQ_Payment",
+      "accessed": "2026-12-03",
+      "kind": "faq"
+    },
+    {
+      "id": "nc-manual-expedited",
+      "title": "Business Manual: Expedited Filings",
+      "publisher": "North Carolina Department of the Secretary of State",
+      "url": "https://www.sosnc.gov/manual/launching_a_business/expedited",
+      "accessed": "2026-12-03",
+      "kind": "instructions"
+    },
+    {
+      "id": "nc-manual-in-person",
+      "title": "Business Manual: In Person",
+      "publisher": "North Carolina Department of the Secretary of State",
+      "url": "https://www.sosnc.gov/manual/launching_a_business/in_person",
+      "accessed": "2026-12-03",
+      "kind": "instructions"
+    },
+    {
+      "id": "nc-manual-llc-req",
+      "title": "Business Manual: Limited Liability Company Requirements",
+      "publisher": "North Carolina Department of the Secretary of State",
+      "url": "https://www.sosnc.gov/manual/launching_a_business/limited_liability_company_requirements",
+      "accessed": "2026-12-03",
+      "kind": "instructions"
+    },
+    {
+      "id": "nc-ar-due-dates",
+      "title": "Annual Report Due Dates",
+      "publisher": "North Carolina Department of the Secretary of State",
+      "url": "https://www.sosnc.gov/divisions/business_registration/annual_report_due_dates",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "nc-faq-annual",
+      "title": "Business Registration FAQ: Annual Reports",
+      "publisher": "North Carolina Department of the Secretary of State",
+      "url": "https://www.sosnc.gov/frequently_asked_questions/by_title/_BRD_FAQ_Annual_Reports",
+      "accessed": "2026-12-03",
+      "kind": "faq"
+    },
+    {
+      "id": "nc-faq-admin-diss",
+      "title": "Business Registration FAQ: Administrative Dissolution and Revocation",
+      "publisher": "North Carolina Department of the Secretary of State",
+      "url": "https://www.sosnc.gov/frequently_asked_questions/by_title/_BRD_FAQ_Administrative_Dissolution_Revocation",
+      "accessed": "2026-12-03",
+      "kind": "faq"
+    },
+    {
+      "id": "nc-ra-info",
+      "title": "Registered Office and Registered Agent Information",
+      "publisher": "North Carolina Department of the Secretary of State",
+      "url": "https://www.sosnc.gov/divisions/business_registration/registered_agent_links",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "nc-be03",
+      "title": "Application to Reserve a Business Entity Name (Form BE-03)",
+      "publisher": "North Carolina Department of the Secretary of State",
+      "url": "https://www.sosnc.gov/webfiles/documents/forms/Business_Registration/business_Entities_common/application_to_reserve_a_business_entity_name.pdf",
+      "accessed": "2026-12-03",
+      "kind": "form"
+    },
+    {
+      "id": "nc-l09",
+      "title": "Application for Certificate of Authority, Limited Liability Company (Form L-09)",
+      "publisher": "North Carolina Department of the Secretary of State",
+      "url": "https://www.sosnc.gov/webfiles/documents/forms/Business_Registration/limited_liability_companies/application_for_certificate_of_authority.pdf",
+      "accessed": "2026-12-03",
+      "kind": "form"
+    },
+    {
+      "id": "nc-gs-57d",
+      "title": "N.C. General Statutes Chapter 57D (North Carolina Limited Liability Company Act)",
+      "publisher": "North Carolina General Assembly",
+      "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/ByChapter/Chapter_57D.html",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "nc-gs-55d",
+      "title": "N.C. General Statutes Chapter 55D (Filing, Names, and Registered Office and Agent)",
+      "publisher": "North Carolina General Assembly",
+      "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/ByChapter/Chapter_55D.html",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "nc-sl-2026-59",
+      "title": "Session Law 2026-59 (Senate Bill 445), Section 13: annual reports of LLCs owned by deployed service members",
+      "publisher": "North Carolina General Assembly",
+      "url": "https://www.ncleg.gov/EnactedLegislation/SessionLaws/HTML/2025-2026/SL2026-59.html",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    }
+  ],
+  "agency": {
+    "name": "North Carolina Secretary of State, Business Registration Division",
+    "url": "https://www.sosnc.gov/divisions/business_registration",
+    "onlineFilingUrl": "https://www.sosnc.gov/divisions/business_registration/online_business_services",
+    "businessSearchUrl": "https://www.sosnc.gov/online_services/search/by_title/_Business_Registration",
+    "src": [
+      "nc-sos-br",
+      "nc-online-services",
+      "nc-ra-info"
+    ]
+  },
+  "llc": {
+    "statute": {
+      "citation": "North Carolina Limited Liability Company Act, N.C. Gen. Stat. Chapter 57D",
+      "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/ByChapter/Chapter_57D.html",
+      "src": [
+        "nc-gs-57d"
+      ]
+    },
+    "formation": {
+      "document": "Articles of Organization",
+      "formId": "L-01",
+      "formUrl": "https://www.sosnc.gov/webfiles/documents/forms/Business_Registration/limited_liability_companies/articles_of_organization.pdf",
+      "methods": [
+        "online",
+        "mail",
+        "in-person"
+      ],
+      "fees": [
+        {
+          "method": "online",
+          "amount": 125,
+          "note": "Submitted through the Secretary of State's Online Business Services; pay by credit card or ACH",
+          "src": [
+            "nc-sos-forms",
+            "nc-online-services",
+            "nc-faq-payment"
+          ]
+        },
+        {
+          "method": "mail",
+          "amount": 125,
+          "note": "Pay by check or money order made payable to the NC Secretary of State",
+          "src": [
+            "nc-l01",
+            "nc-faq-creating",
+            "nc-faq-payment"
+          ]
+        },
+        {
+          "method": "in-person",
+          "amount": 125,
+          "note": "Delivered to 2 South Salisbury Street in Raleigh; the office accepts cash, checks and money orders",
+          "src": [
+            "nc-manual-in-person",
+            "nc-faq-payment"
+          ]
+        }
+      ],
+      "processing": [],
+      "expedite": [
+        {
+          "label": "24-hour filing",
+          "amount": 100,
+          "time": "Reviewed and filed (or rejected) within 24 hours of receipt, excluding weekends and holidays",
+          "src": [
+            "nc-manual-expedited",
+            "nc-gs-55d"
+          ]
+        },
+        {
+          "label": "Same-day filing",
+          "amount": 200,
+          "time": "Reviewed and filed (or rejected) by 5:00 p.m. if received before 12 noon",
+          "src": [
+            "nc-manual-expedited",
+            "nc-faq-payment",
+            "nc-gs-55d"
+          ]
+        }
+      ],
+      "notes": [
+        {
+          "text": "The Secretary of State lists 5 to 10 business days as its current turnaround for new business filings and says online filing is always faster.",
+          "src": [
+            "nc-sos-br"
+          ]
+        },
+        {
+          "text": "You have to ask for expedited service when you submit the Articles, including online, and the expedite fee isn't refunded even if the filing is rejected.",
+          "src": [
+            "nc-faq-payment",
+            "nc-manual-expedited"
+          ]
+        },
+        {
+          "text": "If you hold a professional license listed in Chapter 55B of the General Statutes, the Secretary of State won't let you form a regular LLC. You have to form a professional LLC (PLLC) instead.",
+          "src": [
+            "nc-faq-creating"
+          ]
+        }
+      ],
+      "src": [
+        "nc-l01",
+        "nc-faq-creating",
+        "nc-gs-57d"
+      ]
+    },
+    "nameReservation": {
+      "available": true,
+      "fee": 30,
+      "duration": "120 days (can't be renewed)",
+      "src": [
+        "nc-sos-forms",
+        "nc-be03",
+        "nc-gs-55d"
+      ]
+    },
+    "registeredAgent": {
+      "physicalAddressRequired": true,
+      "whoMayServe": "Your registered agent can be an individual who lives in North Carolina, or a corporation, nonprofit corporation or LLC (formed in North Carolina or authorized to do business there) whose business office is the registered office. The registered office must be a physical street address in North Carolina. A P.O. box can only be its separate mailing address.",
+      "canBeOwnAgent": true,
+      "ownAgentConditions": "if you live in North Carolina",
+      "notes": [
+        {
+          "text": "The agent has to agree to act for your LLC. Its only legal duty is to forward any notice, process or demand served on it to the LLC.",
+          "src": [
+            "nc-ra-info",
+            "nc-gs-55d"
+          ]
+        },
+        {
+          "text": "You must tell the Secretary of State within 60 days if your registered agent or registered office changes. The change form costs $5. Not reporting it is a ground for administrative dissolution.",
+          "src": [
+            "nc-ra-info",
+            "nc-sos-forms",
+            "nc-gs-57d"
+          ]
+        }
+      ],
+      "statute": "N.C. Gen. Stat. § 55D-30",
+      "src": [
+        "nc-gs-55d",
+        "nc-ra-info",
+        "nc-l01"
+      ]
+    },
+    "recurring": [
+      {
+        "id": "annual-report",
+        "name": "Annual Report",
+        "agency": "North Carolina Secretary of State",
+        "frequency": "annual",
+        "fee": {
+          "amount": 200,
+          "basis": "flat"
+        },
+        "due": {
+          "type": "fixed",
+          "month": 4,
+          "day": 15
+        },
+        "dueText": "Due by April 15 every year, starting the year after your LLC is formed. You file it even if the LLC did no business that year.",
+        "firstDue": "By April 15 of the year after the year your Articles of Organization take effect. For example, an LLC formed in 2026 files its first report by April 15, 2027.",
+        "consequence": "If the report is more than 60 days late, the Secretary of State can send a Notice of Grounds for Administrative Dissolution. If you don't fix the problem within 60 days of that notice, the LLC is administratively dissolved. To reinstate, you file every overdue annual report with its fee and pay a $100 reinstatement fee. If the LLC isn't reinstated within 5 years, it can lose the right to its name.",
+        "howToFile": "Online, which files the report almost immediately; paying online adds $3 by credit card or $2 by ACH. Or print the pre-populated paper report from your LLC's record and mail it with the $200 fee. Paper reports are filed in the order received and can take up to 180 days.",
+        "filingUrl": "https://www.sosnc.gov/online_services/search/by_title/search_Annual_Report",
+        "src": [
+          "nc-ar-due-dates",
+          "nc-faq-annual",
+          "nc-gs-57d",
+          "nc-faq-admin-diss"
+        ]
+      }
+    ],
+    "privacy": {
+      "membersListedInFormation": false,
+      "details": "The Articles of Organization must give the name and business address of each person who signs them and say whether each signs as a member, an organizer or both. Listing members or company officials beyond that is optional. Each annual report, though, must give the names, titles and business addresses of the LLC's principal company officials, and the Secretary of State makes annual report information available to the public.",
+      "src": [
+        "nc-l01",
+        "nc-gs-57d",
+        "nc-faq-annual"
+      ]
+    },
+    "publication": {
+      "required": false,
+      "details": "North Carolina doesn't require a newspaper notice to form an LLC. Under the LLC Act, the LLC is formed when its Articles of Organization, once filed by the Secretary of State, take effect.",
+      "src": [
+        "nc-gs-57d"
+      ]
+    },
+    "operatingAgreement": {
+      "requiredByStatute": false,
+      "details": "North Carolina's LLC Act lets the operating agreement be written, oral, implied, or any combination. It isn't filed with the Secretary of State.",
+      "src": [
+        "nc-gs-57d",
+        "nc-manual-llc-req"
+      ]
+    },
+    "foreignRegistration": {
+      "document": "Application for Certificate of Authority (Form L-09)",
+      "fee": 250,
+      "note": "A registered foreign LLC also files the $200 annual report by April 15 each year.",
+      "src": [
+        "nc-l09",
+        "nc-faq-creating",
+        "nc-gs-57d"
+      ]
+    },
+    "otherFees": [
+      {
+        "item": "Amendment of Articles of Organization (Form L-17)",
+        "amount": 50,
+        "src": [
+          "nc-sos-forms",
+          "nc-gs-57d"
+        ]
+      },
+      {
+        "item": "Articles of Dissolution (Form L-07)",
+        "amount": 30,
+        "src": [
+          "nc-sos-forms",
+          "nc-gs-57d"
+        ]
+      },
+      {
+        "item": "Reinstatement after administrative dissolution (Form L-08)",
+        "amount": 100,
+        "note": "Plus every overdue annual report and its fee",
+        "src": [
+          "nc-sos-forms",
+          "nc-faq-admin-diss"
+        ]
+      },
+      {
+        "item": "Change of registered office or registered agent (Form BE-06)",
+        "amount": 5,
+        "src": [
+          "nc-sos-forms",
+          "nc-gs-57d"
+        ]
+      },
+      {
+        "item": "Articles of Correction (Form BE-02)",
+        "amount": 10,
+        "src": [
+          "nc-sos-forms",
+          "nc-gs-57d"
+        ]
+      }
+    ]
+  },
+  "changes": [
+    {
+      "date": "2026-08-11",
+      "summary": "Session Law 2026-59 added an annual report extension for LLCs more than 50% owned by service members being deployed. Before the deployment, you file an Affidavit of Deployment with the Secretary of State, and the next annual report is then due 90 days after the deployment ends.",
+      "src": [
+        "nc-sl-2026-59",
+        "nc-sos-br"
+      ]
+    }
+  ]
+}

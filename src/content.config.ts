@@ -55,7 +55,7 @@ const obligation = z.object({
   id: z.string(),
   name: z.string(), // official name, e.g. "Annual Report", "Annual Franchise Tax"
   agency: z.string(),
-  frequency: z.enum(['annual', 'biennial']),
+  frequency: z.enum(['annual', 'biennial', 'quarterly']),
   fee: z.object({
     /** flat: the amount. minimum: the lowest amount (can be higher). conditional: the lowest amount when it applies (0 if it varies). */
     amount: money,

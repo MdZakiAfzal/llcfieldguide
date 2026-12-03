@@ -30,9 +30,10 @@ export const OWNER = {
   link: '',
 };
 
-// Add '/non-resident/' and '/guides/' here once those sections have verified guides (no links to empty sections).
+// Only link sections that have published pages.
 export const NAV = [
   { href: '/llc/', label: 'States' },
+  { href: '/non-resident/', label: 'Non-resident' },
   { href: '/compare/', label: 'Compare' },
   { href: '/tools/', label: 'Tools' },
   { href: '/methodology/', label: 'How we verify' },
