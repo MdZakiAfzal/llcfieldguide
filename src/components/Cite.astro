@@ -11,7 +11,7 @@ const { refs } = Astro.props;
 ---
 
 {refs.length > 0 && (
-  <sup class="cite">[{refs.map((r, i) => (
+  <sup class={refs.length > 4 ? 'cite long' : 'cite'}>[{refs.map((r, i) => (
     <>{i > 0 && ', '}<a href={`#src-${r.id}`} title={r.title} aria-label={`Source ${r.n}: ${r.title}`}>{r.n}</a></>
   ))}]</sup>
 )}

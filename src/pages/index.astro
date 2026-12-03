@@ -57,7 +57,7 @@ const jsonLd = [
       </div>
       <a href="/llc/">All {states.length} states, side by side →</a>
     </div>
-    <div class="cards">
+    <div class="cards states">
       {
         featured.map((s) => {
           const rb = recurringBreakdown(s);
@@ -83,7 +83,7 @@ const jsonLd = [
     {others.length > 0 && (
       <div class="state-chips">
         <span>More verified states:</span>
-        {others.map((s) => <a href={`/llc/${s.slug}/`}>{s.name}</a>)}
+        {others.map((s) => <>{' '}<a href={`/llc/${s.slug}/`}>{s.name}</a></>)}
       </div>
     )}
     <p class="muted small-note">Every figure is cited to the official source on its state's guide.</p>
@@ -102,7 +102,7 @@ const jsonLd = [
         {guides.map((g) => (
           <a class="card" href={`/non-resident/${g.id}/`}>
             <h3>{g.data.title.replace(/\s*\(\d{4}\)$/, '')}</h3>
-            <p class="muted" style="margin:8px 0 0;font-size:.92rem">{g.data.description}</p>
+            <p class="card-text">{g.data.description}</p>
             <span class="go">Read the guide →</span>
           </a>
         ))}
@@ -141,17 +141,17 @@ const jsonLd = [
     <div class="cards">
       <a class="card" href="/tools/llc-cost-calculator/">
         <h3>LLC cost calculator</h3>
-        <p class="muted" style="margin:8px 0 0;font-size:.92rem">State fees plus your agent and service costs, totalled over 1–5 years.</p>
+        <p class="card-text">State fees plus your agent and service costs, totalled over 1–5 years.</p>
         <span class="go">Open the calculator →</span>
       </a>
       <a class="card" href="/compare/wyoming-vs-delaware-vs-new-mexico-llc/">
         <h3>Wyoming vs Delaware vs New Mexico</h3>
-        <p class="muted" style="margin:8px 0 0;font-size:.92rem">The three states non-US founders weigh up most, side by side.</p>
+        <p class="card-text">The three states non-US founders weigh up most, side by side.</p>
         <span class="go">Compare →</span>
       </a>
       <a class="card" href="/guides/registered-agent-cost/">
         <h3>Registered agent costs</h3>
-        <p class="muted" style="margin:8px 0 0;font-size:.92rem">Being your own agent vs published prices from eight companies.</p>
+        <p class="card-text">Being your own agent vs published prices from eight companies.</p>
         <span class="go">Read the guide →</span>
       </a>
     </div>

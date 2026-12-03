@@ -69,14 +69,14 @@ const crumbs = [
   <h2 id="to-form">Ranked by the fee to form</h2>
   <div class="table-wrap">
     <table>
-      <thead><tr><th class="num">#</th><th>State</th><th class="num">Fee to form</th><th class="num">Yearly state fee</th></tr></thead>
+      <thead><tr><th class="num">#</th><th>State</th><th class="num">Fee to form</th><th class="num hide-sm">Yearly state fee</th></tr></thead>
       <tbody>
         {byForm.map((r, i) => (
           <tr>
             <td class="num">{i + 1}</td>
             <th scope="row"><a href={`/llc/${r.s.slug}/`}>{r.s.name}</a></th>
             <td class="num">{usd(r.form)}<Cite refs={cite(r.formSrc)} /></td>
-            <td class="num">{yearlyLabel(r.s)}<Cite refs={cite(r.yearSrc)} /></td>
+            <td class="num hide-sm">{yearlyLabel(r.s)}<Cite refs={cite(r.yearSrc)} /></td>
           </tr>
         ))}
       </tbody>
@@ -86,14 +86,14 @@ const crumbs = [
   <h2 id="yearly">Ranked by the yearly fee</h2>
   <div class="table-wrap">
     <table>
-      <thead><tr><th class="num">#</th><th>State</th><th class="num">Yearly state fee</th><th class="num">Fee to form</th></tr></thead>
+      <thead><tr><th class="num">#</th><th>State</th><th class="num">Yearly state fee</th><th class="num hide-sm">Fee to form</th></tr></thead>
       <tbody>
         {byYear.map((r, i) => (
           <tr>
             <td class="num">{i + 1}</td>
             <th scope="row"><a href={`/llc/${r.s.slug}/`}>{r.s.name}</a></th>
             <td class="num">{yearlyLabel(r.s)}<Cite refs={cite(r.yearSrc)} /></td>
-            <td class="num">{usd(r.form)}<Cite refs={cite(r.formSrc)} /></td>
+            <td class="num hide-sm">{usd(r.form)}<Cite refs={cite(r.formSrc)} /></td>
           </tr>
         ))}
       </tbody>

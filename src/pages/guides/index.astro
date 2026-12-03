@@ -19,14 +19,14 @@ const crumbs = [
   <PageHeader slot="hero" crumbs={crumbs} eyebrow="Guides" title="LLC guides" lede="Plain-English guides to forming and running a US LLC. Every fact is cited to an official source and dated." />
   {groups.length === 0 && <p>Guides are on the way. Meanwhile, see <a href="/llc/">LLC fees by state</a>.</p>}
   {groups.map((grp) => (
-    <section>
-      <h2 style="margin-top:0">{grp.title}</h2>
+    <section class="hub-group">
+      <h2>{grp.title}</h2>
       <div class="cards">
         {grp.items.map((e) => (
           <a class="card" href={`${grp.base}${e.id}/`}>
             <h3>{e.data.title.replace(/\s*\(\d{4}\)$/, '')}</h3>
             {e.data.status === 'draft' && <span class="badge stale">Draft</span>}
-            <p class="muted" style="margin:10px 0 0;font-size:.92rem">{e.data.description}</p>
+            <p class="card-text">{e.data.description}</p>
             <span class="go">Read the guide →</span>
           </a>
         ))}

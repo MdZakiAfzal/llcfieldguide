@@ -9,6 +9,10 @@ interface Props {
   stateName?: string;
 }
 const { sources, lastVerified, stateName } = Astro.props;
+// Very long lists (multi-state rankings) start collapsed everywhere; on phones, any list longer than 8 does.
+// A citation link opens the list (script in Base.astro).
+const collapse = sources.length > 30;
+const phoneCollapse = !collapse && sources.length > 8;
 ---
 
 <section aria-labelledby="sources">
@@ -18,21 +22,20 @@ const { sources, lastVerified, stateName } = Astro.props;
       <>Every fee, form name and deadline on this page comes from an official government source listed below: the {stateName} state agencies and statutes, and the IRS for federal steps.</>
     ) : (
       <>Every fact on this page comes from the official sources listed below (government agencies and statutes, or a company's own page for that company's terms).</>
-    )}
+    )}{' '}
     We last checked them on <strong>{longDate(lastVerified)}</strong>. States change fees without much notice, so open
     the official page before you file. Found something out of date? <a href="/about/#contact">Tell us</a> and we'll
     re-verify it.
   </p>
-  <ol class="sources">
-    {
-      sources.map((s) => (
+  <details class="src-all" open={!collapse} data-phone-collapse={phoneCollapse ? '' : undefined}>
+    <summary>All {sources.length} sources</summary>
+    <ol class="sources">
+      {sources.map((s) => (
         <li id={`src-${s.id}`}>
-          <a href={s.url} rel="nofollow noopener" target="_blank">
-            {s.title}
-          </a>{' '}
-          — {s.publisher}. Accessed {longDate(s.accessed)}.
+          <a href={s.url} rel="nofollow noopener" target="_blank">{s.title}</a>{' '}
+          <span class="src-meta"><span class="src-dash">— </span>{s.publisher}. Accessed {longDate(s.accessed)}.</span>
         </li>
-      ))
-    }
-  </ol>
+      ))}
+    </ol>
+  </details>
 </section>

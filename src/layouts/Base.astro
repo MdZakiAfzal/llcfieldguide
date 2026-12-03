@@ -55,12 +55,28 @@ const year = new Date().getFullYear();
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-header">
-      <div class="wrap">
+      <div class="wrap bar">
         <a class="brand" href="/"><LogoMark />{SITE.name}</a>
         <nav class="nav" aria-label="Main">
           {NAV.map((n) => <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
           <a class="nav-cta" href={NAV_CTA.href}>{NAV_CTA.label}</a>
         </nav>
+        <details class="menu">
+          <summary><span class="menu-word">Menu</span><span class="burger" aria-hidden="true"><i></i><i></i></span></summary>
+          <nav class="menu-panel" aria-label="Main">
+            <ul>
+              {NAV.map((n) => (
+                <li>
+                  <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>
+                    <span class="m-t">{n.label}</span><span class="m-d">{n.desc}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <a class="btn" href={NAV_CTA.href}>{NAV_CTA.label}</a>
+            <p class="menu-foot"><a href="/methodology/">How we verify</a><a href="/about/">About</a><a href="/disclosure/">How we make money</a></p>
+          </nav>
+        </details>
       </div>
     </header>
     <main id="main">
@@ -92,7 +108,7 @@ const year = new Date().getFullYear();
             <li><a href="/methodology/">How we verify</a></li>
           </ul>
         </nav>
-        <nav aria-labelledby="f-about">
+        <nav class="f-about" aria-labelledby="f-about">
           <h2 id="f-about">About</h2>
           <ul>
             <li><a href="/about/">About us</a></li>
@@ -114,11 +130,46 @@ const year = new Date().getFullYear();
       </div>
     </footer>
     <script>
-      // "On this page": highlight the section being read and keep the active item in view.
+      // Phone menu: a native <details> (works without JS); this adds Escape, tap-outside and a dimmed, locked page.
+      const menu = document.querySelector<HTMLDetailsElement>('details.menu');
+      if (menu) {
+        const root = document.documentElement;
+        menu.addEventListener('toggle', () => root.classList.toggle('menu-open', menu.open));
+        addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && menu.open) {
+            menu.open = false;
+            menu.querySelector('summary')?.focus();
+          }
+        });
+        // Taps on the dimmed page close the menu without following whatever is underneath.
+        document.addEventListener('click', (e) => {
+          if (menu.open && !(e.target as Element).closest('details.menu')) {
+            e.preventDefault();
+            menu.open = false;
+          }
+        }, true);
+        matchMedia('(min-width: 880px)').addEventListener('change', (m) => m.matches && (menu.open = false));
+      }
+
+      // Long source lists start collapsed: open them when a citation points into one.
+      const openSource = (hash: string) => {
+        if (hash.startsWith('#src-')) document.getElementById(decodeURIComponent(hash.slice(1)))?.closest('details')?.setAttribute('open', '');
+      };
+      document.addEventListener('click', (e) => {
+        const a = (e.target as Element).closest?.<HTMLAnchorElement>('a[href^="#src-"]');
+        if (a) openSource(a.hash);
+      });
+      addEventListener('hashchange', () => openSource(location.hash));
+      if (matchMedia('(max-width: 640px)').matches) {
+        document.querySelectorAll<HTMLDetailsElement>('details[data-phone-collapse]').forEach((d) => (d.open = false));
+      }
+      openSource(location.hash);
+
+      // "On this page": beside the article on wide screens; a slim bar pinned to the top on phones that names the
+      // current section, shows reading progress and opens the list on tap.
       const toc = document.querySelector<HTMLElement>('.toc');
       const tocDetails = toc?.querySelector('details');
-      if (tocDetails) {
-        // Open beside the article on wide screens; collapsed above it on phones (closes again after a tap).
+      if (toc && tocDetails) {
         const wide = matchMedia('(min-width: 1000px)');
         const sync = () => (tocDetails.open = wide.matches);
         sync();
@@ -126,24 +177,37 @@ const year = new Date().getFullYear();
         tocDetails.addEventListener('click', (e) => {
           if (!wide.matches && (e.target as HTMLElement).closest('a')) tocDetails.open = false;
         });
-      }
-      if (toc) {
+        document.addEventListener('click', (e) => {
+          if (!wide.matches && tocDetails.open && !toc.contains(e.target as Node)) tocDetails.open = false;
+        });
+        addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && !wide.matches) tocDetails.open = false;
+        });
+
+        const now = toc.querySelector<HTMLElement>('.toc-now');
         const links = [...toc.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')];
         const targets = links
           .map((a) => ({ a, el: document.getElementById(decodeURIComponent(a.hash.slice(1))) }))
           .filter((x): x is { a: HTMLAnchorElement; el: HTMLElement } => !!x.el);
+        let active: HTMLAnchorElement | undefined;
         const setActive = (a: HTMLAnchorElement) => {
-          links.forEach((l) => l.classList.toggle('active', l === a));
-          a.setAttribute('aria-current', 'location');
-          links.filter((l) => l !== a).forEach((l) => l.removeAttribute('aria-current'));
-          const top = a.offsetTop - toc.clientHeight / 2;
-          if (toc.scrollHeight > toc.clientHeight) toc.scrollTo({ top, behavior: 'smooth' });
+          if (a === active) return;
+          active = a;
+          links.forEach((l) => {
+            l.classList.toggle('active', l === a);
+            if (l === a) l.setAttribute('aria-current', 'location');
+            else l.removeAttribute('aria-current');
+          });
+          if (now) now.textContent = a.textContent;
+          if (wide.matches && toc.scrollHeight > toc.clientHeight) toc.scrollTo({ top: a.offsetTop - toc.clientHeight / 2, behavior: 'smooth' });
         };
         const update = () => {
           const line = window.innerHeight * 0.25;
           let current = targets[0];
           for (const t of targets) if (t.el.getBoundingClientRect().top <= line) current = t;
           if (current) setActive(current.a);
+          const max = document.documentElement.scrollHeight - window.innerHeight;
+          toc.style.setProperty('--p', String(max > 0 ? Math.min(1, scrollY / max) : 0));
         };
         let ticking = false;
         addEventListener('scroll', () => {

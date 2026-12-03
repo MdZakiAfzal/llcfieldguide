@@ -30,13 +30,13 @@ export const OWNER = {
   link: '',
 };
 
-// Only link sections that have published pages.
+// Only link sections that have published pages. `desc` is shown under each link in the phone menu.
 export const NAV = [
-  { href: '/llc/', label: 'States' },
-  { href: '/non-resident/', label: 'Non-resident' },
-  { href: '/guides/', label: 'Guides' },
-  { href: '/compare/', label: 'Compare' },
-  { href: '/tools/', label: 'Tools' },
+  { href: '/llc/', label: 'States', desc: 'Fees, deadlines and rules, state by state' },
+  { href: '/non-resident/', label: 'Non-resident', desc: 'Forming a US LLC from outside the US' },
+  { href: '/guides/', label: 'Guides', desc: 'Registered agents, EINs, bank accounts' },
+  { href: '/compare/', label: 'Compare', desc: 'Popular states side by side' },
+  { href: '/tools/', label: 'Tools', desc: 'LLC cost calculator' },
 ] as const;
 
 /** Header call-to-action (the red pill). */

@@ -1,0 +1,20 @@
+---
+/**
+ * "On this page". Wide screens: a sticky list beside the article, highlighting the section being read.
+ * Phones and tablets: a slim bar pinned to the top of the screen that names the current section, shows reading
+ * progress, and opens the list on tap. Behaviour lives in the script in layouts/Base.astro.
+ * Rendered closed; the script opens it on wide screens (no-JS visitors can still open it by tapping).
+ */
+interface Props {
+  items: { id: string; label: string }[];
+}
+const { items } = Astro.props;
+---
+
+<aside class="toc" aria-label="On this page">
+  <details>
+    <summary><span class="toc-title">On this page</span><span class="toc-now" aria-hidden="true">{items[0]?.label}</span></summary>
+    <ol>{items.map((i) => <li><a href={`#${i.id}`}>{i.label}</a></li>)}</ol>
+  </details>
+  <span class="toc-progress" aria-hidden="true"></span>
+</aside>

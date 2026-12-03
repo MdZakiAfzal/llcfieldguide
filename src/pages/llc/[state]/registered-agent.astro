@@ -14,6 +14,7 @@ import Disclosure from '../../../components/Disclosure.astro';
 import { citer, noteParts } from '../../../lib/cite';
 import { usd, longDate, monthYear, isStale, agentOptional } from '../../../lib/format';
 import { SITE } from '../../../config/site';
+import Toc from '../../../components/Toc.astro';
 import type { StateData } from '../../../content.config';
 
 export const getStaticPaths = (async () => {
@@ -101,14 +102,14 @@ const jsonLd = [
 
       <h2 id="other-states">Can you be your own agent in other states?</h2>
       <div class="table-wrap">
-        <table>
+        <table class="stack">
           <thead><tr><th>State</th><th>Own agent?</th><th>Agent required?</th></tr></thead>
           <tbody>
             {others.map((o) => (
               <tr>
                 <th scope="row">{o.slug === s.slug ? o.name : <a href={`/llc/${o.slug}/registered-agent/`}>{o.name}</a>}</th>
-                <td>{o.llc.registeredAgent.canBeOwnAgent ? `Yes${o.llc.registeredAgent.ownAgentConditions ? `, ${o.llc.registeredAgent.ownAgentConditions}` : ''}` : 'No'}</td>
-                <td>{!agentOptional(o) ? 'Yes, in-state street address' : 'Optional'}</td>
+                <td data-label="Can you be your own agent?">{o.llc.registeredAgent.canBeOwnAgent ? `Yes${o.llc.registeredAgent.ownAgentConditions ? `, ${o.llc.registeredAgent.ownAgentConditions}` : ''}` : 'No'}</td>
+                <td data-label="Agent required?">{!agentOptional(o) ? 'Yes, in-state street address' : 'Optional'}</td>
               </tr>
             ))}
           </tbody>
@@ -125,15 +126,12 @@ const jsonLd = [
 
       <SourceList sources={s.sources} lastVerified={s.lastVerified} stateName={s.name} />
     </article>
-    <aside class="toc" aria-label="On this page">
-      <details class="toc-d" open><summary>On this page</summary>
-      <ol>
-        <li><a href="#who">Who can serve</a></li>
-        <li><a href="#own">Being your own agent</a></li>
-        {agentFees.length > 0 && <li><a href="#change">Changing agents</a></li>}
-        <li><a href="#other-states">Other states</a></li>
-        <li><a href="#sources">Sources</a></li>
-      </ol></details>
-    </aside>
+    <Toc items={[
+      { id: 'who', label: 'Who can serve' },
+      { id: 'own', label: 'Being your own agent' },
+      ...(agentFees.length > 0 ? [{ id: 'change', label: 'Changing agents' }] : []),
+      { id: 'other-states', label: 'Other states' },
+      { id: 'sources', label: 'Sources' },
+    ]} />
   </div>
 </Base>

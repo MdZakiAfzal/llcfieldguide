@@ -35,7 +35,7 @@ const crumbs = [
           <a class="card" href={`/non-resident/${e.id}/`}>
             <h3>{e.data.title.replace(/\s*\(\d{4}\)$/, '')}</h3>
             {e.data.status === 'draft' && <span class="badge stale">Draft</span>}
-            <p class="muted" style="margin:10px 0 0;font-size:.92rem">{e.data.description}</p>
+            <p class="card-text">{e.data.description}</p>
             <span class="go">Read the guide →</span>
           </a>
         ))}

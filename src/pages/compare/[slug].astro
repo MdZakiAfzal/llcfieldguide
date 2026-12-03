@@ -136,13 +136,13 @@ const jsonLd = [
 
   <h2 id="table">Side by side</h2>
   <div class="table-wrap compare">
-    <table>
+    <table class="stack kv">
       <thead><tr><th></th>{states.map((s) => <th><a href={`/llc/${s.slug}/`}>{s.name}</a></th>)}</tr></thead>
       <tbody>
         {rows.map((r) => (
           <tr>
             <th scope="row">{r.label}</th>
-            {r.cells.map((c) => <td>{c.text.charAt(0).toUpperCase() + c.text.slice(1)}{c.src.length > 0 && <Cite refs={cite(c.src)} />}</td>)}
+            {r.cells.map((c, i) => <td data-label={states[i].name}><span>{c.text.charAt(0).toUpperCase() + c.text.slice(1)}{c.src.length > 0 && <Cite refs={cite(c.src)} />}</span></td>)}
           </tr>
         ))}
       </tbody>
@@ -167,9 +167,13 @@ const jsonLd = [
 </Base>
 
 <style>
-  .compare table { min-width: 640px; }
+  @media (min-width: 641px) { .compare table { min-width: 640px; } }
   .compare tbody th { width: 22%; font-size: 0.88rem; color: var(--ink-2); font-weight: 600; }
   .compare thead th { font-family: var(--font-head); font-size: 1.35rem; text-transform: none; letter-spacing: 0; color: var(--ink); font-weight: 400; }
   .compare thead th a { color: var(--ink); text-decoration: none; }
   .compare td { font-size: 0.92rem; }
+  @media (max-width: 640px) {
+    .compare tbody th { width: auto; color: var(--ink); font-size: 1.25rem; font-weight: 400; }
+    .compare td { font-size: 0.9rem; }
+  }
 </style>

@@ -63,6 +63,21 @@ Tokens live in `src/styles/global.css` (`:root`). Every text/background pair pas
 - **50-state tile map:** verified states lit red and linked. It updates automatically as states are verified.
 - **Sand note boxes with a red left rule** for changes and gotchas. Use them sparingly.
 
+## Layout on phones and desktops
+
+Styles are in `src/styles/global.css`. The breakpoints are 640px (phones), 880px (header nav) and 1000px ("On this page" sidebar).
+
+- **Header:** on desktop, a single row with a red underline on the current section. On phones, the logo and a "Menu" button that opens a full-width panel with large serif links and a short description under each.
+- **On this page:** a sticky list beside the article on desktop. On phones and tablets, a slim bar pinned to the top of the screen. It names the current section, shows a red reading-progress line, and opens the jump list on tap. Component: `src/components/Toc.astro`.
+- **Fewer boxes on phones:** the stat tiles become one panel with hairline dividers (2×2 on phones). Card grids become ruled lists with an arrow. The state cards show the name on the left and the two fees on the right.
+- **Tables on phones:**
+  - `table.stack` rows become labelled blocks. Each cell needs a `data-label`; guide Markdown tables get it automatically through `stackTables()` in `src/lib/guide.ts`.
+  - `table.stack.kv` puts the label and value on one line, for comparisons.
+  - `table.fees` is the state fee layout.
+  - `.hide-sm` / `.only-sm` drop secondary columns.
+  - Nothing should scroll sideways.
+- **Sources:** lists longer than 8 collapse behind "All N sources" on phones; lists longer than 30 collapse everywhere. A citation link opens the list and highlights its source.
+
 ## Images
 
 - **Own diagrams and charts in this palette** (SVG or CSS), generated from the data where possible, e.g. the fee bar chart on the home page.

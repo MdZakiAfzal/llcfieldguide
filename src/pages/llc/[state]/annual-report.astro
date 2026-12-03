@@ -14,6 +14,7 @@ import Disclosure from '../../../components/Disclosure.astro';
 import { citer } from '../../../lib/cite';
 import { usd, longDate, monthYear, dueSummary, feeLabel, freqText, recurringSummary, isStale } from '../../../lib/format';
 import { SITE } from '../../../config/site';
+import Toc from '../../../components/Toc.astro';
 
 export const getStaticPaths = (async () => {
   const states = await getCollection('states', (s) => s.data.status === 'verified');
@@ -153,15 +154,12 @@ const jsonLd = [
 
       <SourceList sources={s.sources} lastVerified={s.lastVerified} stateName={s.name} />
     </article>
-    <aside class="toc" aria-label="On this page">
-      <details class="toc-d" open><summary>On this page</summary>
-      <ol>
-        {rec.map((o) => <li><a href={`#${o.id}`}>{o.name}</a></li>)}
-        {reinstatement.length > 0 && <li><a href="#reinstatement">Reinstatement</a></li>}
-        {reminders.length > 0 && <li><a href="#calendar">Calendar reminder</a></li>}
-        <li><a href="#sources">Sources</a></li>
-      </ol></details>
-    </aside>
+    <Toc items={[
+      ...rec.map((o) => ({ id: o.id, label: o.name })),
+      ...(reinstatement.length > 0 ? [{ id: 'reinstatement', label: 'Reinstatement' }] : []),
+      ...(reminders.length > 0 ? [{ id: 'calendar', label: 'Calendar reminder' }] : []),
+      { id: 'sources', label: 'Sources' },
+    ]} />
   </div>
 </Base>
 
