@@ -33,8 +33,9 @@ const year = new Date().getFullYear();
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex, follow" />}
     <meta name="theme-color" content="#141414" />
-    <Font cssVariable="--font-serif" preload />
-    <Font cssVariable="--font-sans" preload />
+    <!-- Preload only the faces every page uses above the fold; italic serif and Inter 600 load normally. -->
+    <Font cssVariable="--font-serif" preload={[{ style: 'normal' }]} />
+    <Font cssVariable="--font-sans" preload={[{ weight: '400' }]} />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
