@@ -304,6 +304,9 @@ The agent's main job is to accept **service of process**: the papers that start 
 
 The agent then passes those papers on to you. North Carolina says the agent's sole duty "is to forward any notice, process or demand to the last known address of the entity." [[nc-ra-info]] Arizona and Florida law set out the same forwarding duty. [[az-ars-29-3115, fl-statute-605]]
 
+{{fig:ra-relay}}
+
+
 ### Official mail from the state
 
 Some states send their own notices to the agent, not to you. In Illinois, all correspondence from the Secretary of State goes to the registered agent at the registered office [[il-llc-online]], including a pre-filled annual report about 45 days before it's due. [[il-guide-c334]] Arizona sends official notices to the statutory agent's address [[az-acc-l010i]], and Virginia sends its communications to the registered office. [[va-scc-ra-faq]] If you live abroad, your agent is the route by which those notices reach you. North Carolina stresses giving your agent up-to-date contact information. [[nc-ra-info]]

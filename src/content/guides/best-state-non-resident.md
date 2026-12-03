@@ -257,6 +257,9 @@ Every verified state, with the same sources, is on [LLC fees by state](/llc/). S
 
 ## 1. The fee to form and the yearly cost
 
+{{fig:state-costs}}
+
+
 Filing fees are paid once. Arizona and New Mexico charge $50 for Articles of Organization [[az-acc-llc-fees, nm-statute]], Wyoming $100 [[wy-fee-schedule]] and Texas $300 for a Certificate of Formation. [[tx-fee-schedule]]
 
 Yearly costs differ more:

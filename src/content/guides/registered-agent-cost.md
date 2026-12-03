@@ -287,6 +287,9 @@ These are the prices each company showed on its own registered agent page. Provi
 
 \*Northwest's site blocked our automated request, so we read the Internet Archive's November 13, 2026 copy of the same page.
 
+{{fig:ra-prices}}
+
+
 ## What changes the price
 
 Only what the providers themselves say:

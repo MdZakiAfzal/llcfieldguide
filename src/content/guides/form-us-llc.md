@@ -202,6 +202,9 @@ This guide covers forming the company and its filings. It doesn't cover visas or
 <ol class="flow" aria-label="The nine steps in this guide"><li><a href="#step-1-confirm-you-can-own-a-us-llc">Confirm you can own a US LLC</a></li><li><a href="#step-2-choose-a-state">Choose a state</a></li><li><a href="#step-3-appoint-a-registered-agent">Appoint a registered agent</a></li><li><a href="#step-4-file-the-formation-document">File the formation document</a></li><li class="abroad"><a href="#step-5-get-an-ein">Get an EIN</a></li><li class="abroad"><a href="#step-6-check-boi-reporting-with-fincen">Check BOI reporting with FinCEN</a></li><li class="abroad"><a href="#step-7-open-a-us-bank-account">Open a US bank account</a></li><li><a href="#step-8-keep-up-with-yearly-filings">Keep up with yearly filings</a></li><li class="abroad"><a href="#step-9-understand-your-us-tax-position">Understand your US tax position</a></li></ol>
 <p class="flow-note">Highlighted steps work differently when you live outside the US.</p>
 
+{{fig:llc-who}}
+
+
 ## Step 1: Confirm you can own a US LLC
 
 Two official sources speak to this directly:

@@ -82,6 +82,7 @@ Styles are in `src/styles/global.css`. The breakpoints are 640px (phones), 880px
 ## Images
 
 - **Own diagrams and charts in this palette** (SVG or CSS), generated from the data where possible, e.g. the fee bar chart on the home page.
+- **Guide figures:** put `{{fig:<id>}}` on its own line in a guide; the figure lives in `src/lib/figures.ts`. Four kinds: time bars (how long things take), stops (dates or hand-offs, vertical on phones), amount bars (fees and prices) and a who-does-what panel. They're HTML and CSS, not image files, so they use the site fonts and reflow on phones. A figure only restates what the guide already says, with the same `[[source]]` citations.
 - **Share images (1200×630):** generated at build for every page type (`src/pages/og/[...path].png.ts`, `src/lib/og.ts`): ink background, bookmark mark, wordmark, eyebrow, Instrument Serif title and fee chips from the data.
 - **Free illustrations** only where they explain something, recoloured to ink/red/sand.
 - **No** stock photos of handshakes or laptops, and nothing that looks official (seals, flags, capitol buildings).

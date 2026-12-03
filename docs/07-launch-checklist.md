@@ -16,12 +16,14 @@ Nothing here costs money. Steps marked **You** need your accounts.
 
 ## Next
 
-- [x] Google Search Console: domain property `llcfieldguide.me`, verified by the DNS TXT record (`google-site-verification=…`, keep it in Cloudflare DNS or verification is lost). Sitemap `https://llcfieldguide.me/sitemap-index.xml` submitted (status: Success). Indexing requested on Dec 3, 2026 for: home, `/llc/`, `/llc/cheapest-states/`, `/non-resident/form-us-llc/`, `/llc/wyoming/`, `/llc/delaware/`.
-- [ ] **You**: Bing Webmaster Tools (https://www.bing.com/webmasters) → sign in → *Import from Google Search Console*. This also covers DuckDuckGo and Yahoo, which use Bing's index.
+- [x] Google Search Console: domain property `llcfieldguide.me`, verified by the DNS TXT record (`google-site-verification=…`, keep it in Cloudflare DNS or verification is lost). Sitemap `https://llcfieldguide.me/sitemap-index.xml` submitted (status: Success). Indexing requested on Dec 3, 2026 for 11 URLs: home, `/llc/`, `/llc/cheapest-states/`, `/non-resident/form-us-llc/`, `/llc/wyoming/`, `/llc/delaware/`, `/non-resident/ein-without-ssn/`, `/non-resident/form-5472/`, `/non-resident/best-state-non-resident/`, `/non-resident/itin-vs-ein/`, `/compare/wyoming-vs-delaware-vs-new-mexico-llc/`. The 12th hit Google's daily quota ("Quota exceeded"). There is no bulk option: the sitemap is how Google finds the rest.
+- [x] Bing Webmaster Tools: site added to the owner's existing account (Dec 3, 2026), verified by the `msvalidate.01` meta tag in `src/layouts/Base.astro` (keep it). Sitemap submitted. Bing's index also feeds DuckDuckGo and Yahoo.
+- [x] IndexNow: key file `public/<key>.txt`; `npm run indexnow` sends every sitemap URL (or `npm run indexnow -- /path/ …` for a few) to Bing, Yandex, Seznam, Naver and Yep in one request. First run Dec 3, 2026: 105 URLs, 202 Accepted. Run it after publishing new or changed pages. Google doesn't use IndexNow.
+- [ ] Optional cleanup, **you**: the nc.me sign-up created a GitHub Pages repo `MdZakiAfzal.github.io` with a `CNAME` file for llcfieldguide.me. DNS no longer points there, so it serves nothing useful; delete the repo or its `CNAME` file in GitHub so `mdzakiafzal.github.io` stops redirecting to this domain.
 - [ ] **You**: free trademark search for "LLC Field Guide" at https://tmsearch.uspto.gov/ (look for live marks in classes 35, 36 or 41).
 - [ ] Send a test email to hello@llcfieldguide.me from a different address and check it arrives.
 - [ ] Optional: a DMARC record (Cloudflare → Email → DMARC Management can create it).
-- [ ] In about a week: Search Console → *Pages* to see what's indexed, and *URL inspection* → *Request indexing* for a few more state guides (Google allows a limited number of requests each day).
+- [ ] In about a week: Search Console → *Pages* to see what's indexed, and *URL inspection* → *Request indexing* for the remaining guides and state pages, about 10 a day (that's Google's daily quota). Next in line: `/llc/florida/`, `/llc/texas/`, `/llc/california/`, `/llc/new-york/`, `/non-resident/us-bank-account/`, `/guides/what-is-a-registered-agent/`, `/guides/registered-agent-cost/`.
 
 ## After launch
 

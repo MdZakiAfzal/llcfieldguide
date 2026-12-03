@@ -228,6 +228,8 @@ All four providers in the table below say they aren't banks, and each says it wo
 - The FDIC says "nonbank companies themselves are never FDIC-insured." Money you send to one isn't eligible until the company deposits it in an FDIC-insured bank and other conditions are met. If they are, you may get "pass-through" coverage if that bank fails. [[fdic-third-party-apps]]
 - "FDIC deposit insurance does not protect against the insolvency or bankruptcy of a nonbank company." [[fdic-third-party-apps]]
 
+{{fig:fdic-paths}}
+
 The FDIC suggests identifying the specific bank where a nonbank says your funds will be held, and checking that it's FDIC-insured with its BankFind tool. [[fdic-third-party-apps]]
 
 ## Four providers' published rules for non-resident owners

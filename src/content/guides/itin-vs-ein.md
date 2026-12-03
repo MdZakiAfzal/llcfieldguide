@@ -99,6 +99,8 @@ Both numbers come from the IRS. The Social Security Administration issues SSNs; 
 | Cost | Free [[irs-ein]] | Free at IRS Taxpayer Assistance Centers and VITA sites; acceptance agents charge fees [[irs-itin-apply]] |
 | Lifespan | The IRS can't cancel it but can deactivate it [[irs-ein-info]] | Expires if not used on a federal tax return for 3 consecutive tax years [[irs-w7]] |
 
+{{fig:itin-ein-time}}
+
 ## What an EIN is
 
 An EIN, or employer identification number, is a 9-digit number the IRS assigns to sole proprietors, corporations, partnerships, estates, trusts and other entities for tax filing and reporting. [[irs-ss4]] Despite the name, it isn't only for employers: the IRS says you need an EIN to operate an LLC. [[irs-ein-info]]

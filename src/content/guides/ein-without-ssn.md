@@ -151,6 +151,9 @@ The form's own table says a single-member LLC completes lines 1 to 18 as they ap
 
 ## How long each route takes
 
+{{fig:ein-routes}}
+
+
 - **Fax:** generally within 4 business days. [[irs-ss4]] The IRS manual says faxes received after 1 p.m. Eastern time count as received the next business day. Without a return fax number, it takes about two weeks to receive the confirmation letter by mail. [[irs-irm-ein]]
 - **Mail:** approximately 4 weeks. The instructions say to complete Form SS-4 at least 4 to 5 weeks before you need the EIN. [[irs-ss4]]
 - **Phone:** the IRS representative assigns the EIN on the call. You write the number on your form, and you may be asked to mail or fax the signed form within 24 hours. [[irs-ss4]] See the phone note above before relying on this route.
