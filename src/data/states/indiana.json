@@ -1,0 +1,363 @@
+{
+  "slug": "indiana",
+  "name": "Indiana",
+  "abbr": "IN",
+  "status": "verified",
+  "lastVerified": "2026-12-03",
+  "sources": [
+    {
+      "id": "in-sos-business",
+      "title": "Business Division",
+      "publisher": "Indiana Secretary of State",
+      "url": "https://www.in.gov/sos/business/",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "in-form-49459",
+      "title": "Articles of Organization, Domestic Limited Liability Company (State Form 49459, R12 / 01-26)",
+      "publisher": "Indiana Secretary of State",
+      "url": "https://forms.in.gov/Download.aspx?id=16989",
+      "accessed": "2026-12-03",
+      "kind": "form"
+    },
+    {
+      "id": "in-form-48725",
+      "title": "Indiana Business Entity Report (State Form 48725, R18 / 01-26)",
+      "publisher": "Indiana Secretary of State",
+      "url": "https://forms.in.gov/Download.aspx?id=16988",
+      "accessed": "2026-12-03",
+      "kind": "form"
+    },
+    {
+      "id": "in-form-56369",
+      "title": "Foreign Registration Statement (State Form 56369, R8 / 01-26)",
+      "publisher": "Indiana Secretary of State",
+      "url": "https://forms.in.gov/Download.aspx?id=17073",
+      "accessed": "2026-12-03",
+      "kind": "form"
+    },
+    {
+      "id": "in-inbiz-ber",
+      "title": "INBiz: Business Entity Reports",
+      "publisher": "Indiana Secretary of State",
+      "url": "https://inbiz.in.gov/business-filings/business-entityreport",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "in-inbiz-admin-dissolution",
+      "title": "INBiz: Administrative Dissolution/Revocation",
+      "publisher": "Indiana Secretary of State",
+      "url": "https://inbiz.in.gov/business-filings/admin-dissolution",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "in-inbiz-registration",
+      "title": "INBiz: Business Registration",
+      "publisher": "Indiana Secretary of State",
+      "url": "https://inbiz.in.gov/business-filings/registration",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "in-inbiz-step-one",
+      "title": "INBiz: Step One, File with the Secretary of State",
+      "publisher": "Indiana Secretary of State",
+      "url": "https://inbiz.in.gov/start-business/step-one",
+      "accessed": "2026-12-03",
+      "kind": "instructions"
+    },
+    {
+      "id": "in-inbiz-roadmap",
+      "title": "INBiz: Indiana Business Roadmap",
+      "publisher": "Indiana Secretary of State",
+      "url": "https://inbiz.in.gov/business-filings/Checklist",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "in-hb1593",
+      "title": "HB 1593 and HB 1666 filing process changes (effective January 1, 2026)",
+      "publisher": "Indiana Secretary of State",
+      "url": "https://www.in.gov/sos/business/hb-1593-and-hb-1666-filing-process-changes",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "in-ir-lsa-25-155",
+      "title": "Indiana Register, LSA Document #25-155: Business Entity Filings Rule (proposed 75 IAC 8, enhanced access fees)",
+      "publisher": "Indiana Secretary of State",
+      "url": "https://www.in.gov/sos/business/files/20250326-IR-075250155FNA.pdf",
+      "accessed": "2026-12-03",
+      "kind": "fee-schedule"
+    },
+    {
+      "id": "in-reg-analysis",
+      "title": "Regulatory Analysis, LSA Document #25-155 (business entity enhanced access fees)",
+      "publisher": "Indiana Secretary of State",
+      "url": "https://www.in.gov/sos/business/files/Regulatory-Analysis-Business-Entity-LSA-25-155-OMB-2024-73R.pdf",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "in-fees-2016",
+      "title": "Filing Fee Changes on July 1, 2016",
+      "publisher": "Indiana Secretary of State",
+      "url": "https://www.in.gov/sos/business/files/Jul%201%202016%20fees.pdf",
+      "accessed": "2026-12-03",
+      "kind": "fee-schedule"
+    },
+    {
+      "id": "in-ic-title23",
+      "title": "Indiana Code Title 23 (2024 edition): IC 23-0.5 (Uniform Business Organizations Code) and IC 23-18 (Business Flexibility Act)",
+      "publisher": "Indiana General Assembly",
+      "url": "https://iga.in.gov/ic/2024/Title_23.pdf",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    }
+  ],
+  "agency": {
+    "name": "Indiana Secretary of State, Business Services Division",
+    "url": "https://www.in.gov/sos/business/",
+    "onlineFilingUrl": "https://inbiz.in.gov/",
+    "businessSearchUrl": "https://bsd.sos.in.gov/publicbusinesssearch",
+    "src": [
+      "in-sos-business"
+    ]
+  },
+  "llc": {
+    "statute": {
+      "citation": "Indiana Business Flexibility Act, IC 23-18, with IC 23-0.5 for filings, fees, names, registered agents and business entity reports",
+      "url": "https://iga.in.gov/ic/2024/Title_23.pdf",
+      "src": [
+        "in-ic-title23"
+      ]
+    },
+    "formation": {
+      "document": "Articles of Organization",
+      "formId": "State Form 49459",
+      "formUrl": "https://forms.in.gov/Download.aspx?id=16989",
+      "methods": [
+        "online",
+        "mail"
+      ],
+      "fees": [
+        {
+          "method": "online",
+          "amount": 95,
+          "note": "Filed on INBiz: the $75 statutory fee plus a $20 enhanced access fee. The online payment service adds a convenience fee on top.",
+          "src": [
+            "in-ic-title23",
+            "in-ir-lsa-25-155",
+            "in-fees-2016"
+          ]
+        },
+        {
+          "method": "mail",
+          "amount": 100,
+          "note": "Pay by check or money order payable to the Secretary of State",
+          "src": [
+            "in-form-49459",
+            "in-ic-title23"
+          ]
+        }
+      ],
+      "processing": [],
+      "expedite": [],
+      "notes": [
+        {
+          "text": "Indiana doesn't charge for expedited processing. The Secretary of State says it processes most filings very quickly.",
+          "src": [
+            "in-reg-analysis"
+          ]
+        },
+        {
+          "text": "If all of your LLC's business is conducted remotely from a governing person's home, you can check a box and give a contact address instead of the home address as the principal office. You file State Form 9900382 with the Articles. This option started January 1, 2026.",
+          "src": [
+            "in-form-49459",
+            "in-hb1593"
+          ]
+        },
+        {
+          "text": "Listing an address at a commercial mail receiving agency (a private mailbox store) on a filing requires extra disclosures.",
+          "src": [
+            "in-hb1593"
+          ]
+        }
+      ],
+      "src": [
+        "in-form-49459",
+        "in-ic-title23",
+        "in-sos-business"
+      ]
+    },
+    "nameReservation": {
+      "available": true,
+      "fee": 10,
+      "duration": "120 days, renewable. You apply online.",
+      "src": [
+        "in-ic-title23",
+        "in-inbiz-step-one"
+      ]
+    },
+    "registeredAgent": {
+      "physicalAddressRequired": true,
+      "whoMayServe": "Your registered agent can be an individual, a general partnership, an entity formed in Indiana, or an out-of-state entity registered in Indiana. The agent needs an Indiana street address; a P.O. box isn't enough. If you use a commercial registered agent listed with the Secretary of State, you give only its name. Your LLC can't be its own registered agent.",
+      "canBeOwnAgent": true,
+      "ownAgentConditions": "if you have an Indiana street address where you can accept legal papers",
+      "notes": [
+        {
+          "text": "Whoever signs the Articles confirms that the registered agent has consented to serve.",
+          "src": [
+            "in-form-49459"
+          ]
+        },
+        {
+          "text": "If you don't have an Indiana address, the Secretary of State suggests hiring a service company or law firm as your registered agent.",
+          "src": [
+            "in-inbiz-ber"
+          ]
+        }
+      ],
+      "statute": "IC 23-0.5-4",
+      "src": [
+        "in-ic-title23",
+        "in-inbiz-ber",
+        "in-inbiz-registration"
+      ]
+    },
+    "recurring": [
+      {
+        "id": "business-entity-report",
+        "name": "Business Entity Report",
+        "agency": "Indiana Secretary of State",
+        "frequency": "biennial",
+        "fee": {
+          "amount": 32,
+          "basis": "flat"
+        },
+        "due": {
+          "type": "other"
+        },
+        "dueText": "Due every two years in the month your LLC was formed. You have until the end of that month before the report counts as past due, and the Secretary of State accepts it during the 90 days before the month it's due.",
+        "dueShort": "Formation month, every 2 years",
+        "firstDue": "Two years after your LLC is formed, in the same month.",
+        "late": "There's no late fee.",
+        "consequence": "If you don't file, the Secretary of State administratively dissolves the LLC; it can start once the report is 60 days late, and you then have 60 days after the notice to fix it. A dissolved LLC can only wind up or apply for reinstatement, which requires a tax clearance from the Department of Revenue that can take 4 to 6 weeks. Your LLC's name is protected for only 120 days after dissolution.",
+        "howToFile": "File on INBiz for $32 or on paper (State Form 48725) for $50. The Secretary of State emails reminders 90 and 30 days before the due date to the business and registered agent email addresses on record.",
+        "filingUrl": "https://inbiz.in.gov/business-filings/business-entityreport",
+        "src": [
+          "in-inbiz-ber",
+          "in-inbiz-admin-dissolution",
+          "in-ic-title23"
+        ]
+      }
+    ],
+    "privacy": {
+      "membersListedInFormation": false,
+      "details": "The Articles of Organization give the LLC's name, principal office address and registered agent, say whether managers run it, and are signed by the person filing. Members aren't listed. On the business entity report, governing person information is optional for LLCs. Since January 1, 2026, an LLC run entirely from a governing person's home can show a contact address instead of the home address.",
+      "src": [
+        "in-form-49459",
+        "in-form-48725",
+        "in-hb1593"
+      ]
+    },
+    "publication": {
+      "required": false,
+      "details": "Indiana's LLC law doesn't require new LLCs to publish a notice in a newspaper.",
+      "src": [
+        "in-ic-title23"
+      ]
+    },
+    "operatingAgreement": {
+      "requiredByStatute": false,
+      "details": "Indiana law defines an operating agreement as any written or oral agreement of the members. INBiz says an LLC isn't required by law to have one but should operate under one.",
+      "src": [
+        "in-ic-title23",
+        "in-inbiz-registration"
+      ]
+    },
+    "foreignRegistration": {
+      "document": "Foreign Registration Statement (State Form 56369)",
+      "fee": 125,
+      "note": "Paper fee. Filing on INBiz costs less: a $75 statutory fee plus an enhanced access fee.",
+      "src": [
+        "in-form-56369",
+        "in-ic-title23",
+        "in-ir-lsa-25-155"
+      ]
+    },
+    "otherFees": [
+      {
+        "item": "Business entity report on paper",
+        "amount": 50,
+        "src": [
+          "in-inbiz-ber",
+          "in-form-48725"
+        ]
+      },
+      {
+        "item": "Certificate of existence (good standing) on INBiz",
+        "amount": 27,
+        "note": "Certified copies of filed documents are free to download on INBiz",
+        "src": [
+          "in-inbiz-roadmap"
+        ]
+      },
+      {
+        "item": "Articles of Amendment, filed online",
+        "amount": 20,
+        "note": "$30 on paper",
+        "src": [
+          "in-ic-title23"
+        ]
+      },
+      {
+        "item": "Change of registered agent or registered office",
+        "amount": 0,
+        "note": "No statutory fee; filing online adds a $1 enhanced access fee",
+        "src": [
+          "in-ic-title23",
+          "in-ir-lsa-25-155"
+        ]
+      },
+      {
+        "item": "Application for reinstatement after administrative dissolution, on paper",
+        "amount": 30,
+        "note": "Online it's a $20 statutory fee plus an $11 enhanced access fee. You also need a tax clearance from the Department of Revenue.",
+        "src": [
+          "in-ic-title23",
+          "in-ir-lsa-25-155",
+          "in-inbiz-ber"
+        ]
+      },
+      {
+        "item": "Certificate of assumed business name (DBA), filed online",
+        "amount": 20,
+        "note": "Per name; $30 per name on paper",
+        "src": [
+          "in-ic-title23"
+        ]
+      },
+      {
+        "item": "Preclearance review of a filing",
+        "amount": 10,
+        "src": [
+          "in-ic-title23"
+        ]
+      }
+    ]
+  },
+  "changes": [
+    {
+      "date": "2026-01-01",
+      "summary": "House Bills 1593 and 1666 (2025) took effect. An LLC that conducts all its business remotely from a governing person's home can keep that home address off the public record. Filings that use a commercial mail receiving agency address need extra disclosures, anyone filing a business entity report for someone else must take reasonable steps to identify that person, and an LLC dissolved for more than five years can apply for reinstatement with a notarized affidavit. Health care entities must report certain ownership information on the business entity report.",
+      "src": [
+        "in-hb1593",
+        "in-form-49459"
+      ]
+    }
+  ]
+}

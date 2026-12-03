@@ -1,0 +1,429 @@
+{
+  "slug": "missouri",
+  "name": "Missouri",
+  "abbr": "MO",
+  "status": "verified",
+  "lastVerified": "2026-12-03",
+  "sources": [
+    {
+      "id": "mo-sos-corporations",
+      "title": "Corporations",
+      "publisher": "Missouri Secretary of State",
+      "url": "https://www.sos.mo.gov/business/corporations",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "mo-sos-start",
+      "title": "Starting a Business",
+      "publisher": "Missouri Secretary of State",
+      "url": "https://www.sos.mo.gov/business/corporations/startBusiness",
+      "accessed": "2026-12-03",
+      "kind": "instructions"
+    },
+    {
+      "id": "mo-sos-fees",
+      "title": "Schedule of Fees and Charges (01/2025)",
+      "publisher": "Missouri Secretary of State",
+      "url": "https://www.sos.mo.gov/CMSImages/Business/fees.pdf",
+      "accessed": "2026-12-03",
+      "kind": "fee-schedule"
+    },
+    {
+      "id": "mo-sos-epay",
+      "title": "E-Payment Convenience Fees",
+      "publisher": "Missouri Secretary of State",
+      "url": "https://www.sos.mo.gov/business/corporations/e_payment_fees",
+      "accessed": "2026-12-03",
+      "kind": "fee-schedule"
+    },
+    {
+      "id": "mo-sos-faqs",
+      "title": "Frequently Asked Questions: Corporations",
+      "publisher": "Missouri Secretary of State",
+      "url": "https://www.sos.mo.gov/business/faqs",
+      "accessed": "2026-12-03",
+      "kind": "faq"
+    },
+    {
+      "id": "mo-sos-generalinfo",
+      "title": "General Services & Filings",
+      "publisher": "Missouri Secretary of State",
+      "url": "https://www.sos.mo.gov/business/corporations/generalinfo",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "mo-sos-contact",
+      "title": "Contact Information (Business Services, Corporations Division)",
+      "publisher": "Missouri Secretary of State",
+      "url": "https://www.sos.mo.gov/business/corporations/contact",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "mo-sos-soldiers",
+      "title": "Startup for Soldiers",
+      "publisher": "Missouri Secretary of State",
+      "url": "https://www.sos.mo.gov/business/corporations/soldiers",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "mo-sos-forms",
+      "title": "Fees & Forms",
+      "publisher": "Missouri Secretary of State",
+      "url": "https://www.sos.mo.gov/business/corporations/forms",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "mo-llc1",
+      "title": "Articles of Organization (Form LLC-1, 01/2025)",
+      "publisher": "Missouri Secretary of State",
+      "url": "https://www.sos.mo.gov/CMSImages/Business/llc1.pdf",
+      "accessed": "2026-12-03",
+      "kind": "form"
+    },
+    {
+      "id": "mo-llc4",
+      "title": "Application for Registration of a Foreign Limited Liability Company (Form LLC-4, 01/2025)",
+      "publisher": "Missouri Secretary of State",
+      "url": "https://www.sos.mo.gov/CMSImages/Business/llc4.pdf",
+      "accessed": "2026-12-03",
+      "kind": "form"
+    },
+    {
+      "id": "mo-guide-llc",
+      "title": "Registering a Limited Liability Company (LLC): step-by-step guide to the online business filing system",
+      "publisher": "Missouri Secretary of State",
+      "url": "https://www.sos.mo.gov/CMSImages/Business/BRSGuides/RegisteringaLLC.pdf",
+      "accessed": "2026-12-03",
+      "kind": "instructions"
+    },
+    {
+      "id": "mo-rsmo-347-010",
+      "title": "RSMo 347.010 (name of law: Missouri Limited Liability Company Act)",
+      "publisher": "Missouri Revisor of Statutes",
+      "url": "https://revisor.mo.gov/main/OneSection.aspx?section=347.010",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "mo-rsmo-347-015",
+      "title": "RSMo 347.015 (definitions, including operating agreement)",
+      "publisher": "Missouri Revisor of Statutes",
+      "url": "https://revisor.mo.gov/main/OneSection.aspx?section=347.015",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "mo-rsmo-347-030",
+      "title": "RSMo 347.030 (registered office and registered agent)",
+      "publisher": "Missouri Revisor of Statutes",
+      "url": "https://revisor.mo.gov/main/OneSection.aspx?section=347.030",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "mo-rsmo-347-033",
+      "title": "RSMo 347.033 (service of process; secretary of state as agent)",
+      "publisher": "Missouri Revisor of Statutes",
+      "url": "https://revisor.mo.gov/main/OneSection.aspx?section=347.033",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "mo-rsmo-347-037",
+      "title": "RSMo 347.037 (formation; when articles take effect)",
+      "publisher": "Missouri Revisor of Statutes",
+      "url": "https://revisor.mo.gov/main/OneSection.aspx?section=347.037",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "mo-rsmo-347-039",
+      "title": "RSMo 347.039 (contents of articles of organization)",
+      "publisher": "Missouri Revisor of Statutes",
+      "url": "https://revisor.mo.gov/main/OneSection.aspx?section=347.039",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "mo-rsmo-347-081",
+      "title": "RSMo 347.081 (operating agreement)",
+      "publisher": "Missouri Revisor of Statutes",
+      "url": "https://revisor.mo.gov/main/OneSection.aspx?section=347.081",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "mo-rsmo-347-179",
+      "title": "RSMo 347.179 (fees; military fee waiver)",
+      "publisher": "Missouri Revisor of Statutes",
+      "url": "https://revisor.mo.gov/main/OneSection.aspx?section=347.179",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    }
+  ],
+  "agency": {
+    "name": "Missouri Secretary of State, Corporations Division",
+    "url": "https://www.sos.mo.gov/business/corporations",
+    "onlineFilingUrl": "https://bsd.sos.mo.gov/",
+    "businessSearchUrl": "https://bsd.sos.mo.gov/BusinessEntity/BESearch.aspx?SearchType=0",
+    "src": [
+      "mo-sos-corporations",
+      "mo-sos-start"
+    ]
+  },
+  "llc": {
+    "statute": {
+      "citation": "Missouri Limited Liability Company Act, RSMo 347.010 to 347.187",
+      "url": "https://revisor.mo.gov/main/OneChapter.aspx?chapter=347",
+      "src": [
+        "mo-rsmo-347-010"
+      ]
+    },
+    "formation": {
+      "document": "Articles of Organization",
+      "formId": "Form LLC-1",
+      "formUrl": "https://www.sos.mo.gov/CMSImages/Business/llc1.pdf",
+      "methods": [
+        "online",
+        "mail",
+        "in-person"
+      ],
+      "fees": [
+        {
+          "method": "online",
+          "amount": 50,
+          "note": "Filed on the Secretary of State's online business filing site. The payment vendor adds a convenience fee of 2% + $0.25 for credit cards or $0.50 for e-checks.",
+          "src": [
+            "mo-sos-fees",
+            "mo-sos-faqs",
+            "mo-sos-epay"
+          ]
+        },
+        {
+          "method": "mail",
+          "amount": 105,
+          "note": "Pay by check made payable to \"Secretary of State\"",
+          "src": [
+            "mo-sos-fees",
+            "mo-llc1"
+          ]
+        },
+        {
+          "method": "in-person",
+          "amount": 105,
+          "note": "At the main office in Jefferson City. Branch offices in St. Louis, Kansas City and Springfield accept some filings; call ahead.",
+          "src": [
+            "mo-sos-fees",
+            "mo-sos-contact"
+          ]
+        }
+      ],
+      "processing": [
+        {
+          "method": "online",
+          "time": "Many online filings are processed immediately after submission",
+          "src": [
+            "mo-sos-corporations"
+          ]
+        },
+        {
+          "method": "in-person",
+          "time": "Documents in proper form can almost always be filed while you wait",
+          "src": [
+            "mo-sos-contact"
+          ]
+        },
+        {
+          "method": "mail",
+          "time": "Processed in the order received",
+          "src": [
+            "mo-sos-contact"
+          ]
+        }
+      ],
+      "expedite": [],
+      "notes": [
+        {
+          "text": "Filing online saves $55: $50 online versus $105 on paper.",
+          "src": [
+            "mo-sos-faqs",
+            "mo-sos-fees"
+          ]
+        },
+        {
+          "text": "If an organizer who is listed as a member in the operating agreement is on active military duty (including the Missouri National Guard) and lives in Missouri, the filing fee and the name reservation fee are waived. Online filing can't apply the waiver, but the office will refund the fee if you contact it the same day; otherwise file on paper with proof of service.",
+          "src": [
+            "mo-sos-soldiers",
+            "mo-rsmo-347-179"
+          ]
+        },
+        {
+          "text": "The online system takes up to five organizers. With six or more, you have to file on paper.",
+          "src": [
+            "mo-guide-llc"
+          ]
+        },
+        {
+          "text": "You can choose an effective date up to 90 days after the filing date.",
+          "src": [
+            "mo-llc1",
+            "mo-rsmo-347-037"
+          ]
+        }
+      ],
+      "src": [
+        "mo-llc1",
+        "mo-sos-fees",
+        "mo-rsmo-347-039"
+      ]
+    },
+    "nameReservation": {
+      "available": true,
+      "fee": 25,
+      "duration": "60 days, renewable twice for a total of 180 days. After that you can't reserve the same name again.",
+      "src": [
+        "mo-sos-start",
+        "mo-sos-fees",
+        "mo-sos-faqs"
+      ]
+    },
+    "registeredAgent": {
+      "physicalAddressRequired": true,
+      "whoMayServe": "Your registered agent can be an individual who lives in Missouri or a corporation authorized to do business in Missouri. Either way, the agent's business office must be the LLC's registered office: a physical Missouri location where legal papers can be served. A P.O. box is allowed only alongside a street address in the same city, and retail mailbox stores such as the UPS Store aren't allowed.",
+      "canBeOwnAgent": true,
+      "ownAgentConditions": "if you live in Missouri and your business office is the LLC's registered office",
+      "notes": [
+        {
+          "text": "If the LLC fails to keep a registered agent, the Secretary of State becomes its agent for service of process, and the failure can lead to the cancellation of the LLC's registration.",
+          "src": [
+            "mo-rsmo-347-033",
+            "mo-sos-generalinfo"
+          ]
+        },
+        {
+          "text": "A new registered agent must consent in writing, and the consent goes with the statement of change you file.",
+          "src": [
+            "mo-sos-faqs"
+          ]
+        }
+      ],
+      "statute": "RSMo 347.030",
+      "src": [
+        "mo-rsmo-347-030",
+        "mo-sos-faqs",
+        "mo-sos-generalinfo"
+      ]
+    },
+    "recurring": [],
+    "recurringNote": {
+      "text": "Missouri LLCs don't file an annual report with the Secretary of State. You do have to keep a registered agent and registered office in Missouri and file a statement of change ($10) when either one changes.",
+      "src": [
+        "mo-sos-faqs",
+        "mo-sos-generalinfo",
+        "mo-sos-fees"
+      ]
+    },
+    "privacy": {
+      "membersListedInFormation": false,
+      "details": "The Articles of Organization give the LLC's name, purpose, registered agent and office, whether members or managers run it, and the name and street address of each organizer, all of whom sign. Organizers don't have to be members or managers, and the Articles don't name the members or managers.",
+      "src": [
+        "mo-rsmo-347-039",
+        "mo-llc1",
+        "mo-sos-faqs"
+      ]
+    },
+    "publication": {
+      "required": false,
+      "details": "Missouri law doesn't require new LLCs to publish a notice in a newspaper. The LLC is formed when the Secretary of State files the Articles of Organization, or on a later date the Articles set, up to 90 days after filing.",
+      "src": [
+        "mo-rsmo-347-037"
+      ]
+    },
+    "operatingAgreement": {
+      "requiredByStatute": true,
+      "details": "Missouri's LLC Act says the members shall adopt an operating agreement. It can be written or oral, or a written declaration by a sole member. The Secretary of State won't accept it for filing.",
+      "src": [
+        "mo-rsmo-347-081",
+        "mo-rsmo-347-015",
+        "mo-sos-faqs"
+      ]
+    },
+    "foreignRegistration": {
+      "document": "Application for Registration of a Foreign Limited Liability Company (Form LLC-4)",
+      "fee": 105,
+      "note": "Include a certificate of good standing from your home state dated within 60 days. A foreign LLC that must register but doesn't can't maintain a lawsuit in Missouri and faces a fine of at least $1,000.",
+      "src": [
+        "mo-llc4",
+        "mo-sos-fees",
+        "mo-sos-faqs"
+      ]
+    },
+    "otherFees": [
+      {
+        "item": "Certificate of good standing",
+        "amount": 10,
+        "src": [
+          "mo-sos-fees"
+        ]
+      },
+      {
+        "item": "Amendment of Articles of Organization",
+        "amount": 25,
+        "src": [
+          "mo-sos-fees"
+        ]
+      },
+      {
+        "item": "Change of registered agent or registered office",
+        "amount": 10,
+        "src": [
+          "mo-sos-fees"
+        ]
+      },
+      {
+        "item": "Statement of correction",
+        "amount": 10,
+        "src": [
+          "mo-sos-fees"
+        ]
+      },
+      {
+        "item": "Notice of winding up",
+        "amount": 25,
+        "note": "Must be on record before the Articles of Termination are accepted",
+        "src": [
+          "mo-sos-fees",
+          "mo-sos-forms"
+        ]
+      },
+      {
+        "item": "Articles of Termination (closing the LLC)",
+        "amount": 25,
+        "src": [
+          "mo-sos-fees"
+        ]
+      },
+      {
+        "item": "Preclearance examination of a document",
+        "amount": 55,
+        "src": [
+          "mo-sos-fees",
+          "mo-sos-start"
+        ]
+      },
+      {
+        "item": "Fictitious name registration (DBA)",
+        "amount": 7,
+        "src": [
+          "mo-sos-fees"
+        ]
+      }
+    ]
+  },
+  "changes": []
+}

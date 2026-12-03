@@ -1,0 +1,417 @@
+{
+  "slug": "tennessee",
+  "name": "Tennessee",
+  "abbr": "TN",
+  "status": "verified",
+  "lastVerified": "2026-12-03",
+  "sources": [
+    {
+      "id": "tn-sos-businesses",
+      "title": "Business Services",
+      "publisher": "Tennessee Secretary of State",
+      "url": "https://sos.tn.gov/businesses",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "tn-sos-tncab",
+      "title": "TNCaB: Tennessee's Charity and Business Filing System",
+      "publisher": "Tennessee Secretary of State",
+      "url": "https://tncab.tnsos.gov/portal",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "tn-sos-faqs",
+      "title": "All Frequently Asked Questions for Businesses",
+      "publisher": "Tennessee Secretary of State",
+      "url": "https://sos.tn.gov/businesses/faqs",
+      "accessed": "2026-12-03",
+      "kind": "faq"
+    },
+    {
+      "id": "tn-sos-forms-fees",
+      "title": "Business Forms & Fees",
+      "publisher": "Tennessee Secretary of State",
+      "url": "https://sos.tn.gov/businesses/services/business-forms-fees",
+      "accessed": "2026-12-03",
+      "kind": "fee-schedule"
+    },
+    {
+      "id": "tn-sos-ss4270",
+      "title": "Articles of Organization, Limited Liability Company (Form SS-4270, form and instructions)",
+      "publisher": "Tennessee Secretary of State",
+      "url": "https://sos-prod.tnsosgovfiles.com/s3fs-public/document/SS-4270%20LLC_0.pdf",
+      "accessed": "2026-12-03",
+      "kind": "form"
+    },
+    {
+      "id": "tn-sos-ss9425",
+      "title": "Application for Name Reservation (Form SS-9425, form and instructions)",
+      "publisher": "Tennessee Secretary of State",
+      "url": "https://sos-prod.tnsosgovfiles.com/s3fs-public/document/SS-9425.pdf?VersionId=dS26ayzZlGVbTpTzIty_9phUz9t91Es8",
+      "accessed": "2026-12-03",
+      "kind": "form"
+    },
+    {
+      "id": "tn-sos-ss9410",
+      "title": "Application for Reinstatement Following Administrative Dissolution/Revocation (Form SS-9410, form and instructions)",
+      "publisher": "Tennessee Secretary of State",
+      "url": "https://sos-prod.tnsosgovfiles.com/s3fs-public/document/SS-9410%20Reinstatement_3.pdf?VersionId=8c3mQuboQwPQ.0OJSDUf5MjdrBuYlrQX",
+      "accessed": "2026-12-03",
+      "kind": "form"
+    },
+    {
+      "id": "tn-sos-ss4233",
+      "title": "Application for Certificate of Authority, Foreign Limited Liability Company (Form SS-4233, form and instructions)",
+      "publisher": "Tennessee Secretary of State",
+      "url": "https://sos-prod.tnsosgovfiles.com/s3fs-public/document/SS-4233%20COA%20LLC_0.pdf?VersionId=Yf5Pmfnf25fLEne_HGVwXUhIaVXBp5Rk",
+      "accessed": "2026-12-03",
+      "kind": "form"
+    },
+    {
+      "id": "tn-sos-annual-report-howto",
+      "title": "Create an Account in TNCaB to File an Annual Report",
+      "publisher": "Tennessee Secretary of State",
+      "url": "https://sos.tn.gov/businesses/pages/create-an-account-in-tncab-to-file-an-annual-report",
+      "accessed": "2026-12-03",
+      "kind": "instructions"
+    },
+    {
+      "id": "tn-dor-fae",
+      "title": "Franchise & Excise Tax",
+      "publisher": "Tennessee Department of Revenue",
+      "url": "https://www.tn.gov/revenue/taxes/franchise---excise-tax.html",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "tn-dor-fae-due-dates",
+      "title": "Franchise & Excise Tax: Due Dates and Tax Rates",
+      "publisher": "Tennessee Department of Revenue",
+      "url": "https://www.tn.gov/revenue/taxes/franchise---excise-tax/due-dates-and-tax-rates.html",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "tn-dor-fae-exempt",
+      "title": "Entities Exempt from Franchise & Excise Tax",
+      "publisher": "Tennessee Department of Revenue",
+      "url": "https://www.tn.gov/revenue/taxes/franchise---excise-tax/exemptions/exempt-entities.html",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "tn-dor-fae-fonce",
+      "title": "Family-Owned Non-Corporate Entities (FONCE)",
+      "publisher": "Tennessee Department of Revenue",
+      "url": "https://www.tn.gov/revenue/taxes/franchise---excise-tax/exemptions/exemption-fonce.html",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "tn-dor-fae-manual",
+      "title": "Franchise & Excise Tax Manual (June 2025)",
+      "publisher": "Tennessee Department of Revenue",
+      "url": "https://www.tn.gov/content/dam/tn/revenue/documents/tax_manuals/june-2025/Frachise-Excise-Tax-Manual.pdf",
+      "accessed": "2026-12-03",
+      "kind": "instructions"
+    },
+    {
+      "id": "tn-pc-2005-286",
+      "title": "Public Chapter No. 286 (2005), enacting the Tennessee Revised Limited Liability Company Act (text as enacted)",
+      "publisher": "Tennessee General Assembly",
+      "url": "https://www.capitol.tn.gov/Bills/104/Chapter/PC0286.pdf",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    }
+  ],
+  "agency": {
+    "name": "Tennessee Secretary of State, Division of Business and Charitable Organizations",
+    "url": "https://sos.tn.gov/businesses",
+    "onlineFilingUrl": "https://tncab.tnsos.gov/portal",
+    "businessSearchUrl": "https://tncab.tnsos.gov/portal/business-entity-search",
+    "src": [
+      "tn-sos-businesses",
+      "tn-sos-tncab",
+      "tn-sos-faqs",
+      "tn-sos-ss4270"
+    ]
+  },
+  "llc": {
+    "statute": {
+      "citation": "Tennessee Revised Limited Liability Company Act, Tenn. Code Ann. Title 48, Chapter 249",
+      "url": "https://www.capitol.tn.gov/Bills/104/Chapter/PC0286.pdf",
+      "src": [
+        "tn-pc-2005-286",
+        "tn-sos-ss4270"
+      ]
+    },
+    "formation": {
+      "document": "Articles of Organization",
+      "formId": "SS-4270",
+      "formUrl": "https://sos-prod.tnsosgovfiles.com/s3fs-public/document/SS-4270%20LLC_0.pdf",
+      "methods": [
+        "online",
+        "mail",
+        "in-person"
+      ],
+      "fees": [
+        {
+          "method": "online",
+          "amount": 300,
+          "note": "$50 per member, $300 minimum. Filed in TNCaB and paid by credit card, debit card or e-check, which adds a convenience fee.",
+          "src": [
+            "tn-sos-ss4270",
+            "tn-sos-forms-fees"
+          ]
+        },
+        {
+          "method": "mail",
+          "amount": 300,
+          "note": "$50 per member, $300 minimum. Pay by check, cashier's check or money order payable to the Tennessee Secretary of State.",
+          "src": [
+            "tn-sos-ss4270"
+          ]
+        },
+        {
+          "method": "in-person",
+          "amount": 300,
+          "note": "$50 per member, $300 minimum. At the Customer Service Counter in Nashville; cash is accepted only for walk-in filings.",
+          "src": [
+            "tn-sos-ss4270"
+          ]
+        }
+      ],
+      "processing": [],
+      "expedite": [],
+      "notes": [
+        {
+          "text": "The filing fee depends on how many members the LLC has on the filing date: $50 per member, with a $300 minimum and a $3,000 maximum. Up to six members costs $300; ten members costs $500. An LLC whose Articles bar it from doing business in Tennessee pays $300 however many members it has.",
+          "src": [
+            "tn-sos-ss4270"
+          ]
+        },
+        {
+          "text": "Forming the LLC also makes it subject to Tennessee's franchise and excise taxes from its formation date, including a $100 minimum franchise tax every year. Register with the Department of Revenue within 15 days of becoming subject to the tax.",
+          "src": [
+            "tn-dor-fae-manual",
+            "tn-dor-fae"
+          ]
+        },
+        {
+          "text": "The Articles ask for a business email address, and the Secretary of State sends all reminders by email. They also ask for up to three NAICS codes describing the business.",
+          "src": [
+            "tn-sos-ss4270"
+          ]
+        },
+        {
+          "text": "You can set a delayed effective date up to 90 days after filing.",
+          "src": [
+            "tn-sos-ss4270"
+          ]
+        }
+      ],
+      "src": [
+        "tn-sos-ss4270",
+        "tn-sos-forms-fees"
+      ]
+    },
+    "nameReservation": {
+      "available": true,
+      "fee": 20,
+      "duration": "4 months (120 days)",
+      "src": [
+        "tn-sos-ss9425",
+        "tn-sos-forms-fees"
+      ]
+    },
+    "registeredAgent": {
+      "physicalAddressRequired": true,
+      "whoMayServe": "Your registered agent can be an individual who lives in Tennessee, or a corporation, LLC or registered limited liability partnership that's formed in Tennessee or authorized to do business there. The registered office must be a Tennessee street address, not a post office box, and the agent must keep a business office at that address.",
+      "canBeOwnAgent": true,
+      "ownAgentConditions": "if you live in Tennessee",
+      "notes": [
+        {
+          "text": "An LLC that's left without a registered agent can be administratively dissolved.",
+          "src": [
+            "tn-sos-faqs"
+          ]
+        }
+      ],
+      "src": [
+        "tn-pc-2005-286",
+        "tn-sos-ss4270",
+        "tn-sos-faqs"
+      ]
+    },
+    "recurring": [
+      {
+        "id": "annual-report",
+        "name": "Annual Report",
+        "agency": "Tennessee Secretary of State",
+        "frequency": "annual",
+        "fee": {
+          "amount": 300,
+          "basis": "minimum",
+          "formula": "$50 per member, with a $300 minimum and a $3,000 maximum. An LLC with six or fewer members pays $300."
+        },
+        "due": {
+          "type": "fixed",
+          "month": 4,
+          "day": 1
+        },
+        "dueText": "Due on or before the first day of the fourth month after your LLC's fiscal year ends, which is April 1 for a December fiscal year end. If your Articles don't name a fiscal year end month, the Secretary of State uses December.",
+        "consequence": "Not filing an annual report is a ground for administrative dissolution, and the LLC is then shown as inactive. To reinstate, you first get tax clearance from the Department of Revenue, then file an Application for Reinstatement ($70).",
+        "howToFile": "Online in TNCaB, where you need to create an account first. You can pay online or print a voucher and mail it with a check.",
+        "filingUrl": "https://tncab.tnsos.gov/portal",
+        "src": [
+          "tn-sos-ss4270",
+          "tn-sos-faqs",
+          "tn-sos-annual-report-howto",
+          "tn-sos-ss9410"
+        ]
+      },
+      {
+        "id": "franchise-excise-tax",
+        "name": "Franchise and Excise Tax (Form FAE170)",
+        "agency": "Tennessee Department of Revenue",
+        "frequency": "annual",
+        "fee": {
+          "amount": 100,
+          "basis": "minimum",
+          "formula": "Two taxes filed on one return. Franchise tax is 0.25% of the LLC's Tennessee net worth, with a $100 minimum that applies even if the LLC is inactive. Excise tax is 6.5% of its Tennessee taxable income. A single-member LLC owned by an individual files its own return; only a single-member LLC owned by a corporation is disregarded. Some LLCs are exempt, including obligated member entities (every member elects to be personally liable for the LLC's debts) and family-owned non-corporate entities (at least 95% family-owned, with at least 66.67% of activity from passive investment income or farming). They must apply on Form FAE183 and renew every year."
+        },
+        "due": {
+          "type": "fixed",
+          "month": 4,
+          "day": 15
+        },
+        "dueText": "Due on the 15th day of the fourth month after your tax year ends, which is April 15 for a calendar-year LLC. A seven-month extension is available. If your combined franchise and excise tax is $5,000 or more in both the prior and current year, you also make quarterly estimated payments.",
+        "firstDue": "The LLC is subject to the tax from the date it's formed. Register with the Department of Revenue within 15 days of becoming subject to the tax; registration is free.",
+        "late": "A delinquency penalty of 5% of the tax due for each month or part of a month it's late, up to 25%, with a $15 minimum.",
+        "consequence": "Not filing returns or paying the tax can lead to revocation of the LLC's charter. The Secretary of State also needs tax clearance from the Department of Revenue before it will reinstate an LLC or issue a certificate of existence.",
+        "howToFile": "Register for franchise and excise tax on the Tennessee Taxpayer Access Point (TNTAP), then file Form FAE170 each year.",
+        "filingUrl": "https://tntap.tn.gov/eservices/_/",
+        "src": [
+          "tn-dor-fae",
+          "tn-dor-fae-due-dates",
+          "tn-dor-fae-manual",
+          "tn-dor-fae-exempt",
+          "tn-dor-fae-fonce",
+          "tn-sos-faqs"
+        ]
+      }
+    ],
+    "privacy": {
+      "membersListedInFormation": false,
+      "details": "The Articles of Organization give the number of members on the filing date, not their names, along with the principal office, registered agent, a business email and the organizer's signature. Listing members or managers under \"Other Provisions\" is optional. Everything on the form is public record.",
+      "src": [
+        "tn-sos-ss4270",
+        "tn-pc-2005-286"
+      ]
+    },
+    "publication": {
+      "required": false,
+      "details": "Tennessee's LLC Act doesn't require a newspaper notice to form an LLC. The LLC exists when the Secretary of State files its Articles, or on a delayed date no more than 90 days later.",
+      "src": [
+        "tn-pc-2005-286",
+        "tn-sos-ss4270"
+      ]
+    },
+    "operatingAgreement": {
+      "requiredByStatute": false,
+      "details": "Under the Tennessee Revised LLC Act, the members may enter into an operating agreement, and it doesn't have to be in writing unless the Articles or a written part of the agreement require it. A single-member LLC may adopt one.",
+      "src": [
+        "tn-pc-2005-286"
+      ]
+    },
+    "foreignRegistration": {
+      "document": "Application for Certificate of Authority",
+      "fee": 300,
+      "note": "$50 per member on the filing date, with a $300 minimum and a $3,000 maximum",
+      "src": [
+        "tn-sos-ss4233",
+        "tn-sos-forms-fees"
+      ]
+    },
+    "otherFees": [
+      {
+        "item": "Application for Reinstatement Following Administrative Dissolution",
+        "amount": 70,
+        "note": "Needs tax clearance from the Department of Revenue first",
+        "src": [
+          "tn-sos-ss9410",
+          "tn-sos-forms-fees"
+        ]
+      },
+      {
+        "item": "Articles of Amendment to LLC Articles of Organization",
+        "amount": 20,
+        "src": [
+          "tn-sos-forms-fees"
+        ]
+      },
+      {
+        "item": "Statement of Change of Registered Agent/Office",
+        "amount": 20,
+        "src": [
+          "tn-sos-forms-fees"
+        ]
+      },
+      {
+        "item": "Change of Business Information",
+        "amount": 0,
+        "src": [
+          "tn-sos-forms-fees"
+        ]
+      },
+      {
+        "item": "Application for Use of Indistinguishable Name",
+        "amount": 20,
+        "src": [
+          "tn-sos-forms-fees",
+          "tn-sos-ss4270"
+        ]
+      },
+      {
+        "item": "Application for Registration of Assumed Name",
+        "amount": 20,
+        "src": [
+          "tn-sos-forms-fees"
+        ]
+      },
+      {
+        "item": "Request for a certificate or certified copies",
+        "amount": 20,
+        "note": "Additional fees may apply",
+        "src": [
+          "tn-sos-forms-fees"
+        ]
+      },
+      {
+        "item": "Notice of Dissolution",
+        "amount": 20,
+        "src": [
+          "tn-sos-forms-fees"
+        ]
+      },
+      {
+        "item": "Articles of Termination of Existence",
+        "amount": 20,
+        "src": [
+          "tn-sos-forms-fees"
+        ]
+      }
+    ]
+  },
+  "changes": [
+    {
+      "date": "2024-01-01",
+      "summary": "Public Chapter 950 (2024) repealed the property measure of the franchise tax for tax years ending on or after January 1, 2024. The franchise tax is now based on net worth only, still with a $100 minimum.",
+      "src": [
+        "tn-dor-fae-manual"
+      ]
+    }
+  ]
+}

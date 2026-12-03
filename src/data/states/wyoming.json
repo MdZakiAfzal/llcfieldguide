@@ -259,6 +259,13 @@
     },
     "otherFees": [
       {
+        "item": "Appointment of new registered agent and office",
+        "amount": 5,
+        "src": [
+          "wy-fee-schedule"
+        ]
+      },
+      {
         "item": "Certificate of good standing (online)",
         "amount": 0,
         "note": "Free to download from WyoBiz",

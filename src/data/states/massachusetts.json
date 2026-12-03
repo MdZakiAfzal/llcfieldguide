@@ -1,0 +1,379 @@
+{
+  "slug": "massachusetts",
+  "name": "Massachusetts",
+  "abbr": "MA",
+  "status": "verified",
+  "lastVerified": "2026-12-03",
+  "sources": [
+    {
+      "id": "ma-sec-corp-home",
+      "title": "Corporations Division",
+      "publisher": "Secretary of the Commonwealth of Massachusetts",
+      "url": "https://www.sec.state.ma.us/divisions/corporations/corporations.htm",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "ma-sec-llc-page",
+      "title": "Limited Liability Company Information",
+      "publisher": "Secretary of the Commonwealth of Massachusetts",
+      "url": "https://www.sec.state.ma.us/divisions/corporations/filing-by-subject/limited-liability/corporations-limited-liability-company.htm",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "ma-sec-fees",
+      "title": "Corporations Division Filing Fees",
+      "publisher": "Secretary of the Commonwealth of Massachusetts",
+      "url": "https://www.sec.state.ma.us/divisions/corporations/general-information/corporations-filing-fees.htm",
+      "accessed": "2026-12-03",
+      "kind": "fee-schedule"
+    },
+    {
+      "id": "ma-sec-cert-form",
+      "title": "Limited Liability Company Certificate of Organization (form)",
+      "publisher": "Secretary of the Commonwealth of Massachusetts",
+      "url": "https://www.sec.state.ma.us/divisions/corporations/download/c156c512dllccert.pdf",
+      "accessed": "2026-12-03",
+      "kind": "form"
+    },
+    {
+      "id": "ma-sec-annual-form",
+      "title": "Limited Liability Company Annual Report (form)",
+      "publisher": "Secretary of the Commonwealth of Massachusetts",
+      "url": "https://www.sec.state.ma.us/divisions/corporations/download/c156c512cdllcannual.pdf",
+      "accessed": "2026-12-03",
+      "kind": "form"
+    },
+    {
+      "id": "ma-sec-file-methods",
+      "title": "Filing Methods",
+      "publisher": "Secretary of the Commonwealth of Massachusetts",
+      "url": "https://www.sec.state.ma.us/divisions/corporations/filing-methods/corporations-file-methods.htm",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "ma-sec-fax",
+      "title": "Filing by Fax",
+      "publisher": "Secretary of the Commonwealth of Massachusetts",
+      "url": "https://www.sec.state.ma.us/divisions/corporations/filing-methods/corporations-file-by-fax.htm",
+      "accessed": "2026-12-03",
+      "kind": "instructions"
+    },
+    {
+      "id": "ma-sec-mail-walkin",
+      "title": "File by mail or walk-in",
+      "publisher": "Secretary of the Commonwealth of Massachusetts",
+      "url": "https://www.sec.state.ma.us/divisions/corporations/filing-methods/corporations-file-by-mail-or-walk-in.htm",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "ma-sec-card",
+      "title": "Credit Card and E-check Processing Instructions",
+      "publisher": "Secretary of the Commonwealth of Massachusetts",
+      "url": "https://www.sec.state.ma.us/divisions/corporations/filing-methods/corporations-credit-card-instructions.htm",
+      "accessed": "2026-12-03",
+      "kind": "instructions"
+    },
+    {
+      "id": "ma-950-cmr-112",
+      "title": "950 CMR 112.00: Limited Liability Companies",
+      "publisher": "Secretary of the Commonwealth of Massachusetts (published on Mass.gov)",
+      "url": "https://www.mass.gov/doc/950-cmr-112-limited-liability-companies/download",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "ma-mgl-156c-2",
+      "title": "General Laws, Chapter 156C, Section 2 (definitions)",
+      "publisher": "The General Court of the Commonwealth of Massachusetts",
+      "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXII/Chapter156C/Section2",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "ma-mgl-156c-5",
+      "title": "General Laws, Chapter 156C, Section 5 (office and agent for service of process in commonwealth)",
+      "publisher": "The General Court of the Commonwealth of Massachusetts",
+      "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXII/Chapter156C/Section5",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "ma-mgl-156c-12",
+      "title": "General Laws, Chapter 156C, Section 12 (certificate of organization; annual report; fees)",
+      "publisher": "The General Court of the Commonwealth of Massachusetts",
+      "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXII/Chapter156C/Section12",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "ma-mgl-156c-70",
+      "title": "General Laws, Chapter 156C, Section 70 (administrative dissolution)",
+      "publisher": "The General Court of the Commonwealth of Massachusetts",
+      "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXII/Chapter156C/Section70",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    }
+  ],
+  "agency": {
+    "name": "Secretary of the Commonwealth of Massachusetts, Corporations Division",
+    "url": "https://www.sec.state.ma.us/divisions/corporations/corporations.htm",
+    "onlineFilingUrl": "https://corp.sec.state.ma.us/corpweb/loginsystem/externallogin.aspx",
+    "businessSearchUrl": "https://corp.sec.state.ma.us/corpweb/CorpSearch/CorpSearch.aspx",
+    "src": [
+      "ma-sec-corp-home",
+      "ma-sec-llc-page"
+    ]
+  },
+  "llc": {
+    "statute": {
+      "citation": "Massachusetts General Laws, Chapter 156C (limited liability companies), with the Corporations Division's rules at 950 CMR 112.00",
+      "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXII/Chapter156C",
+      "src": [
+        "ma-mgl-156c-12",
+        "ma-950-cmr-112"
+      ]
+    },
+    "formation": {
+      "document": "Certificate of Organization",
+      "formUrl": "https://www.sec.state.ma.us/divisions/corporations/download/c156c512dllccert.pdf",
+      "methods": [
+        "online",
+        "fax",
+        "mail",
+        "in-person"
+      ],
+      "fees": [
+        {
+          "method": "online",
+          "amount": 500,
+          "note": "Pay by credit card or e-check. Online filings also carry a separate \"expedited fee\" for online processing, charged on top of the filing fee; the Corporations Division doesn't state its amount.",
+          "src": [
+            "ma-sec-fees",
+            "ma-sec-llc-page",
+            "ma-sec-card"
+          ]
+        },
+        {
+          "method": "fax",
+          "amount": 500,
+          "note": "You first create and pay for a bar-coded Fax Voucher Coversheet online (card, debit account or e-check). The separate expedited fee also applies.",
+          "src": [
+            "ma-sec-fax",
+            "ma-sec-card",
+            "ma-sec-fees"
+          ]
+        },
+        {
+          "method": "mail",
+          "amount": 500,
+          "note": "Pay by check or money order payable to the Commonwealth of Massachusetts",
+          "src": [
+            "ma-sec-fees",
+            "ma-950-cmr-112"
+          ]
+        },
+        {
+          "method": "in-person",
+          "amount": 500,
+          "note": "At One Ashburton Place, Room 1717, Boston. Cash, check or money order.",
+          "src": [
+            "ma-950-cmr-112",
+            "ma-sec-mail-walkin"
+          ]
+        }
+      ],
+      "processing": [
+        {
+          "method": "fax",
+          "time": "Generally processed the same business day, and no later than the next business day",
+          "src": [
+            "ma-sec-fax"
+          ]
+        }
+      ],
+      "expedite": [],
+      "notes": [
+        {
+          "text": "The $500 fee is set by statute, and your LLC pays the same $500 every year for its annual report.",
+          "src": [
+            "ma-mgl-156c-12"
+          ]
+        },
+        {
+          "text": "The certificate must name at least one person authorized to sign filings if the LLC has no managers. Your resident agent must consent in writing, on the certificate or attached to it.",
+          "src": [
+            "ma-mgl-156c-12",
+            "ma-sec-cert-form"
+          ]
+        },
+        {
+          "text": "The LLC is formed when the Certificate of Organization is filed, or on a later date you specify in it.",
+          "src": [
+            "ma-mgl-156c-12",
+            "ma-sec-llc-page"
+          ]
+        }
+      ],
+      "src": [
+        "ma-sec-llc-page",
+        "ma-mgl-156c-12",
+        "ma-950-cmr-112",
+        "ma-sec-file-methods"
+      ]
+    },
+    "nameReservation": {
+      "available": true,
+      "fee": 30,
+      "duration": "60 days; you can extend it once for another 60 days for $30",
+      "src": [
+        "ma-950-cmr-112",
+        "ma-sec-fees"
+      ]
+    },
+    "registeredAgent": {
+      "physicalAddressRequired": true,
+      "whoMayServe": "Massachusetts calls this the resident agent. Under the LLC Act, it must be an individual who lives in Massachusetts, a Massachusetts corporation, or an out-of-state corporation authorized to do business in Massachusetts. The agent's office must be a street address; a post office address isn't enough.",
+      "canBeOwnAgent": true,
+      "ownAgentConditions": "if you live in Massachusetts",
+      "notes": [
+        {
+          "text": "Changing your resident agent or its address is free online and costs $25 on paper or by fax.",
+          "src": [
+            "ma-sec-fees",
+            "ma-sec-llc-page"
+          ]
+        }
+      ],
+      "statute": "M.G.L. c. 156C, § 5",
+      "src": [
+        "ma-mgl-156c-5",
+        "ma-950-cmr-112"
+      ]
+    },
+    "recurring": [
+      {
+        "id": "annual-report",
+        "name": "Annual Report",
+        "agency": "Secretary of the Commonwealth, Corporations Division",
+        "frequency": "annual",
+        "fee": {
+          "amount": 500,
+          "basis": "flat"
+        },
+        "due": {
+          "type": "other"
+        },
+        "dueText": "Due every year on or before the anniversary of the date your Certificate of Organization was filed.",
+        "dueShort": "Formation anniversary date",
+        "firstDue": "On or before the first anniversary of the date your Certificate of Organization was filed.",
+        "consequence": "The Corporations Division's fee list shows no late fee for LLC annual reports. If the LLC doesn't file annual reports for two years in a row, the Secretary can start administrative dissolution: you get a written notice and 90 days to fix it. A dissolved LLC can only wind up its affairs. To reinstate, you file all the annual reports you owe plus an Application for Reinstatement ($100).",
+        "howToFile": "Online, by fax, by mail or in person. The report repeats everything in your Certificate of Organization and can update most of it, but a change of resident agent or its office needs its own filing.",
+        "filingUrl": "https://corp.sec.state.ma.us/corpweb/loginsystem/externallogin.aspx",
+        "src": [
+          "ma-sec-llc-page",
+          "ma-950-cmr-112",
+          "ma-mgl-156c-12",
+          "ma-mgl-156c-70",
+          "ma-sec-fees"
+        ]
+      }
+    ],
+    "privacy": {
+      "membersListedInFormation": false,
+      "details": "The Certificate of Organization gives the LLC's Massachusetts office address, its business purpose, its resident agent, and the name and address of each manager, if any. If there are no managers, it must name at least one person authorized to sign filings. It doesn't require a list of members. Every annual report repeats this information, and filings are available on the Secretary's website.",
+      "src": [
+        "ma-mgl-156c-12",
+        "ma-sec-cert-form",
+        "ma-950-cmr-112"
+      ]
+    },
+    "publication": {
+      "required": false,
+      "details": "Massachusetts doesn't require a newspaper notice to form an LLC. The LLC is formed when its Certificate of Organization is filed, or on a later date stated in it.",
+      "src": [
+        "ma-mgl-156c-12"
+      ]
+    },
+    "operatingAgreement": {
+      "requiredByStatute": false,
+      "details": "Massachusetts law defines the operating agreement as any written or oral agreement of the members about the LLC's affairs and business.",
+      "src": [
+        "ma-mgl-156c-2"
+      ]
+    },
+    "foreignRegistration": {
+      "document": "Application for Registration",
+      "fee": 500,
+      "note": "File within 10 days after you start doing business in Massachusetts, with a certificate of good standing or legal existence from your home state issued within the last 90 days. Foreign LLCs also file a $500 annual report.",
+      "src": [
+        "ma-950-cmr-112",
+        "ma-sec-fees"
+      ]
+    },
+    "otherFees": [
+      {
+        "item": "Certificate of Amendment",
+        "amount": 100,
+        "src": [
+          "ma-sec-fees",
+          "ma-950-cmr-112"
+        ]
+      },
+      {
+        "item": "Restated Certificate",
+        "amount": 100,
+        "src": [
+          "ma-sec-fees",
+          "ma-950-cmr-112"
+        ]
+      },
+      {
+        "item": "Certificate of Cancellation",
+        "amount": 100,
+        "src": [
+          "ma-sec-fees",
+          "ma-950-cmr-112"
+        ]
+      },
+      {
+        "item": "Reinstatement following administrative dissolution",
+        "amount": 100,
+        "note": "Plus every annual report owed",
+        "src": [
+          "ma-sec-fees",
+          "ma-sec-llc-page"
+        ]
+      },
+      {
+        "item": "Change of resident agent or office",
+        "amount": 25,
+        "note": "On paper or by fax; free online",
+        "src": [
+          "ma-sec-fees",
+          "ma-sec-llc-page"
+        ]
+      },
+      {
+        "item": "Certificate of good standing",
+        "amount": 25,
+        "src": [
+          "ma-sec-fees",
+          "ma-950-cmr-112"
+        ]
+      },
+      {
+        "item": "Certificate of existence",
+        "amount": 12,
+        "src": [
+          "ma-sec-fees",
+          "ma-950-cmr-112"
+        ]
+      }
+    ]
+  },
+  "changes": []
+}

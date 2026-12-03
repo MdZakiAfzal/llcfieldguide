@@ -1,0 +1,461 @@
+{
+  "slug": "maryland",
+  "name": "Maryland",
+  "abbr": "MD",
+  "status": "verified",
+  "lastVerified": "2026-12-03",
+  "sources": [
+    {
+      "id": "md-sdat-businesses",
+      "title": "Business Services",
+      "publisher": "Maryland State Department of Assessments and Taxation",
+      "url": "https://dat.maryland.gov/businesses/Pages/default.aspx",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "md-articles-form",
+      "title": "Articles of Organization for a Limited Liability Company (form and instructions, Rev. 05/2026)",
+      "publisher": "Maryland State Department of Assessments and Taxation",
+      "url": "https://dat.maryland.gov/Documents/Accessible%20Documents/Charter%20-%20Create%20or%20Start%20a%20Business/Articles%20of%20Organization%20for%20a%20Limited%20Liability%20Company_0526-A.pdf",
+      "accessed": "2026-12-03",
+      "kind": "form"
+    },
+    {
+      "id": "md-mbe-portal",
+      "title": "Maryland Business Express: Registrations & Filings",
+      "publisher": "Maryland State Department of Assessments and Taxation",
+      "url": "https://egov.maryland.gov/BusinessExpress",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "md-mbe-fees",
+      "title": "Maryland Business Express: Fee Schedule",
+      "publisher": "Maryland State Department of Assessments and Taxation",
+      "url": "https://egov.maryland.gov/BusinessExpress/Payment/FeesSchedule",
+      "accessed": "2026-12-03",
+      "kind": "fee-schedule"
+    },
+    {
+      "id": "md-mbe-processing",
+      "title": "Maryland Business Express: Processing Times",
+      "publisher": "Maryland State Department of Assessments and Taxation",
+      "url": "https://egov.maryland.gov/BusinessExpress/Home/ProcessingTimes",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "md-form1",
+      "title": "2026 Form 1: Annual Report and Business Personal Property Return",
+      "publisher": "Maryland State Department of Assessments and Taxation",
+      "url": "https://dat.maryland.gov/Documents/Accessible%20Documents/BPP%20-%20Annual%20Reports%20and%20Returns/2026%20Filings%20-%20Form%201%20Business%20Entity%20Annual%20Report_0426-A.pdf",
+      "accessed": "2026-12-03",
+      "kind": "form"
+    },
+    {
+      "id": "md-forfeiture-faq",
+      "title": "Frequently Asked Forfeiture Questions",
+      "publisher": "Maryland State Department of Assessments and Taxation",
+      "url": "https://dat.maryland.gov/businesses/Pages/Frequently-Asked-Forfeiture-Questions.aspx",
+      "accessed": "2026-12-03",
+      "kind": "faq"
+    },
+    {
+      "id": "md-entity-status",
+      "title": "What it means when a business is Not in Good Standing or Forfeited",
+      "publisher": "Maryland State Department of Assessments and Taxation",
+      "url": "https://dat.maryland.gov/Documents/Accessible%20Documents/Charter%20-%20Resource%20Docs/What%20it%20means%20when%20a%20business%20is%20Not%20in%20Good%20Standing%20or%20Forfeited%20-%20Entity%20Status_0326-A.pdf",
+      "accessed": "2026-12-03",
+      "kind": "instructions"
+    },
+    {
+      "id": "md-new-business-checklist",
+      "title": "Checklist for New Businesses",
+      "publisher": "Maryland State Department of Assessments and Taxation",
+      "url": "https://dat.maryland.gov/businesses/Pages/Maryland-Checklist-for-New-Businesses.aspx",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "md-foreign-form",
+      "title": "Limited Liability Company Registration (for non-Maryland LLCs, revised August 2024)",
+      "publisher": "Maryland State Department of Assessments and Taxation",
+      "url": "https://dat.maryland.gov/Documents/Accessible%20Documents/Charter%20-%20Foreign%20Businesses/Foreign%20Limited%20Liability%20Company%20Registration_0326-A.pdf",
+      "accessed": "2026-12-03",
+      "kind": "form"
+    },
+    {
+      "id": "md-gca-1-101",
+      "title": "Md. Code, Corporations and Associations § 1-101 (definitions, including resident agent)",
+      "publisher": "Maryland General Assembly",
+      "url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gca&section=1-101&enactments=false",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "md-gca-1-203",
+      "title": "Md. Code, Corporations and Associations § 1-203 (fees)",
+      "publisher": "Maryland General Assembly",
+      "url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gca&section=1-203&enactments=false",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "md-gca-1-505",
+      "title": "Md. Code, Corporations and Associations § 1-505 (reservation of entity name)",
+      "publisher": "Maryland General Assembly",
+      "url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gca&section=1-505&enactments=false",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "md-gca-4a-202",
+      "title": "Md. Code, Corporations and Associations § 4A-202 (formation of a limited liability company)",
+      "publisher": "Maryland General Assembly",
+      "url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gca&section=4A-202&enactments=false",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "md-gca-4a-204",
+      "title": "Md. Code, Corporations and Associations § 4A-204 (contents of articles of organization)",
+      "publisher": "Maryland General Assembly",
+      "url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gca&section=4A-204&enactments=false",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "md-gca-4a-210",
+      "title": "Md. Code, Corporations and Associations § 4A-210 (principal office and resident agent)",
+      "publisher": "Maryland General Assembly",
+      "url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gca&section=4A-210&enactments=false",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "md-gca-4a-402",
+      "title": "Md. Code, Corporations and Associations § 4A-402 (operating agreement)",
+      "publisher": "Maryland General Assembly",
+      "url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gca&section=4A-402&enactments=false",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "md-gtp-14-704",
+      "title": "Md. Code, Tax-Property § 14-704 (annual report late penalty and extension)",
+      "publisher": "Maryland General Assembly",
+      "url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gtp&section=14-704&enactments=false",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    },
+    {
+      "id": "md-gtp-7-245",
+      "title": "Md. Code, Tax-Property § 7-245 (personal property under $20,000 exempt)",
+      "publisher": "Maryland General Assembly",
+      "url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gtp&section=7-245&enactments=false",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    }
+  ],
+  "agency": {
+    "name": "Maryland State Department of Assessments and Taxation (SDAT)",
+    "url": "https://dat.maryland.gov/businesses/Pages/default.aspx",
+    "onlineFilingUrl": "https://egov.maryland.gov/BusinessExpress",
+    "businessSearchUrl": "https://egov.maryland.gov/BusinessExpress/EntitySearch",
+    "src": [
+      "md-sdat-businesses",
+      "md-mbe-portal"
+    ]
+  },
+  "llc": {
+    "statute": {
+      "citation": "Md. Code, Corporations and Associations, Title 4A (Limited Liability Companies)",
+      "url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gca&section=4A-202&enactments=false",
+      "src": [
+        "md-gca-4a-202"
+      ]
+    },
+    "formation": {
+      "document": "Articles of Organization",
+      "formUrl": "https://dat.maryland.gov/Documents/Accessible%20Documents/Charter%20-%20Create%20or%20Start%20a%20Business/Articles%20of%20Organization%20for%20a%20Limited%20Liability%20Company_0526-A.pdf",
+      "methods": [
+        "online",
+        "mail",
+        "in-person"
+      ],
+      "fees": [
+        {
+          "method": "online",
+          "amount": 100,
+          "note": "Filed through Maryland Business Express. A 3% technology fee is added to card or PayPal payments.",
+          "src": [
+            "md-mbe-fees",
+            "md-articles-form"
+          ]
+        },
+        {
+          "method": "mail",
+          "amount": 100,
+          "note": "Pay by check or money order payable to the State Department of Assessments and Taxation",
+          "src": [
+            "md-articles-form",
+            "md-gca-1-203"
+          ]
+        },
+        {
+          "method": "in-person",
+          "amount": 100,
+          "note": "Hand-deliver to the SDAT drop box at 123 Market Place, Baltimore",
+          "src": [
+            "md-articles-form",
+            "md-sdat-businesses"
+          ]
+        }
+      ],
+      "processing": [
+        {
+          "method": "online",
+          "time": "Without an expedite fee, SDAT reviews it during the second calendar month after you submit (a filing sent in November is reviewed in January)",
+          "src": [
+            "md-mbe-processing"
+          ]
+        },
+        {
+          "method": "mail",
+          "time": "6 to 8 weeks with standard service",
+          "src": [
+            "md-articles-form"
+          ]
+        }
+      ],
+      "expedite": [
+        {
+          "label": "Expedited",
+          "amount": 50,
+          "time": "First review within 7 to 14 business days",
+          "src": [
+            "md-mbe-processing",
+            "md-mbe-fees",
+            "md-articles-form"
+          ]
+        },
+        {
+          "label": "Rush, filed online",
+          "amount": 325,
+          "time": "Submitted before 2:30 p.m. on a business day: reviewed within three hours. Submitted later or outside business hours: reviewed the next business day.",
+          "src": [
+            "md-mbe-processing",
+            "md-mbe-fees"
+          ]
+        },
+        {
+          "label": "Rush, paper (drop box or in person)",
+          "amount": 425,
+          "time": "Same day: put it in the drop box at 123 Market Place, Baltimore, by 10 a.m. and pick up approved documents there by 3:45 p.m. Same-day service in person needs an appointment.",
+          "src": [
+            "md-sdat-businesses",
+            "md-gca-1-203",
+            "md-mbe-processing"
+          ]
+        }
+      ],
+      "notes": [
+        {
+          "text": "Expedite and rush fees are on top of the $100 filing fee. An expedited filing costs $150 in total, an online rush $425 and a paper rush $525.",
+          "src": [
+            "md-articles-form",
+            "md-mbe-fees"
+          ]
+        },
+        {
+          "text": "Your LLC needs a principal office address in Maryland, as well as a resident agent with a Maryland address.",
+          "src": [
+            "md-gca-4a-210",
+            "md-articles-form"
+          ]
+        },
+        {
+          "text": "SDAT staff review every filing by hand. An approved filing takes effect on the date you first submitted it. If it's returned for corrections, the review clock starts over when you resubmit, and the effective date becomes the date you fix it.",
+          "src": [
+            "md-mbe-processing"
+          ]
+        },
+        {
+          "text": "Once the Articles are approved, your LLC gets an SDAT ID: a letter followed by eight numbers. You'll need it for every annual report.",
+          "src": [
+            "md-mbe-processing",
+            "md-form1"
+          ]
+        }
+      ],
+      "src": [
+        "md-articles-form",
+        "md-mbe-fees",
+        "md-gca-1-203"
+      ]
+    },
+    "nameReservation": {
+      "available": true,
+      "fee": 25,
+      "duration": "30 days",
+      "src": [
+        "md-gca-1-505",
+        "md-gca-1-203"
+      ]
+    },
+    "registeredAgent": {
+      "physicalAddressRequired": true,
+      "whoMayServe": "Maryland calls this your resident agent. It must be an individual who lives in Maryland, or a Maryland corporation, LLC or limited partnership. The agent's address must be a physical address in Maryland; P.O. boxes aren't accepted. The agent signs the Articles of Organization to consent.",
+      "canBeOwnAgent": true,
+      "ownAgentConditions": "if you live in Maryland",
+      "notes": [
+        {
+          "text": "If the resident agent is a business, the person who signs the consent for it must give their full name and title.",
+          "src": [
+            "md-articles-form"
+          ]
+        }
+      ],
+      "statute": "Md. Code, Corps. & Ass'ns §§ 1-101(x) and 4A-210",
+      "src": [
+        "md-gca-1-101",
+        "md-gca-4a-210",
+        "md-articles-form"
+      ]
+    },
+    "recurring": [
+      {
+        "id": "annual-report",
+        "name": "Annual Report and Business Personal Property Return (Form 1)",
+        "agency": "Maryland State Department of Assessments and Taxation",
+        "frequency": "annual",
+        "fee": {
+          "amount": 300,
+          "basis": "flat"
+        },
+        "due": {
+          "type": "fixed",
+          "month": 4,
+          "day": 15
+        },
+        "dueText": "Due April 15 each year. Every LLC that existed on January 1 files, whether or not it owns any property. You can get an extension to June 15 if you request it online by April 15.",
+        "firstDue": "April 15 of the year after your LLC is formed. For example, an LLC formed in 2026 files its first report by April 15, 2027.",
+        "late": "SDAT charges a late filing penalty of up to 0.1% of the LLC's total county personal property assessment. It's at least $30 if the report is 1 to 15 days late, $40 if 16 to 30 days late and $50 if more than 30 days late, and no more than $500. Another 2% of that penalty is added for each 30 days, or part of 30 days, the report stays unfiled.",
+        "consequence": "If last year's report still isn't filed, or a late filing penalty isn't paid, SDAT mails a Final Forfeiture Notice in early October and forfeits the LLC's right to do business in Maryland and to use its name in December. Unpaid penalties go to the state's Central Collection Unit, which adds 17%.",
+        "howToFile": "File online with Maryland Business Express or mail the form with a check to SDAT's P.O. Box 17052 in Baltimore. If your LLC owns, leases or uses personal property in Maryland with a total original cost of $20,000 or more, you also complete the personal property return sections of the same form. The $300 fee is waived for a year if MarylandSaves, the state's retirement savings program, has approved your LLC for a waiver.",
+        "filingUrl": "https://egov.maryland.gov/BusinessExpress",
+        "src": [
+          "md-form1",
+          "md-gtp-14-704",
+          "md-forfeiture-faq"
+        ]
+      }
+    ],
+    "recurringNote": {
+      "text": "Maryland taxes business personal property such as furniture, fixtures, tools, machinery and equipment. SDAT values the property, and the county or town where it's located collects the tax. If all of your LLC's personal property in Maryland had a total original cost under $20,000, it isn't taxed.",
+      "src": [
+        "md-new-business-checklist",
+        "md-gtp-7-245"
+      ]
+    },
+    "privacy": {
+      "membersListedInFormation": false,
+      "details": "The Articles of Organization give the LLC's name, its Maryland principal office and its resident agent's name and address. An authorized person signs them, and so does the resident agent. Members and managers aren't listed, and on the annual report only corporations list officers and directors.",
+      "src": [
+        "md-articles-form",
+        "md-gca-4a-204",
+        "md-form1"
+      ]
+    },
+    "publication": {
+      "required": false,
+      "details": "Maryland's LLC law doesn't require new LLCs to publish a notice in a newspaper. The LLC is formed when SDAT accepts the Articles of Organization for record, or at a later time the Articles specify.",
+      "src": [
+        "md-gca-4a-202",
+        "md-gca-4a-204"
+      ]
+    },
+    "operatingAgreement": {
+      "requiredByStatute": false,
+      "details": "Maryland's LLC law lets members adopt an operating agreement but doesn't require one. Unless the Articles of Organization say otherwise, it doesn't have to be in writing.",
+      "src": [
+        "md-gca-4a-402"
+      ]
+    },
+    "foreignRegistration": {
+      "document": "Limited Liability Company Registration (for non-Maryland LLCs)",
+      "fee": 100,
+      "note": "Include proof of good standing from your home state issued within the last 60 days. If the LLC did business in Maryland before registering, add a $200 penalty.",
+      "src": [
+        "md-foreign-form",
+        "md-mbe-fees",
+        "md-gca-1-203"
+      ]
+    },
+    "otherFees": [
+      {
+        "item": "Certificate of status (good standing)",
+        "amount": 20,
+        "src": [
+          "md-mbe-fees",
+          "md-gca-1-203"
+        ]
+      },
+      {
+        "item": "Articles of Amendment",
+        "amount": 100,
+        "src": [
+          "md-mbe-fees",
+          "md-gca-1-203"
+        ]
+      },
+      {
+        "item": "Change of resident agent or principal office (resolution)",
+        "amount": 25,
+        "src": [
+          "md-mbe-fees",
+          "md-gca-1-203"
+        ]
+      },
+      {
+        "item": "Articles of Cancellation (closing the LLC)",
+        "amount": 0,
+        "src": [
+          "md-mbe-fees"
+        ]
+      },
+      {
+        "item": "Articles of Reinstatement after forfeiture",
+        "amount": 100,
+        "note": "You must also file every missing annual report and pay all outstanding penalties",
+        "src": [
+          "md-mbe-fees",
+          "md-entity-status"
+        ]
+      },
+      {
+        "item": "Certified copy of a filed document",
+        "amount": 20,
+        "src": [
+          "md-mbe-fees"
+        ]
+      },
+      {
+        "item": "Trade name filing",
+        "amount": 25,
+        "src": [
+          "md-mbe-fees"
+        ]
+      },
+      {
+        "item": "Preclearance review of a draft document",
+        "amount": 275,
+        "src": [
+          "md-gca-1-203"
+        ]
+      }
+    ]
+  },
+  "changes": []
+}

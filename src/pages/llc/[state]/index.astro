@@ -160,7 +160,7 @@ const jsonLd = [
       <Disclosure />
 
       <p>
-        To form an LLC in {s.name}, you file <strong>{f.document}</strong> with the {s.agency.name}.{' '}
+        To form an LLC in {s.name}, you file {/^Articles\b/.test(f.document) ? '' : 'a '}<strong>{f.document}</strong> with the {s.agency.name}.{' '}
         The state fee is <strong>{usd(fee)}</strong>{feesDiffer && ' (lowest filing method)'}.<Cite refs={cite(feeSrc)} />{' '}
         {rb.fixed.length > 0 ? (
           <>

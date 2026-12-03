@@ -1,0 +1,385 @@
+{
+  "slug": "colorado",
+  "name": "Colorado",
+  "abbr": "CO",
+  "status": "verified",
+  "lastVerified": "2026-12-03",
+  "sources": [
+    {
+      "id": "co-sos-business-home",
+      "title": "Business Organizations",
+      "publisher": "Colorado Secretary of State",
+      "url": "https://www.coloradosos.gov/pubs/business/businessHome.html",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "co-sos-file-a-form",
+      "title": "File a Business Document",
+      "publisher": "Colorado Secretary of State",
+      "url": "https://www.coloradosos.gov/pubs/business/fileAForm.html",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "co-sos-fees",
+      "title": "Business Organizations Fee Schedule (revised July 1, 2024)",
+      "publisher": "Colorado Secretary of State",
+      "url": "https://www.coloradosos.gov/pubs/info_center/fees/business.html",
+      "accessed": "2026-12-03",
+      "kind": "fee-schedule"
+    },
+    {
+      "id": "co-sos-forms",
+      "title": "Business Forms List (Limited liability companies)",
+      "publisher": "Colorado Secretary of State",
+      "url": "https://www.coloradosos.gov/pubs/business/forms_main.html",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "co-sos-llc-checklist",
+      "title": "What you need to file Articles of Organization for a Limited Liability Company (LLC)",
+      "publisher": "Colorado Secretary of State",
+      "url": "https://www.coloradosos.gov/pubs/business/helpFiles/LLCChecklist.pdf",
+      "accessed": "2026-12-03",
+      "kind": "instructions"
+    },
+    {
+      "id": "co-sos-online-payment",
+      "title": "Online Payment Information",
+      "publisher": "Colorado Secretary of State",
+      "url": "https://www.coloradosos.gov/pubs/business/online_payment.html",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "co-sos-faq-filing",
+      "title": "Business FAQs: Filing documents",
+      "publisher": "Colorado Secretary of State",
+      "url": "https://www.coloradosos.gov/pubs/business/FAQs/filing.html",
+      "accessed": "2026-12-03",
+      "kind": "faq"
+    },
+    {
+      "id": "co-sos-faq-efiling",
+      "title": "Business FAQs: Electronic filing",
+      "publisher": "Colorado Secretary of State",
+      "url": "https://www.coloradosos.gov/pubs/business/FAQs/efiling.html",
+      "accessed": "2026-12-03",
+      "kind": "faq"
+    },
+    {
+      "id": "co-sos-faq-reports",
+      "title": "Business FAQs: Periodic reports",
+      "publisher": "Colorado Secretary of State",
+      "url": "https://www.coloradosos.gov/pubs/business/FAQs/reports.html",
+      "accessed": "2026-12-03",
+      "kind": "faq"
+    },
+    {
+      "id": "co-sos-faq-noncompliance",
+      "title": "Business FAQs: Noncompliance",
+      "publisher": "Colorado Secretary of State",
+      "url": "https://www.coloradosos.gov/pubs/business/FAQs/status.html",
+      "accessed": "2026-12-03",
+      "kind": "faq"
+    },
+    {
+      "id": "co-sos-faq-delinquency",
+      "title": "Business FAQs: Delinquency",
+      "publisher": "Colorado Secretary of State",
+      "url": "https://www.coloradosos.gov/pubs/business/FAQs/delinquency.html",
+      "accessed": "2026-12-03",
+      "kind": "faq"
+    },
+    {
+      "id": "co-sos-faq-regagent",
+      "title": "Business FAQs: Registered agent",
+      "publisher": "Colorado Secretary of State",
+      "url": "https://www.coloradosos.gov/pubs/business/FAQs/regAgent.html",
+      "accessed": "2026-12-03",
+      "kind": "faq"
+    },
+    {
+      "id": "co-sos-ra-changes",
+      "title": "Registered Agent Requirements Effective July 1, 2025",
+      "publisher": "Colorado Secretary of State",
+      "url": "https://www.coloradosos.gov/pubs/business/RAchanges.html",
+      "accessed": "2026-12-03",
+      "kind": "agency-page"
+    },
+    {
+      "id": "co-sos-faq-names",
+      "title": "Business FAQs: Names",
+      "publisher": "Colorado Secretary of State",
+      "url": "https://www.coloradosos.gov/pubs/business/FAQs/entityNames.html",
+      "accessed": "2026-12-03",
+      "kind": "faq"
+    },
+    {
+      "id": "co-crs-title7",
+      "title": "Colorado Revised Statutes 2024, Title 7 (Corporations and Associations), including article 80 (Colorado Limited Liability Company Act) and article 90 (Colorado Corporations and Associations Act)",
+      "publisher": "Colorado General Assembly, Office of Legislative Legal Services",
+      "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-07.pdf",
+      "accessed": "2026-12-03",
+      "kind": "statute"
+    }
+  ],
+  "agency": {
+    "name": "Colorado Secretary of State",
+    "url": "https://www.coloradosos.gov/pubs/business/businessHome.html",
+    "onlineFilingUrl": "https://www.coloradosos.gov/biz/FileDoc.do",
+    "businessSearchUrl": "https://www.coloradosos.gov/biz/BusinessEntityCriteriaExt.do",
+    "src": [
+      "co-sos-business-home",
+      "co-sos-file-a-form"
+    ]
+  },
+  "llc": {
+    "statute": {
+      "citation": "Colorado Limited Liability Company Act, C.R.S. 7-80-101 and following, with the Colorado Corporations and Associations Act (C.R.S. title 7, article 90) for filings, periodic reports, registered agents and delinquency",
+      "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-07.pdf",
+      "src": [
+        "co-crs-title7"
+      ]
+    },
+    "formation": {
+      "document": "Articles of Organization",
+      "methods": [
+        "online"
+      ],
+      "fees": [
+        {
+          "method": "online",
+          "amount": 50,
+          "note": "Pay with a US-issued credit or debit card, a prepaid card or a Secretary of State prepaid account. Checks and cash aren't accepted.",
+          "src": [
+            "co-sos-fees",
+            "co-sos-llc-checklist",
+            "co-sos-online-payment"
+          ]
+        }
+      ],
+      "processing": [
+        {
+          "method": "online",
+          "time": "Filed in real time: the LLC is formed as soon as your payment goes through, unless you set a delayed effective date",
+          "src": [
+            "co-sos-faq-filing",
+            "co-sos-llc-checklist"
+          ]
+        }
+      ],
+      "expedite": [],
+      "notes": [
+        {
+          "text": "Colorado has no paper Articles of Organization. The forms list shows the Articles as online only, and the fee schedule lists no paper fee.",
+          "src": [
+            "co-sos-forms",
+            "co-sos-fees"
+          ]
+        },
+        {
+          "text": "You can set a delayed effective date up to 90 days out. Without one, the Articles take effect immediately after payment.",
+          "src": [
+            "co-sos-llc-checklist"
+          ]
+        },
+        {
+          "text": "You need written consent from anyone whose name or address you list in the Articles. Keep it for your records; you don't file it.",
+          "src": [
+            "co-sos-llc-checklist"
+          ]
+        },
+        {
+          "text": "The Secretary of State doesn't mail a copy of your filing. You can view and print it from your LLC's record in the business database.",
+          "src": [
+            "co-sos-faq-efiling",
+            "co-sos-faq-filing"
+          ]
+        }
+      ],
+      "src": [
+        "co-sos-llc-checklist",
+        "co-sos-fees",
+        "co-sos-forms",
+        "co-crs-title7"
+      ]
+    },
+    "nameReservation": {
+      "available": true,
+      "fee": 25,
+      "duration": "120 days; you can renew it for another $25",
+      "src": [
+        "co-sos-fees",
+        "co-sos-faq-names"
+      ]
+    },
+    "registeredAgent": {
+      "physicalAddressRequired": true,
+      "whoMayServe": "Your registered agent can be one individual or one business entity, and must agree to serve. An individual must be at least 18, live in Colorado or have a usual place of business there, and hold a current Colorado driver's license or ID card (or verify Colorado residency with the Secretary of State another way). An entity must be in good standing with the Secretary of State and have a usual place of business in Colorado. The agent's street address must be a physical Colorado address, not a P.O. box or commercial address.",
+      "canBeOwnAgent": true,
+      "ownAgentConditions": "if you're at least 18, live in Colorado or have a usual place of business there, and have a Colorado driver's license or ID card (or verify your residency another way)",
+      "notes": [
+        {
+          "text": "Without a Colorado driver's license or ID card, an individual agent has to request a passcode and verify a Colorado street address with a recent document such as a utility bill or bank statement. This delays the filing, and the passcode expires after 45 days.",
+          "src": [
+            "co-sos-faq-regagent",
+            "co-sos-ra-changes"
+          ]
+        },
+        {
+          "text": "Your LLC can be its own registered agent only after it's formed, in good standing and has a usual place of business in Colorado. You name another eligible agent in the Articles, then file a change.",
+          "src": [
+            "co-sos-faq-regagent",
+            "co-crs-title7"
+          ]
+        },
+        {
+          "text": "The Secretary of State can't be your registered agent.",
+          "src": [
+            "co-sos-faq-regagent"
+          ]
+        }
+      ],
+      "statute": "C.R.S. 7-90-701",
+      "src": [
+        "co-sos-faq-regagent",
+        "co-sos-ra-changes",
+        "co-crs-title7"
+      ]
+    },
+    "recurring": [
+      {
+        "id": "periodic-report",
+        "name": "Periodic Report",
+        "agency": "Colorado Secretary of State",
+        "frequency": "annual",
+        "fee": {
+          "amount": 25,
+          "basis": "flat"
+        },
+        "due": {
+          "type": "other"
+        },
+        "dueText": "Due every year. Your report month is, by default, the month your Articles of Organization took effect, shown as the \"Periodic report month\" on your LLC's record. You can file from two months before that month until the last day of the second month after it. For example, if your report month is January, the report is due by March 31.",
+        "dueShort": "By end of 2nd month after formation month",
+        "firstDue": "By the last day of the second month after the first anniversary of your formation month. An LLC formed in January 2026 files its first report by March 31, 2027.",
+        "late": "$50 late fee if you file after the due date.",
+        "consequence": "Missing the due date makes the LLC Noncompliant. You then have about two more months to file the late report; for a January report month, that's by May 31. If you still don't file, the LLC becomes Delinquent. A delinquent LLC can't sue in a Colorado court to collect its debts until it cures the delinquency, and after three years delinquent it can be dissolved. To return to good standing, you file a Statement Curing Delinquency ($100). After 400 days of delinquency, the LLC's name is released for others to use.",
+        "howToFile": "Online only. Search for your LLC in the business database, choose \"File a form\", then \"File a Periodic Report\". The report confirms your principal office and registered agent. If you sign up for email notifications, the Secretary of State emails a reminder the month before your report month, but you're responsible for filing on time either way.",
+        "filingUrl": "https://coloradosos.gov/biz/FileDocSearchCriteria.do?quitButtonDestination=BusinessFunctions",
+        "src": [
+          "co-sos-faq-reports",
+          "co-sos-faq-noncompliance",
+          "co-sos-faq-delinquency",
+          "co-sos-fees",
+          "co-crs-title7"
+        ]
+      }
+    ],
+    "privacy": {
+      "membersListedInFormation": false,
+      "details": "The Articles of Organization give the LLC's principal office, its registered agent, the name and mailing address of each person forming the LLC, and whether members or managers run it. They don't list members or managers by name. You also give the name and address of at least one individual causing the filing. Everything you file is public.",
+      "src": [
+        "co-crs-title7",
+        "co-sos-llc-checklist",
+        "co-sos-faq-filing"
+      ]
+    },
+    "publication": {
+      "required": false,
+      "details": "Colorado doesn't require a newspaper notice to form an LLC. Under the LLC Act, the LLC is formed when its Articles of Organization take effect.",
+      "src": [
+        "co-crs-title7"
+      ]
+    },
+    "operatingAgreement": {
+      "requiredByStatute": false,
+      "details": "Colorado's LLC Act defines the operating agreement as any agreement of all the members about the LLC's affairs and business, and says it doesn't have to be in writing.",
+      "src": [
+        "co-crs-title7"
+      ]
+    },
+    "foreignRegistration": {
+      "document": "Statement of Foreign Entity Authority",
+      "fee": 100,
+      "src": [
+        "co-sos-fees",
+        "co-sos-business-home"
+      ]
+    },
+    "otherFees": [
+      {
+        "item": "Periodic Report late filing penalty",
+        "amount": 50,
+        "src": [
+          "co-sos-fees"
+        ]
+      },
+      {
+        "item": "Statement Curing Delinquency",
+        "amount": 100,
+        "src": [
+          "co-sos-fees",
+          "co-sos-faq-delinquency"
+        ]
+      },
+      {
+        "item": "Reinstatement after dissolution",
+        "amount": 100,
+        "src": [
+          "co-sos-fees"
+        ]
+      },
+      {
+        "item": "Statement of Change (registered agent, principal office address or name)",
+        "amount": 10,
+        "src": [
+          "co-sos-fees"
+        ]
+      },
+      {
+        "item": "Amend Articles of Organization",
+        "amount": 25,
+        "src": [
+          "co-sos-fees"
+        ]
+      },
+      {
+        "item": "Dissolve an LLC",
+        "amount": 10,
+        "src": [
+          "co-sos-fees"
+        ]
+      },
+      {
+        "item": "Certificate of good standing",
+        "amount": 0,
+        "note": "Free online",
+        "src": [
+          "co-sos-fees"
+        ]
+      },
+      {
+        "item": "Trade Name Statement",
+        "amount": 20,
+        "note": "Renewal is $5",
+        "src": [
+          "co-sos-fees"
+        ]
+      }
+    ]
+  },
+  "changes": [
+    {
+      "date": "2025-07-01",
+      "summary": "New registered agent rules from House Bill 24-1137 took effect. An individual agent must hold a Colorado driver's license or ID card or verify Colorado residency another way, and an entity agent must be in good standing with the Secretary of State.",
+      "src": [
+        "co-sos-ra-changes",
+        "co-crs-title7"
+      ]
+    }
+  ]
+}
