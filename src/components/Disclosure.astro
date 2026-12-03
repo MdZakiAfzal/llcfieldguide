@@ -1,9 +1,15 @@
 ---
-/** Short FTC-style disclosure placed near the top of any page that can contain affiliate links. */
+/**
+ * FTC-style affiliate disclosure: one line above the content, shown only on pages that actually contain an
+ * affiliate link (pass `show`). GuidePage works this out from the rendered body; other templates pass it once
+ * they link to a provider. "Not legal or tax advice" lives in the Sources section and the footer.
+ */
+interface Props {
+  show?: boolean;
+}
+const { show = false } = Astro.props;
 ---
 
-<p class="disclosure">
-  We may earn a commission if you buy through links on this page, at no extra cost to you. It doesn't change the
-  official fees and rules shown here, which come straight from government sources. This is general information, not
-  legal or tax advice. <a href="/disclosure/">How we make money</a>.
-</p>
+{show && (
+  <p class="disclosure">Some links on this page earn us a commission, at no cost to you. <a href="/disclosure/">How we make money</a>.</p>
+)}

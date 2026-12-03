@@ -70,7 +70,7 @@ const jsonLd = [
   <div class="page has-toc">
     <article class="prose">
       {draft && <div class="box note"><strong>Draft.</strong> Only visible on the local dev server until it's verified.</div>}
-      <Disclosure />
+      <Disclosure show={body.includes('rel="sponsored')} />
       {g.takeaways.length > 0 && (
         <div class="box takeaways">
           <strong>Key points</strong>

@@ -57,12 +57,15 @@ Tokens live in `src/styles/global.css` (`:root`). Every text/background pair pas
 
 ## Signature details
 
-- **Citations:** a red superscript `[1, 4]` links each number to the source list; the cited source lights up in soft red. Keep it on every fact.
+- **Citations:** a small grey superscript `[1, 4]` links each number to the source list. It turns red on hover, and the cited source lights up in soft red. Keep it on every fact. (Red was too loud with a citation in nearly every sentence.)
 - **Verified badge + date** in every guide's header band.
 - **Stat tiles** in the header band answer the money question before the reader scrolls.
 - **Big red serif step numerals** (01, 02, 03) for step-by-step sections.
 - **50-state tile map:** verified states lit red and linked. It updates automatically as states are verified.
 - **Sand note boxes with a red left rule** for changes and gotchas. Use them sparingly.
+- **Key points** open each guide as an unboxed list under a black rule (no fill), so the page doesn't start with a box.
+- **Affiliate disclosure:** one quiet line above the content, only on pages that contain an affiliate link (`Disclosure` with `show`; guides detect it automatically). "Not legal or tax advice" sits in each page's Sources section and the footer.
+- **Breadcrumbs** leave out the current page when it's the third level or deeper; the H1 right below names it.
 
 ## Layout on phones and desktops
 

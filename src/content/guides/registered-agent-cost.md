@@ -276,14 +276,14 @@ These are the prices each company showed on its own registered agent page. Provi
 
 | Provider | Published price | Conditions on the page | Checked |
 | --- | --- | --- | --- |
-| Bizee | "$149/year" for the standalone service [[bizee-ra]] | First year included when you form your business through Bizee; "renews at $149 per year at the current rate." [[bizee-ra]] | Dec 3, 2026 |
-| doola | "$297 per year" [[doola-ra]] | The page doesn't say whether the price is per state. | Dec 3, 2026 |
-| Firstbase | "$299 per state/year" [[firstbase-ra]] | "State fees (e.g. to foreign qualify) or taxes owed are paid separately." [[firstbase-ra]] | Dec 3, 2026 |
-| Harbor Compliance | "$99 first year for new customers. Renews at $159 annually." [[harbor-ra]] | Two years prepaid is $198 and three years $297, then $159 a year. [[harbor-ra]] Priced per state. [[harbor-de]] | Dec 3, 2026 |
-| LegalZoom | "$249/year" [[legalzoom-ra]] | "Auto renews." The renewal rate is subject to change, and the price is only for first-time registered agent customers. [[legalzoom-ra]] | Dec 3, 2026 |
-| Northwest Registered Agent | "$125/year" [[northwest-ra]] | "For five or more states, it's just $100/year per state." No per-document charges, it says. [[northwest-ra]] | Nov 13, 2026 (archived copy)* |
-| Registered Agents Inc. | "$200 a year" [[rai-ra]] | Includes filing your annual report (or equivalent) at no extra cost, the page says. [[rai-ra]] | Dec 3, 2026 |
-| ZenBusiness | "$99 for year 1, then $199/yr." [[zenbusiness-ra]] | The $99 first year applies when you switch to ZenBusiness or form your LLC from that page. It "renews automatically each year at $199." [[zenbusiness-ra]] | Dec 3, 2026 |
+| [Bizee](https://bizee.com/business-management/registered-agent) | "$149/year" for the standalone service [[bizee-ra]] | First year included when you form your business through Bizee; "renews at $149 per year at the current rate." [[bizee-ra]] | Dec 3, 2026 |
+| [doola](https://www.doola.com/products/registered-agent/) | "$297 per year" [[doola-ra]] | The page doesn't say whether the price is per state. | Dec 3, 2026 |
+| [Firstbase](https://www.firstbase.io/registered-agent-service) | "$299 per state/year" [[firstbase-ra]] | "State fees (e.g. to foreign qualify) or taxes owed are paid separately." [[firstbase-ra]] | Dec 3, 2026 |
+| [Harbor Compliance](https://www.harborcompliance.com/registered-agent-service) | "$99 first year for new customers. Renews at $159 annually." [[harbor-ra]] | Two years prepaid is $198 and three years $297, then $159 a year. [[harbor-ra]] Priced per state. [[harbor-de]] | Dec 3, 2026 |
+| [LegalZoom](https://www.legalzoom.com/business/business-operations/registered-agent-overview.html) | "$249/year" [[legalzoom-ra]] | "Auto renews." The renewal rate is subject to change, and the price is only for first-time registered agent customers. [[legalzoom-ra]] | Dec 3, 2026 |
+| [Northwest Registered Agent](https://www.northwestregisteredagent.com/registered-agent) | "$125/year" [[northwest-ra]] | "For five or more states, it's just $100/year per state." No per-document charges, it says. [[northwest-ra]] | Nov 13, 2026 (archived copy)* |
+| [Registered Agents Inc.](https://www.registeredagentsinc.com/registered-agent/) | "$200 a year" [[rai-ra]] | Includes filing your annual report (or equivalent) at no extra cost, the page says. [[rai-ra]] | Dec 3, 2026 |
+| [ZenBusiness](https://www.zenbusiness.com/registered-agent/) | "$99 for year 1, then $199/yr." [[zenbusiness-ra]] | The $99 first year applies when you switch to ZenBusiness or form your LLC from that page. It "renews automatically each year at $199." [[zenbusiness-ra]] | Dec 3, 2026 |
 
 \*Northwest's site blocked our automated request, so we read the Internet Archive's November 13, 2026 copy of the same page.
 

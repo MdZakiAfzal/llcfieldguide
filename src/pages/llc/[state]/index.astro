@@ -188,13 +188,7 @@ const jsonLd = [
 
       <h2 id="quick-facts">Quick facts</h2>
       <dl class="facts">
-        <div><dt>State filing fee</dt><dd>{usd(fee)}<Cite refs={cite(feeSrc)} /></dd></div>
-        <div><dt>Formation document</dt><dd>{f.document}{f.formId && ` (${f.formId})`}</dd></div>
-        <div>
-          <dt>{tileLabel}</dt>
-          <dd>{llc.recurring.length ? tileValue : 'None'}<Cite refs={cite(recurringSrc)} /></dd>
-        </div>
-        {primary && <div><dt>{primary.name} due</dt><dd>{dueSummary(primary)}</dd></div>}
+        {/* Fee, yearly fee, due date and filing method are in the stat tiles above; only the rest goes here. */}
         <div><dt>Registered agent</dt><dd>{raRequired ? `Required, ${s.name} street address` : ra.physicalAddressRequired ? `Optional (registered office in ${s.name} required)` : 'Optional'}<Cite refs={cite(ra.src)} /></dd></div>
         <div><dt>Owners named in public filing?</dt><dd>{llc.privacy.membersListedInFormation ? 'Yes' : 'No'}<Cite refs={cite(llc.privacy.src)} /></dd></div>
         {f.processing[0] && <div><dt>Processing ({methodLabel[f.processing[0].method].toLowerCase()})</dt><dd>{f.processing[0].time}<Cite refs={cite(f.processing[0].src ?? f.src)} /></dd></div>}
