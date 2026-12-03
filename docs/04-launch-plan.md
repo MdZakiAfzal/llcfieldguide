@@ -58,7 +58,7 @@ Everything that touches the domain happens here, after the site is complete.
 | **You** | Register **llcfieldguide.me** free through the GitHub Student Pack → Namecheap offer (nc.me) |
 | **You** | Create a free Cloudflare account, add the domain, and switch Namecheap's nameservers to the two Cloudflare gives you |
 | **Claude** | Connect Cloudflare to the GitHub repo (auto-deploy on every push), set the custom domain, check HTTPS, redirects, sitemap, robots, speed and mobile |
-| **You** | Zoho Mail free plan: add the domain, create hello@llcfieldguide.me. Claude gives you the exact MX/SPF/DKIM records to paste into Cloudflare DNS |
+| ✅ Done | hello@llcfieldguide.me via Cloudflare Email Routing (free), forwarding to the owner's Gmail. Chosen over Zoho because Zoho's free plan allows one domain per account and it's already used for another site |
 
 **Launch set of guides** (all cite IRS or other official sources):
 1. How to form a US LLC as a non-resident (pillar)

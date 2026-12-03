@@ -4,7 +4,7 @@
  */
 export const SITE = {
   name: 'LLC Field Guide',
-  url: 'https://llcfieldguide.me', // register this before first deploy (GitHub Student Pack → Namecheap .me)
+  url: 'https://llcfieldguide.me', // registered Dec 3, 2026 (Namecheap via GitHub Student Pack; DNS and hosting on Cloudflare)
   locale: 'en-US',
   description:
     'State-by-state LLC filing fees, annual report deadlines and registered agent rules, cited to official Secretary of State sources.',
@@ -12,8 +12,8 @@ export const SITE = {
   publisher: 'LLC Field Guide',
   /** Days after which a state's `lastVerified` date is flagged as stale at build time. */
   staleAfterDays: 180,
-  /** Public contact address. Empty until the Zoho mailbox exists (launch weekend); pages show "coming soon". */
-  email: '',
+  /** Public contact address (Cloudflare Email Routing forwards it to the owner's inbox). */
+  email: 'hello@llcfieldguide.me',
 } as const;
 
 /**

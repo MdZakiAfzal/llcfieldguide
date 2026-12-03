@@ -1,49 +1,30 @@
-# Launch weekend checklist
+# Launch checklist
 
-Do these in order. Nothing here costs money. Steps marked **You** need your accounts; Claude can do the rest once they exist.
+Nothing here costs money. Steps marked **You** need your accounts.
 
-## 1. Before registering (10 min)
+## Done (December 3, 2026)
 
-- [ ] **You**: free trademark search for "LLC Field Guide" at https://tmsearch.uspto.gov/ (look for live marks in classes 35, 36 or 41 with the same name).
-- [ ] **You**: make the GitHub repo **private** (Settings → General → Danger zone → Change visibility), or confirm you want it public. Cloudflare deploys from private repos too.
+- [x] Domain **llcfieldguide.me** registered free through the GitHub Student Pack (Namecheap). Expires Dec 3, 2027. WithheldForPrivacy on, auto-renew off.
+- [x] Cloudflare zone on the Free plan. Nameservers at Namecheap: `aaden.ns.cloudflare.com`, `kristina.ns.cloudflare.com`.
+- [x] Cloudflare Pages project `llcfieldguide` connected to the GitHub repo. Build command `npm run build`, output `dist`, Node from `.node-version`. Every push to `main` deploys automatically. The Cloudflare Workers and Pages GitHub app has access to this repo.
+- [x] Custom domains `llcfieldguide.me` and `www.llcfieldguide.me`. HTTP redirects to HTTPS. A Redirect Rule ("Redirect from WWW to root") sends www to the apex with a 301, keeping the path and query string.
+- [x] Email: Cloudflare Email Routing. `hello@llcfieldguide.me` forwards to the owner's Gmail. Catch-all is off (other addresses are dropped). MX, SPF and DKIM records are managed by Email Routing.
+  - We chose this over Zoho because Zoho's free plan allows one domain per account, and that account already uses it for another site.
+  - Optional: to reply *as* hello@, add it in Gmail → Settings → Accounts → "Send mail as", using Gmail's SMTP with a Google app password. Then add `include:_spf.google.com` to the SPF record.
+- [x] Cloudflare Web Analytics with automatic setup (no cookies). The privacy page describes it.
+- [x] `SITE.email` set; the About, Terms and Privacy pages show it.
 
-## 2. Domain (15 min)
+## Next
 
-- [ ] **You**: register **llcfieldguide.me** through the GitHub Student Pack → Namecheap offer (https://nc.me, sign in with GitHub). Turn **auto-renew off** if you plan to move it to Cloudflare before it expires.
-- [ ] **You**: create a free Cloudflare account → *Add a domain* → `llcfieldguide.me` → Free plan. Cloudflare shows two nameservers.
-- [ ] **You**: in Namecheap → Domain List → `llcfieldguide.me` → Nameservers → *Custom DNS* → paste Cloudflare's two nameservers. Propagation usually takes minutes to a few hours; Cloudflare emails you when it's active.
-
-## 3. Deploy (15 min)
-
-- [ ] **You** (or Claude with your go-ahead): Cloudflare dashboard → *Workers & Pages* → *Create* → *Pages* → *Connect to Git* → choose `llcfieldguide`.
-  - Framework preset: **Astro**. Build command: `npm run build`. Output directory: `dist`.
-  - Node version comes from `.node-version` (24).
-- [ ] After the first deploy: project → *Custom domains* → add `llcfieldguide.me` and `www.llcfieldguide.me` (Cloudflare creates the DNS records). Redirect `www` → apex with a Redirect Rule.
-- [ ] Every push to `main` now redeploys automatically.
-
-## 4. Email: hello@llcfieldguide.me with Zoho Mail (20 min)
-
-- [ ] **You**: sign up for Zoho Mail's free plan with your own domain and add `llcfieldguide.me`.
-- [ ] Zoho shows a **TXT verification record**, **MX records**, an **SPF** TXT record and a **DKIM** TXT record. Add each one in Cloudflare → DNS exactly as Zoho shows it. Accounts in India may get `zoho.in` hosts instead of `zoho.com`, so copy Zoho's values rather than a guide's.
-- [ ] Create `hello@llcfieldguide.me`. Send a test to and from Gmail.
-- [ ] Optional: add a DMARC record `_dmarc` TXT `v=DMARC1; p=none; rua=mailto:hello@llcfieldguide.me`.
-- [ ] Claude then adds the address to the About and contact pages.
-
-## 5. Search engines and analytics (15 min)
-
-- [ ] **You**: Google Search Console → *Add property* → *Domain* → `llcfieldguide.me` → verify via Cloudflare (one-click) or a DNS TXT record. Submit `https://llcfieldguide.me/sitemap-index.xml`.
+- [ ] **You**: free trademark search for "LLC Field Guide" at https://tmsearch.uspto.gov/ (look for live marks in classes 35, 36 or 41).
+- [ ] **You**: Google Search Console → *Add property* → *Domain* → `llcfieldguide.me` → verify with the DNS TXT record (Claude can add it in Cloudflare) → submit `https://llcfieldguide.me/sitemap-index.xml`.
 - [ ] **You**: Bing Webmaster Tools → *Import from Google Search Console*.
-- [ ] Cloudflare → *Analytics & Logs* → *Web Analytics* → enable for the site (free, no cookies, so no banner needed). Claude updates the privacy page.
 - [ ] In Search Console, request indexing for: home, `/llc/`, `/llc/cheapest-states/`, `/non-resident/form-us-llc/` and the top state guides.
-
-## 6. Final checks (Claude)
-
-- [ ] Every page loads over HTTPS; `http://` and `www` redirect to `https://llcfieldguide.me/`.
-- [ ] `robots.txt`, sitemap, canonical URLs and share images use the real domain.
-- [ ] 404 page works; no broken internal links.
-- [ ] Mobile layout and page speed spot checks.
+- [ ] Send a test email to hello@llcfieldguide.me and check it arrives.
+- [ ] Optional: a DMARC record `_dmarc` TXT `v=DMARC1; p=none; rua=mailto:hello@llcfieldguide.me` (Cloudflare → Email → DMARC Management can create it).
 
 ## After launch
 
 - Affiliate applications (week 1): see `01-affiliate-programs.md` for the order. You fill them in, since they need your personal and payout details.
-- Domain transfer to Cloudflare Registrar: any time after day 60 and before the 1-year expiry. Turn off auto-renew at Namecheap first.
+- Domain transfer to Cloudflare Registrar: any time after day 60 and before the 1-year expiry.
+- Lighthouse / PageSpeed Insights on the live domain: https://pagespeed.web.dev/
