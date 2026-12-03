@@ -115,6 +115,17 @@ const year = new Date().getFullYear();
     <script>
       // "On this page": highlight the section being read and keep the active item in view.
       const toc = document.querySelector<HTMLElement>('.toc');
+      const tocDetails = toc?.querySelector('details');
+      if (tocDetails) {
+        // Open beside the article on wide screens; collapsed above it on phones (closes again after a tap).
+        const wide = matchMedia('(min-width: 1000px)');
+        const sync = () => (tocDetails.open = wide.matches);
+        sync();
+        wide.addEventListener('change', sync);
+        tocDetails.addEventListener('click', (e) => {
+          if (!wide.matches && (e.target as HTMLElement).closest('a')) tocDetails.open = false;
+        });
+      }
       if (toc) {
         const links = [...toc.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')];
         const targets = links

@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
+import { ACTIVE } from '../lib/affiliate';
 import { SITE } from '../config/site';
 ---
 
@@ -25,6 +26,13 @@ import { SITE } from '../config/site';
       contain them say so near the top.
     </p>
     <h2>Current affiliate relationships</h2>
-    <p>We'll list every program we take part in here. As of this page's last update, there are none.</p>
+    {ACTIVE.length === 0 ? (
+      <p>We'll list every program we take part in here. Right now there are none: no link on this site earns us anything yet.</p>
+    ) : (
+      <>
+        <p>We currently earn commissions from these companies. Links to them go through a <code>/go/</code> address and are marked as sponsored.</p>
+        <ul>{ACTIVE.map((p) => <li>{p.name}{p.network && ` (via ${p.network})`}{p.since && `, since ${p.since}`}</li>)}</ul>
+      </>
+    )}
   </article>
 </Base>

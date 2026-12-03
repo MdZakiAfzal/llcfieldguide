@@ -32,7 +32,8 @@ src/pages/llc/cheapest-states.astro, src/pages/compare/ ← rankings and curated
 src/content/guides/<slug>.md     ← long-form guides (see docs/06-guide-format.md)
 src/pages/tools/                 ← client-side tools (cost calculator)
 src/lib/format.ts                ← money/date/due-date formatting, cost helpers
-src/config/site.ts               ← brand name, domain, nav
+src/config/site.ts               ← brand name, domain, nav, owner (About page)
+src/data/providers.json          ← companies we mention; paste an approved affiliate URL here to activate /go/<id>/ links
 docs/                            ← research and plans (affiliates, keywords, architecture, launch plan, brand)
 ```
 

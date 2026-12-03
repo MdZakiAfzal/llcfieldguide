@@ -14,7 +14,8 @@
     "data:checklist": "node scripts/data-report.mjs checklist",
     "check": "astro check",
     "icons": "node scripts/icons.mjs",
-    "check:links": "node scripts/check-links.mjs"
+    "check:links": "node scripts/check-links.mjs",
+    "prebuild": "node scripts/redirects.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",

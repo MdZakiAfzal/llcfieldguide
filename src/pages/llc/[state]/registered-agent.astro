@@ -126,14 +126,14 @@ const jsonLd = [
       <SourceList sources={s.sources} lastVerified={s.lastVerified} stateName={s.name} />
     </article>
     <aside class="toc" aria-label="On this page">
-      <strong>On this page</strong>
+      <details class="toc-d" open><summary>On this page</summary>
       <ol>
         <li><a href="#who">Who can serve</a></li>
         <li><a href="#own">Being your own agent</a></li>
         {agentFees.length > 0 && <li><a href="#change">Changing agents</a></li>}
         <li><a href="#other-states">Other states</a></li>
         <li><a href="#sources">Sources</a></li>
-      </ol>
+      </ol></details>
     </aside>
   </div>
 </Base>

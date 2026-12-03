@@ -12,6 +12,7 @@ import SourceList from './SourceList.astro';
 import type { Crumb } from './Breadcrumbs.astro';
 import { citer } from '../lib/cite';
 import { withCitations, stripCitations, escapeHtml } from '../lib/guide';
+import { affiliateize } from '../lib/affiliate';
 import { longDate, isStale } from '../lib/format';
 import { SITE } from '../config/site';
 
@@ -24,7 +25,7 @@ const g = entry.data;
 const draft = g.status === 'draft';
 const stale = isStale(g.lastVerified);
 const cite = (ids: string[]) => citer(g.sources)(ids);
-const body = withCitations(entry.rendered?.html ?? '', cite);
+const body = affiliateize(withCitations(entry.rendered?.html ?? '', cite));
 const headings = (entry.rendered?.metadata?.headings ?? []) as MarkdownHeading[];
 const toc = headings.filter((h) => h.depth === 2);
 const rich = (text: string) => withCitations(escapeHtml(text), cite);
@@ -84,12 +85,12 @@ const jsonLd = [
       <SourceList sources={g.sources} lastVerified={g.lastVerified} />
     </article>
     <aside class="toc" aria-label="On this page">
-      <strong>On this page</strong>
+      <details class="toc-d" open><summary>On this page</summary>
       <ol>
         {toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
         {g.faq.length > 0 && <li><a href="#faq">FAQ</a></li>}
         <li><a href="#sources">Sources</a></li>
-      </ol>
+      </ol></details>
     </aside>
   </div>
 </Base>

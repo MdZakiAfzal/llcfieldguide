@@ -154,13 +154,13 @@ const jsonLd = [
       <SourceList sources={s.sources} lastVerified={s.lastVerified} stateName={s.name} />
     </article>
     <aside class="toc" aria-label="On this page">
-      <strong>On this page</strong>
+      <details class="toc-d" open><summary>On this page</summary>
       <ol>
         {rec.map((o) => <li><a href={`#${o.id}`}>{o.name}</a></li>)}
         {reinstatement.length > 0 && <li><a href="#reinstatement">Reinstatement</a></li>}
         {reminders.length > 0 && <li><a href="#calendar">Calendar reminder</a></li>}
         <li><a href="#sources">Sources</a></li>
-      </ol>
+      </ol></details>
     </aside>
   </div>
 </Base>

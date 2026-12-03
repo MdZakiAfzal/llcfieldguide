@@ -1,0 +1,17 @@
+{
+  "_readme": "Companies the site mentions. To activate an affiliate link after approval, paste the tracking URL into affiliateUrl and set network + since. The build then routes links through /go/<id>/ (marked sponsored), lists the program on /disclosure/, and writes Cloudflare redirects. Leave affiliateUrl empty for no affiliate relationship.",
+  "providers": [
+    { "id": "airwallex", "name": "Airwallex", "domains": ["airwallex.com"], "affiliateUrl": "", "network": "", "since": "" },
+    { "id": "bizee", "name": "Bizee", "domains": ["bizee.com"], "affiliateUrl": "", "network": "", "since": "" },
+    { "id": "doola", "name": "doola", "domains": ["doola.com"], "affiliateUrl": "", "network": "", "since": "" },
+    { "id": "firstbase", "name": "Firstbase", "domains": ["firstbase.io"], "affiliateUrl": "", "network": "", "since": "" },
+    { "id": "harbor-compliance", "name": "Harbor Compliance", "domains": ["harborcompliance.com"], "affiliateUrl": "", "network": "", "since": "" },
+    { "id": "legalzoom", "name": "LegalZoom", "domains": ["legalzoom.com"], "affiliateUrl": "", "network": "", "since": "" },
+    { "id": "mercury", "name": "Mercury", "domains": ["mercury.com"], "affiliateUrl": "", "network": "", "since": "" },
+    { "id": "northwest", "name": "Northwest Registered Agent", "domains": ["northwestregisteredagent.com"], "affiliateUrl": "", "network": "", "since": "" },
+    { "id": "registered-agents-inc", "name": "Registered Agents Inc.", "domains": ["registeredagentsinc.com"], "affiliateUrl": "", "network": "", "since": "" },
+    { "id": "relay", "name": "Relay", "domains": ["relayfi.com"], "affiliateUrl": "", "network": "", "since": "" },
+    { "id": "wise", "name": "Wise Business", "domains": ["wise.com"], "affiliateUrl": "", "network": "", "since": "" },
+    { "id": "zenbusiness", "name": "ZenBusiness", "domains": ["zenbusiness.com"], "affiliateUrl": "", "network": "", "since": "" }
+  ]
+}

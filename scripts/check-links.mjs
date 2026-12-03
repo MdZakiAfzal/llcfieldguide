@@ -23,7 +23,7 @@ let broken = 0;
 for (const p of pages) {
   const html = readFileSync(p, 'utf8');
   for (const [, href] of html.matchAll(/\s(?:href|src)="([^"]+)"/g)) {
-    if (/^(https?:|mailto:|data:|#$)/.test(href)) continue;
+    if (/^(https?:|mailto:|data:|#$)/.test(href) || href.startsWith('/go/')) continue;
     const [path, hash] = href.split('#');
     const target = path ? fileFor(path) : p;
     if (!target) { broken++; console.log(`BROKEN  ${urlOf(p)} -> ${href}`); continue; }
