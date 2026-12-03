@@ -41,7 +41,7 @@ const rows = [
   row('How to file', (s) => ({ text: methodsText(s.llc.formation.methods), src: s.llc.formation.src.slice(0, 1) })),
   row('Processing time', (s) => {
     const p = s.llc.formation.processing[0];
-    return p ? { text: `${methodLabel[p.method]}: ${p.time.charAt(0).toLowerCase()}${p.time.slice(1)}`, src: p.src ?? s.llc.formation.src } : { text: '—' };
+    return p ? { text: `${methodLabel[p.method]}: ${p.time.charAt(0).toLowerCase()}${p.time.slice(1)}`, src: p.src ?? s.llc.formation.src } : { text: 'Not listed' };
   }),
   row('Ongoing state fees', (s) => ({ text: recurringSummary(s), src: recurringSrc(s) })),
   row('Annual filing due', (s) => {
@@ -50,7 +50,7 @@ const rows = [
   }),
   row('Late penalty', (s) => {
     const o = s.llc.recurring.find((x) => x.late);
-    return o?.late ? { text: o.late, src: o.src.slice(0, 1) } : { text: '—' };
+    return o?.late ? { text: o.late, src: o.src.slice(0, 1) } : { text: 'Not listed' };
   }),
   row('Owners named in the formation filing', (s) => ({ text: s.llc.privacy.membersListedInFormation ? 'Yes' : 'No', src: s.llc.privacy.src.slice(0, 2) })),
   row('Newspaper publication', (s) => ({ text: s.llc.publication.required ? 'Required' : 'Not required', src: s.llc.publication.src.slice(0, 1) })),
@@ -62,11 +62,11 @@ const rows = [
   }),
   row('Name reservation', (s) => {
     const n = s.llc.nameReservation;
-    return n?.available && n.fee !== undefined ? { text: `${usd(n.fee)}${n.duration ? ` for ${n.duration}` : ''}`, src: n.src.slice(0, 1) } : { text: '—' };
+    return n?.available && n.fee !== undefined ? { text: `${usd(n.fee)}${n.duration ? ` for ${n.duration}` : ''}`, src: n.src.slice(0, 1) } : { text: 'Not listed' };
   }),
   row('Registering an out-of-state LLC', (s) => {
     const fr = s.llc.foreignRegistration;
-    return fr ? { text: usd(fr.fee), src: fr.src.slice(0, 1) } : { text: '—' };
+    return fr ? { text: usd(fr.fee), src: fr.src.slice(0, 1) } : { text: 'Not listed' };
   }),
   row('Fees in some cases', (s) => {
     const c = recurringBreakdown(s).conditional;
@@ -148,7 +148,7 @@ const jsonLd = [
       </tbody>
     </table>
   </div>
-  <p class="muted">"—" means it isn't in our verified data for that state.</p>
+  <p class="muted">"Not listed" means it isn't in our verified data for that state.</p>
 
   <h2 id="guides">Full guides</h2>
   <div class="cards">

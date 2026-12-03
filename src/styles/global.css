@@ -311,7 +311,7 @@ sup.cite a:hover { background: var(--red-soft); color: var(--ink); }
   .sources { font-size: 0.84rem; line-height: 1.45; padding-left: 1.3em; }
   .sources li + li { margin-top: 0.55em; }
   .src-meta { display: block; font-size: 0.74rem; margin-top: 1px; }
-  .src-dash { display: none; }
+  .src-sep { display: none; }
 }
 
 /* ---------- FAQ ---------- */

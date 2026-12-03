@@ -32,8 +32,7 @@ const phoneCollapse = !collapse && sources.length > 8;
     <ol class="sources">
       {sources.map((s) => (
         <li id={`src-${s.id}`}>
-          <a href={s.url} rel="nofollow noopener" target="_blank">{s.title}</a>{' '}
-          <span class="src-meta"><span class="src-dash">— </span>{s.publisher}. Accessed {longDate(s.accessed)}.</span>
+          <a href={s.url} rel="nofollow noopener" target="_blank">{s.title}</a><span class="src-meta"><span class="src-sep">{/[.?!]$/.test(s.title) ? '' : '.'} </span>{s.publisher}. Accessed {longDate(s.accessed)}.</span>
         </li>
       ))}
     </ol>

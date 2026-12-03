@@ -208,7 +208,7 @@ const jsonLd = [
           <thead><tr><th>Fee</th><th>When</th><th class="num">Amount</th></tr></thead>
           <tbody>
             {f.fees.map((x) => (
-              <tr><td>{f.document} — {methodLabel[x.method].toLowerCase()}{x.note && <><br /><small>{x.note}</small></>}<Cite refs={cite(x.src ?? f.src)} /></td><td class="nowrap">Once, to form</td><td class="num">{usd(x.amount)}</td></tr>
+              <tr><td>{f.document} ({methodLabel[x.method].toLowerCase()}){x.note && <><br /><small>{x.note}</small></>}<Cite refs={cite(x.src ?? f.src)} /></td><td class="nowrap">Once, to form</td><td class="num">{usd(x.amount)}</td></tr>
             ))}
             {llc.recurring.map((o) => (
               <tr>
