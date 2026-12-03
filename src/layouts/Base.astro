@@ -1,7 +1,6 @@
 ---
 import '../styles/global.css';
 import { Font } from 'astro:assets';
-import { getCollection } from 'astro:content';
 import LogoMark from '../components/LogoMark.astro';
 import { SITE, NAV, NAV_CTA } from '../config/site';
 
@@ -22,9 +21,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? SITE.url).href;
 const fullTitle = title.includes(SITE.name) ? title : `${title} | ${SITE.name}`;
 const path = Astro.url.pathname;
 const year = new Date().getFullYear();
-const footerStates = (await getCollection('states', (s) => s.data.status === 'verified'))
-  .map((e) => e.data)
-  .sort((a, b) => a.name.localeCompare(b.name));
 ---
 
 <!doctype html>
@@ -74,26 +70,31 @@ const footerStates = (await getCollection('states', (s) => s.data.status === 've
     </main>
     <footer class="site-footer">
       <div class="wrap footer-grid">
-        <div>
+        <div class="footer-brand">
           <a class="brand" href="/"><LogoMark />{SITE.name}</a>
           <p>{SITE.description}</p>
         </div>
-        <nav aria-labelledby="f-states">
-          <h2 id="f-states">State guides</h2>
+        <nav aria-labelledby="f-explore">
+          <h2 id="f-explore">Explore</h2>
           <ul>
             <li><a href="/llc/">LLC fees by state</a></li>
             <li><a href="/llc/cheapest-states/">Cheapest states</a></li>
             <li><a href="/compare/">Compare states</a></li>
             <li><a href="/tools/llc-cost-calculator/">Cost calculator</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="f-guides">
+          <h2 id="f-guides">Guides</h2>
+          <ul>
             <li><a href="/non-resident/">Non-resident founders</a></li>
-            {footerStates.map((s) => <li><a href={`/llc/${s.slug}/`}>{s.name} LLC</a></li>)}
+            <li><a href="/guides/">All guides</a></li>
+            <li><a href="/methodology/">How we verify</a></li>
           </ul>
         </nav>
         <nav aria-labelledby="f-about">
           <h2 id="f-about">About</h2>
           <ul>
             <li><a href="/about/">About us</a></li>
-            <li><a href="/methodology/">How we verify data</a></li>
             <li><a href="/disclosure/">Affiliate disclosure</a></li>
             <li><a href="/disclaimer/">Not legal advice</a></li>
             <li><a href="/privacy/">Privacy</a></li>
@@ -111,5 +112,34 @@ const footerStates = (await getCollection('states', (s) => s.data.status === 've
         <p>© {year} {SITE.publisher}</p>
       </div>
     </footer>
+    <script>
+      // "On this page": highlight the section being read and keep the active item in view.
+      const toc = document.querySelector<HTMLElement>('.toc');
+      if (toc) {
+        const links = [...toc.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')];
+        const targets = links
+          .map((a) => ({ a, el: document.getElementById(decodeURIComponent(a.hash.slice(1))) }))
+          .filter((x): x is { a: HTMLAnchorElement; el: HTMLElement } => !!x.el);
+        const setActive = (a: HTMLAnchorElement) => {
+          links.forEach((l) => l.classList.toggle('active', l === a));
+          a.setAttribute('aria-current', 'location');
+          links.filter((l) => l !== a).forEach((l) => l.removeAttribute('aria-current'));
+          const top = a.offsetTop - toc.clientHeight / 2;
+          if (toc.scrollHeight > toc.clientHeight) toc.scrollTo({ top, behavior: 'smooth' });
+        };
+        const update = () => {
+          const line = window.innerHeight * 0.25;
+          let current = targets[0];
+          for (const t of targets) if (t.el.getBoundingClientRect().top <= line) current = t;
+          if (current) setActive(current.a);
+        };
+        let ticking = false;
+        addEventListener('scroll', () => {
+          if (!ticking) requestAnimationFrame(() => { update(); ticking = false; });
+          ticking = true;
+        }, { passive: true });
+        update();
+      }
+    </script>
   </body>
 </html>

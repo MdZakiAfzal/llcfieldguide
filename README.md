@@ -12,6 +12,7 @@ Hosted free on Cloudflare. No backend, no paid tools.
 | `npm run check` | Type-check templates |
 | `npm run data:stale` | List states by verification age; flags anything older than 180 days |
 | `npm run data:checklist wyoming` | Print a checklist of every fact in a state file plus the official URL to check it against |
+| `npm run check:links` | After a build: check every internal link and in-page anchor in `dist/` |
 | `npm run icons` | Regenerate `favicon.ico` and `apple-touch-icon.png` from `public/favicon.svg` |
 
 Brand (colours, fonts, logo, voice): see `docs/05-brand.md`. Writing a guide: see `docs/06-guide-format.md`.

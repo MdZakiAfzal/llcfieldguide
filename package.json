@@ -13,7 +13,8 @@
     "data:stale": "node scripts/data-report.mjs stale",
     "data:checklist": "node scripts/data-report.mjs checklist",
     "check": "astro check",
-    "icons": "node scripts/icons.mjs"
+    "icons": "node scripts/icons.mjs",
+    "check:links": "node scripts/check-links.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",
