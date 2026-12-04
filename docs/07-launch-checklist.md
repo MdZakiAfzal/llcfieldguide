@@ -25,6 +25,20 @@ Nothing here costs money. Steps marked **You** need your accounts.
 - [ ] Optional: a DMARC record (Cloudflare → Email → DMARC Management can create it).
 - [ ] In about a week: Search Console → *Pages* to see what's indexed, and *URL inspection* → *Request indexing* for the remaining guides and state pages, about 10 a day (that's Google's daily quota). Next in line: `/llc/florida/`, `/llc/texas/`, `/llc/california/`, `/llc/new-york/`, `/non-resident/us-bank-account/`, `/guides/what-is-a-registered-agent/`, `/guides/registered-agent-cost/`.
 
+## Indexing status (December 4, 2026)
+
+**Google** (URL inspection, 85 of 112 pages checked before the daily inspection quota ran out):
+- 77 indexed already, found through the sitemap without requests.
+- Not yet known to Google, request these first on Dec 5: `/llc/massachusetts/`, `/llc/massachusetts/annual-report/`, `/llc/massachusetts/registered-agent/`, `/llc/new-jersey/`, `/llc/tennessee/`, `/llc/minnesota/annual-report/`, `/llc/minnesota/registered-agent/`, `/llc/missouri/annual-report/`.
+- Not checked yet: the annual-report and registered-agent pages of New Mexico, New York, North Carolina, Ohio, Pennsylvania, South Carolina, Texas, Virginia, Washington and Wisconsin, plus `/llc/tennessee/registered-agent/` and `/llc/wyoming/registered-agent/`.
+- Limits: about 10 "Request indexing" a day, and a separate daily cap on URL inspections (hit after about 85). Request as you inspect, not after.
+- The sitemap now carries `<lastmod>` dates from each page's last check.
+
+**Bing**:
+- `sitemap-0.xml` submitted directly (Bing hadn't expanded the sitemap index): 112 URLs discovered, status Success.
+- URL Submission (100 a day): 100 pages submitted Dec 4. Submit the other 12 on Dec 5: `/about/`, `/compare/` and its four state comparisons, `/disclaimer/`, `/disclosure/`, `/guides/`, `/methodology/`, `/non-resident/`, `/tools/`.
+- IndexNow already received every URL on Dec 3 and 4.
+
 ## Formation services pages (built December 4, 2026)
 
 - `/services/` compares six services (Bizee, Northwest, ZenBusiness, LegalZoom, doola, Firstbase) on year 1 and every year after, registered agent included; `/services/<id>/` has each one's plans, renewals and what it says about non-US founders. Data: `src/data/services.ts`, every figure cited to the company's own page, read on Dec 4, 2026 (two registered agent prices from Dec 3).
