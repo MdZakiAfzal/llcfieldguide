@@ -292,3 +292,14 @@ How the site shows the required name reservation:
 **Still to check before publishing** (needs a real browser):
 - **Owner as agent:** read Code of Alabama §10A-1-5.31 on alaleg.gov to confirm an individual member can serve as registered agent and on what residence condition. The site is JavaScript-only. Its data feed refused automated requests (403), and we don't work around that. The forms support "individual or entity" with an Alabama street address; the page currently says "Yes, if you're located in Alabama and have an Alabama street address for the registered office".
 - **Business search link:** check that `https://arc-sos.state.al.us/CGI/CORPNAME.MBR/INPUT` loads. It timed out from here, and the SOS lists this link.
+
+## Settled on December 5, 2026 (owner's browser)
+
+- **Code of Alabama §10A-1-5.31**, read on alaleg.gov. Its history includes Act 2026-495. The section says:
+  - "(b) A registered agent: ... (2) may be: (A) an individual who is a resident of this state; or (B) a domestic entity or a foreign entity that is registered to transact business in this state; (3) must maintain a business office at the same address as the entity's registered office; and (4) may not perform its duties or functions solely through the use of a virtual office, the retention by the agent of a mail forwarding service, or both."
+  - "(c) The registered office: (1) must be located at a street address in this state where process may be personally served on the entity's registered agent; (2) is not required to be a place of business of the filing entity ...; and (3) may not be solely a mailbox service or a telephone answering service."
+  - So an owner can be the LLC's agent only if they **live in Alabama**, which is stricter than the forms' "located in Alabama". The data now says so and cites the statute (`al-code-agent`).
+- **Business search link:**
+  - The SOS's Business Entity Records page links "Entity Name" search to `https://arc-sos.state.al.us/CGI/CORPNAME.MBR/INPUT`.
+  - That host didn't load from outside the US, in a real browser or in our tools; it probably serves US visitors only.
+  - We link to the SOS Business Entity Records page instead, which loads and links to every search.

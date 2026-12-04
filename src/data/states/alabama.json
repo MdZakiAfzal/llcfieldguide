@@ -3,7 +3,7 @@
   "name": "Alabama",
   "abbr": "AL",
   "status": "draft",
-  "lastVerified": "2026-12-04",
+  "lastVerified": "2026-12-05",
   "sources": [
     {
       "id": "al-sos-business-entities",
@@ -212,13 +212,21 @@
       "url": "https://www.revenue.alabama.gov/faqs/how-do-i-obtain-a-certificate-of-compliance-from-alabama-department-of-revenue/",
       "accessed": "2026-12-04",
       "kind": "faq"
+    },
+    {
+      "id": "al-code-agent",
+      "title": "Section 10A-1-5.31: Designation and Maintenance of Registered Agent and Registered Office",
+      "publisher": "Alabama Legislature (Code of Alabama 1975)",
+      "url": "https://alaleg.gov/code-of-alabama?section=10A-1-5.31",
+      "accessed": "2026-12-05",
+      "kind": "statute"
     }
   ],
   "agency": {
     "name": "Alabama Secretary of State, Business Entities Division",
     "url": "https://www.sos.alabama.gov/business-entities",
     "onlineFilingUrl": "https://www.alabamainteractive.org/sos/introduction_input.action",
-    "businessSearchUrl": "https://arc-sos.state.al.us/CGI/CORPNAME.MBR/INPUT",
+    "businessSearchUrl": "https://www.sos.alabama.gov/government-records/business-entity-records",
     "src": [
       "al-sos-business-entities",
       "al-sos-online-services",
@@ -337,9 +345,9 @@
     },
     "registeredAgent": {
       "physicalAddressRequired": true,
-      "whoMayServe": "Your registered agent can be an individual or a business entity located in Alabama. The registered office must be an Alabama street address, not a PO box, and it must be the same as the street address of the agent's business. You can name only one agent.",
+      "whoMayServe": "Your registered agent can be an individual who lives in Alabama, or a business entity formed in Alabama or registered to do business there. The agent must keep a business office at the registered office, which must be an Alabama street address where legal papers can be handed to the agent in person. It can't be only a mailbox service or a telephone answering service, and the agent can't work only through a virtual office or mail forwarding. You can name only one agent.",
       "canBeOwnAgent": true,
-      "ownAgentConditions": "if you're located in Alabama and have an Alabama street address for the registered office",
+      "ownAgentConditions": "if you live in Alabama and keep a business office at the registered office's Alabama street address",
       "notes": [
         {
           "text": "Changing your registered agent or registered office costs $100, and the new agent must sign a consent on the form. An amendment to the Certificate of Formation can't be used to change the agent.",
@@ -363,9 +371,11 @@
         }
       ],
       "src": [
+        "al-code-agent",
         "al-sos-formation-form",
         "al-sos-change-agent-form"
-      ]
+      ],
+      "statute": "Code of Alabama §10A-1-5.31"
     },
     "recurring": [
       {

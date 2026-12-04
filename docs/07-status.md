@@ -45,7 +45,7 @@ From `02-keyword-research.md`. ">100" means more than 100 US searches a month (A
 | # | Piece | Why | Notes |
 |---|---|---|---|
 | 1 | ZenBusiness vs LegalZoom | ">100, Easy"; buyers comparing two services | **Draft, Dec 4.** F2 template built |
-| 2 | Alabama (state, 3 pages) | "how much does an llc cost in alabama": ">100, Easy" | **Draft, Dec 4.** Two checks left before publishing (below) |
+| 2 | Alabama (state, 3 pages) | "how much does an llc cost in alabama": ">100, Easy" | **Draft, Dec 4. Checks done Dec 5:** waiting for the owner to read it |
 | 3 | ZenBusiness vs Northwest | ">100, Easy"; registered agent buyers | Reuses the F2 template: only a new entry in `service-comparisons.ts` |
 | 4 | Louisiana (state) | On the P2 state list | |
 | 5 | US address for your LLC (non-resident) | Commercial: mail and virtual address services | Cite each service's own terms |
@@ -115,7 +115,8 @@ From `02-keyword-research.md`. ">100" means more than 100 US searches a month (A
 - **Alabama built as a draft:** `src/data/states/alabama.json`, with quotes in `research/alabama.md`. The lead re-checked every fee and tax rule against the official files.
   - Alabama requires a name reservation before filing. A new `nameReservation.required` field adds it to the fee to form, so Alabama shows **$225**: $200 filing plus the $25 reservation.
   - Alabama has no annual report for LLCs. Its business privilege tax applies only when it comes to more than $100.
-- **Before publishing Alabama, an agent with browser access must:**
+- **Dec 5: Alabama checks done.** The statute says an owner can be the agent only if they live in Alabama (page updated, statute cited). The business search host doesn't load outside the US, so the page links to the SOS records page instead.
+- *(Done Dec 5)* Before publishing Alabama, an agent with browser access must:
   - read Code of Alabama §10A-1-5.31 on alaleg.gov to confirm the "be your own agent" condition. The site's data feed refuses automated requests, so we don't use it.
   - check that the business search link (arc-sos.state.al.us) loads.
   - Details are at the end of `research/alabama.md`.
