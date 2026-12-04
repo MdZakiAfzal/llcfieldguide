@@ -18,6 +18,7 @@ The site looks the same for every visitor. There is no automatic light/dark swit
 - Every number cites a source. If we don't know something, we say so ("the state doesn't publish this").
 - No hype, no fake urgency, no "best ever", no invented experience or ratings.
 - Second person ("you file…"), short sentences, US spelling.
+- No em dashes in site copy. Use a period, comma, colon or parentheses instead.
 
 ## Colour
 

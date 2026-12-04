@@ -1,0 +1,144 @@
+# Status and next steps
+
+**Last updated: December 4, 2026.** Update this file at the end of every working session:
+- change the date;
+- add what you did to the log at the bottom;
+- rewrite "Next up" and "Waiting on the owner".
+
+How to do each routine: `08-operations.md`. Rules: `AGENTS.md`.
+
+## The site today
+
+- **Live** at https://llcfieldguide.me since December 3, 2026. **112 URLs** in the sitemap.
+- **27 verified states**, 3 pages each (formation guide, annual report, registered agent): Arizona, California, Colorado, Delaware, Florida, Georgia, Illinois, Indiana, Maryland, Massachusetts, Michigan, Minnesota, Missouri, Nevada, New Jersey, New Mexico, New York, North Carolina, Ohio, Pennsylvania, South Carolina, Tennessee, Texas, Virginia, Washington, Wisconsin and Wyoming.
+- **8 guides:**
+  - six for non-resident founders: forming a US LLC (the pillar), EIN without an SSN, ITIN vs EIN, Form 5472, a US bank account, the best state for non-residents;
+  - two general: what a registered agent is, what a registered agent costs.
+- **Formation services:** `/services/`, plus pages for Bizee, Northwest, ZenBusiness, LegalZoom, doola and Firstbase. Published prices only, cited, read Dec 3–4, 2026.
+- **Also:** 4 state comparisons, the cheapest-states ranking, the LLC cost calculator, hubs and trust pages (about, methodology, disclosure, disclaimer, privacy, terms).
+- **Money:** no affiliate program is active yet, and the newsletter isn't set up. All affiliate plumbing is built; see `08-operations.md`, "When an affiliate program approves us".
+- **Quality:** Lighthouse on Dec 4, 2026 gave performance 98–100, and 100 for accessibility, best practices and SEO.
+
+## Next up, in order
+
+1. **Finish indexing.** An agent does this on Dec 5, in the owner's browser.
+   - **Google:** request indexing for the 8 pages Google doesn't know yet (list below).
+   - Then inspect the 27 unchecked pages and request any that aren't indexed, as quota allows (about 10 requests a day). Carry the rest to the next day.
+   - **Bing:** submit the remaining 12 URLs (list below).
+2. **Newsletter.** The owner first, then an agent.
+   - **Owner:** create a free Kit account with `hello@llcfieldguide.me`. Don't use the existing Kit account, which belongs to another site. Tell the agent when it exists.
+   - **Agent:** build a sign-up form in the site's style, with double opt-in. Place it in the footer, at the end of guides and on annual report pages, where a deadline reminder fits naturally.
+   - **Agent:** add a newsletter section to the privacy page.
+   - **Agent:** set up Kit's sender-domain DNS records and a DMARC record. **Show them to the owner before adding them.**
+   - **Agent:** draft the first issue: a monthly "LLC deadlines and fee changes" email.
+   - Lead magnet idea (`01-affiliate-programs.md`): an LLC compliance calendar with annual report reminders.
+3. **Affiliate applications.** The owner fills these in, because they need personal and payout details. This is the main thing between the site and revenue.
+   - Order (`01-affiliate-programs.md`): ZenBusiness (Awin), Northwest (Awin or direct), doola (PartnerStack), Firstbase (PartnerStack), then Registered Agents Inc and Zenind (Awin).
+   - The site already meets the bar those programs look for: real pages, About, disclosure and privacy.
+4. **New content: 2 pieces a week,** from the queue below. The owner reads each one before it goes live.
+
+## Content queue (proposed, the owner can reorder)
+
+From `02-keyword-research.md`. ">100" means more than 100 US searches a month (Ahrefs' bucket). "Easy" is Ahrefs' difficulty label.
+
+| # | Piece | Why | Notes |
+|---|---|---|---|
+| 1 | ZenBusiness vs LegalZoom | ">100, Easy"; buyers comparing two services | Data already in `src/data/services.ts`. Needs the provider-vs-provider template (F2 in `03-architecture.md`) |
+| 2 | Alabama (state, 3 pages) | "how much does an llc cost in alabama": ">100, Easy" | |
+| 3 | ZenBusiness vs Northwest | ">100, Easy"; registered agent buyers | Reuses the F2 template from #1 |
+| 4 | Louisiana (state) | On the P2 state list | |
+| 5 | US address for your LLC (non-resident) | Commercial: mail and virtual address services | Cite each service's own terms |
+| 6 | Kentucky or Oregon (state) | Autocomplete ("how to form an llc in kentucky"); "oregon llc filing fee" | |
+| 7 | "Which state?" quiz (tool) | P2; uses the verified data | |
+
+## Waiting on the owner
+
+- [ ] **Create the Kit account** with `hello@llcfieldguide.me` (newsletter, above).
+- [ ] **Apply to affiliate programs** (above).
+- [ ] **Read the pages published on Dec 4:**
+  - `/services/` and the six service pages;
+  - the guide changes: new figures and shorter openings in all 8 guides.
+- [ ] Send a test email to hello@llcfieldguide.me from another address and check it arrives.
+- [ ] Free trademark search for "LLC Field Guide" at https://tmsearch.uspto.gov/ (live marks in classes 35, 36 or 41).
+- [ ] Optional: delete the GitHub repo `MdZakiAfzal.github.io` that the nc.me sign-up created, or its `CNAME` file. It still redirects `mdzakiafzal.github.io` to this domain. Phones on some mobile carriers showed a "not secure" warning on Dec 4 because the carrier's DNS still pointed there; that clears on its own.
+- [ ] Optional: a photo for the About page.
+
+## Indexing status (December 4, 2026)
+
+**Google** (URL inspection, 85 of 112 pages checked before the daily inspection cap):
+- **77 indexed already,** found through the sitemap without requests.
+- **Not yet known to Google. Request these first:**
+  - `/llc/massachusetts/`, `/llc/massachusetts/annual-report/`, `/llc/massachusetts/registered-agent/`
+  - `/llc/new-jersey/`
+  - `/llc/tennessee/`
+  - `/llc/minnesota/annual-report/`, `/llc/minnesota/registered-agent/`
+  - `/llc/missouri/annual-report/`
+- **Not checked yet:**
+  - the annual report and registered agent pages of New Mexico, New York, North Carolina, Ohio, Pennsylvania, South Carolina, Texas, Virginia, Washington and Wisconsin;
+  - `/llc/tennessee/registered-agent/` and `/llc/wyoming/registered-agent/`.
+- **Indexing requested so far** (Dec 3): home, `/llc/`, `/llc/cheapest-states/`, `/non-resident/form-us-llc/`, `/llc/wyoming/`, `/llc/delaware/`, `/non-resident/ein-without-ssn/`, `/non-resident/form-5472/`, `/non-resident/best-state-non-resident/`, `/non-resident/itin-vs-ein/`, `/compare/wyoming-vs-delaware-vs-new-mexico-llc/`.
+
+**Bing:**
+- `sitemap-0.xml`: 112 URLs discovered, status Success.
+- **URL Submission:** 100 pages submitted on Dec 4. **Still to submit (12):**
+  - `/about/`, `/compare/` and its four state comparisons;
+  - `/disclaimer/`, `/disclosure/`, `/guides/`, `/methodology/`, `/non-resident/`, `/tools/`.
+- IndexNow received every URL on Dec 3 and 4.
+
+## Owner decisions (keep these; they explain why things are the way they are)
+
+| Date | Decision |
+|---|---|
+| Dec 3, 2026 | Brand direction C, "Editorial" (`05-brand.md`) |
+| Dec 3, 2026 | Email through Cloudflare Email Routing, not Zoho (Zoho's free plan allows one domain, already used) |
+| Dec 3, 2026 | The GitHub repo is public |
+| Dec 4, 2026 | Affiliate disclosure: one short line, only on pages that contain affiliate links. The legal wording lives in the footer, the source list and `/disclosure/` |
+| Dec 4, 2026 | **Publish 2 new pieces a week**, not 10–15; the owner reads each first |
+| Dec 4, 2026 | Index everything first, then set up the newsletter |
+| Dec 4, 2026 | Newsletter on a separate free Kit account under hello@llcfieldguide.me |
+| Dec 4, 2026 | Everything we do is documented in the repo so any AI agent can continue (`AGENTS.md`) |
+
+## Log
+
+### December 4, 2026
+- **Formation services pages:** `/services/` and six company pages, every price cited to the company's own page.
+- **Guides:**
+  - a figure in each guide (HTML/CSS, `src/lib/figures.ts`);
+  - shorter openings that no longer repeat the summary and key points;
+  - provider names linked.
+- **Layout:**
+  - taller home hero;
+  - unboxed key points, with no rule above them;
+  - grey citations;
+  - shorter breadcrumbs;
+  - no repeated numbers in state quick facts;
+  - the disclosure only where affiliate links exist.
+- **Sitemap:** each URL's `<lastmod>` comes from its last-verified date.
+- **Indexing:**
+  - Google URL inspection of 85 pages; the cap was hit, so no requests that day;
+  - Bing sitemap-0 submitted, plus 100 URLs.
+- **Lighthouse:** accessibility fixes, so every tested page scores 100.
+  - underlined footer links;
+  - map tile contrast and link names;
+  - valid stat lists.
+- **Docs:** `AGENTS.md` became the start-here file; added `08-operations.md`, this status file and `research/`.
+
+### December 3, 2026: launch
+- **Domain:** llcfieldguide.me registered free through the GitHub Student Pack (Namecheap), expires Dec 3, 2027. WithheldForPrivacy on, auto-renew off.
+- **Cloudflare zone** on the Free plan. Nameservers `aaden.ns.cloudflare.com` and `kristina.ns.cloudflare.com`.
+- **Cloudflare Pages** project `llcfieldguide`, connected to GitHub, auto-deploying `main`.
+  - Custom domains apex and www; www sends a 301 to the apex.
+  - HTTP redirects to HTTPS.
+- **Email Routing:** hello@ goes to the owner's Gmail.
+  - To reply *as* hello@ later: Gmail → "Send mail as" with an app password, and add `include:_spf.google.com` to SPF.
+- **Cloudflare Web Analytics** on, without cookies.
+- **Search engines:**
+  - Google Search Console verified by DNS TXT; sitemap submitted; 11 indexing requests, until the 12th hit "Quota exceeded";
+  - Bing Webmaster Tools verified by meta tag;
+  - IndexNow set up, and the first run sent 105 URLs (202 Accepted).
+
+## Later
+
+- Transfer the domain to Cloudflare Registrar any time after day 60 and before the Dec 3, 2027 expiry. Turn off auto-renew at Namecheap first.
+- Buy llcfieldguide.com (about $10 a year) once the site earns, and point it at the .me.
+- First-hand experience: form a real New Mexico LLC and document it. It costs money, so only once there's revenue.

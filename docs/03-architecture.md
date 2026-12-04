@@ -58,12 +58,12 @@ Why `/llc/wyoming/annual-report/` rather than `/wyoming-llc-annual-report/`: nes
 | C | Registered agent | `src/pages/llc/[state]/registered-agent.astro` | `llc.registeredAgent` + providers | "can I be my own registered agent in X" |
 | D | State comparison | `src/pages/compare/[slug].astro` | 2–3 state JSONs + MD verdict | "wyoming vs delaware llc" |
 | E | Article / guide | `src/pages/non-resident/[slug].astro` | Markdown + frontmatter `sources[]` | non-resident, EIN, 5472 |
-| F1 | Provider review | `src/pages/services/[provider].astro` | `providers.json` | "zenbusiness review / pricing" |
-| F2 | Provider comparison | `src/pages/compare/[slug].astro` | `providers.json` + MD | "zenbusiness vs bizee" |
-| G | Hub tables | `/llc/`, `/services/` | all states / providers | "llc fees by state" |
+| F1 | Provider pricing page | `src/pages/services/[provider].astro` | `services.ts` | "zenbusiness review / pricing" |
+| F2 | Provider comparison (not built yet) | to decide: `/compare/<a>-vs-<b>/` | `services.ts` + MD verdict | "zenbusiness vs bizee" |
+| G | Hub tables | `/llc/`, `/services/` | all states / `services.ts` | "llc fees by state" |
 | H | Tools | `/tools/*` | build-time JSON | calculator / quiz / calendar |
 
-**Comparison pairs are curated, not generated for every pair.** 50 × 49 auto pages would be a doorway-page pattern. `src/data/comparisons.json` lists the pairs worth a page (WY–DE, WY–NM, DE–NM, WY–NV, plus big home states vs WY), and each gets a hand-written verdict.
+**Comparison pairs are curated, not generated for every pair.** 50 × 49 auto pages would be a doorway-page pattern. `src/data/comparisons.ts` lists the pairs worth a page (WY–DE, WY–NM, DE–NM, WY–NV, plus big home states vs WY), and each gets a hand-written verdict.
 
 ## State data schema
 
@@ -111,7 +111,7 @@ Design choices:
 - **Fees are numbers**, so the calculator and the all-states table do arithmetic instead of parsing strings. `basis: "minimum"` plus `formula` covers asset-based fees like Wyoming's.
 - **Federal facts** (IRS EIN rules etc.) live in `src/data/federal.ts` with their own sources, shared by all state pages.
 
-Coming next: `src/data/providers.json` (plans, prices, RA price, pricing URL, `lastVerified`, affiliate slug) and `src/data/comparisons.json`.
+Other data files: `src/data/providers.json` (every company we mention, its site and, once approved, its `affiliateUrl`), `src/data/services.ts` (formation services' plans, prices and renewals, each cited, with a `checked` date) and `src/data/comparisons.ts` (the curated state comparisons).
 
 ## Internal linking
 
@@ -131,12 +131,12 @@ Rules:
 - **Each state guide links to its own sub-pages, its comparisons, the calculator pre-filled for that state, and `/llc/`.** No "neighbouring states" link blocks; they add no value.
 - **Non-resident articles form a cluster.** Each links to the pillar (`/non-resident/form-us-llc/`) and to the WY/DE/NM state pages. The pillar links to every article.
 - **Commercial pages are reached from informational ones only where it helps the reader.** For example, registered-agent page → RA price comparison, and the formation guide's "Do it yourself vs use a service" section → `/services/`.
-- **Affiliate links always go through `/go/<provider>/`** with `rel="sponsored nofollow"`. When a program's URL changes, you edit one line.
+- **Affiliate links always go through `/go/<provider>/`** with `rel="sponsored nofollow noopener"`, added automatically by `src/lib/affiliate.ts`. When a program's URL changes, you edit one line.
 - **Links only go to pages that exist.** Templates read which pages are built, so there are never links to unbuilt sub-pages.
 
 ## Compliance built into the templates
 
-- Above the fold on every money page: a short FTC disclosure (`Disclosure.astro`) plus "not legal or tax advice".
+- A one-line FTC disclosure (`Disclosure.astro`) at the top of the article, shown only on pages that contain an affiliate link (the owner's decision, Dec 4, 2026). "Not legal or tax advice" sits in the source list and the footer on every page.
 - "Verified" badge with date. It turns into "Re-verification due" automatically after 180 days.
 - Numbered citations next to each fact, plus a full source list with access dates.
 - No ratings, stars, testimonials or "we tried it" claims anywhere. Provider pages compare published prices and features only.

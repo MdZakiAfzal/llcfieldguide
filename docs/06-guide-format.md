@@ -42,5 +42,6 @@ faq:                           # 3–6 real questions people search; answers may
 ## Review before publishing
 
 1. Every `[[id]]` resolves (the build checks this).
-2. Each cited fact matches the source text (keep a VERIFY.md with quotes while researching).
-3. Set `status: verified` and today's `lastVerified`.
+2. Each cited fact matches the source text. Save the quotes in `research/<slug>.md` while researching (see `research/README.md`).
+3. The owner reads it and says OK. Show it on the dev server, where draft guides are visible.
+4. Set `status: verified` and today's `lastVerified`, then publish and get it indexed (`08-operations.md`, "Publishing a new piece").

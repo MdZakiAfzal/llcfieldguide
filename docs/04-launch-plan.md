@@ -1,5 +1,10 @@
 # Launch plan: now → live → first month (updated December 3, 2026)
 
+> **Historical.** This was the plan before launch. Where it differs from `07-status.md`, the status file wins. What changed:
+> - We went live on December 3, 2026, not December 14.
+> - The publishing pace is **2 new pieces a week**, the owner's decision on December 4, 2026, not 10–15.
+> - The archived-copy capture dates mentioned below weren't saved in the repo.
+
 **Brand:** LLC Field Guide · **Domain:** llcfieldguide.me (free for year 1 via GitHub Student Pack → Namecheap) · **Hosting:** Cloudflare (free) · **Spend:** $0
 
 **Go-live target: Monday, December 14, 2026** with about 25 substantial pages. **End of the first month (January 10, 2027):** about 75 pages.
@@ -36,7 +41,7 @@ So one verified state = 3 pages, and the topic guides are written alongside the 
 - Guide system (Markdown + citations, drafts only in dev), non-resident and guides hubs
 - Per-state annual report pages (with .ics calendar reminders) and registered agent pages: 3 pages per verified state
 - Curated comparisons (WY/DE/NM, WY/DE, WY/NM, WY/NV), cheapest-states ranking, LLC cost calculator
-- Branded share images for every page; 404, robots.txt, security headers; launch checklist (`07-launch-checklist.md`)
+- Branded share images for every page; 404, robots.txt, security headers; launch checklist (now `07-status.md`)
 - Published after checking every quote against saved official files: the 4 launch guides (pillar, EIN without SSN, ITIN vs EIN, Form 5472) and 9 more states (NC, PA, OH, MI, IL, NJ, VA, WA, AZ). **18 states verified, 76 pages built.**
 - Live re-checks where sites allow it (GA, FL, NV, OH, IRS SS-4). Virginia, Illinois and Arizona block access from outside the US, so their figures rest on recent archived copies of the official pages (capture dates in each state's verification notes); re-check them from a US connection when possible.
 
@@ -71,6 +76,8 @@ Everything that touches the domain happens here, after the site is complete.
 **Pages at launch (~25):** 9 state guides, 6 topic guides, 4 hubs (home, all states, non-resident, guides), 1 tool, 6 trust pages (about, how we verify, disclosure, not legal advice, privacy, contact).
 
 ## Publishing pace: launch a strong core, then add pages weekly
+
+> **Superseded on December 4, 2026:** the owner chose 2 new pieces a week, each read before it goes live. The reasoning below is kept for context.
 
 Don't hold the launch until all 75 pages exist. Launch the core (~25 pages), then publish 10–15 pages a week:
 
