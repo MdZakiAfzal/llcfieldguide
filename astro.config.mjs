@@ -14,6 +14,44 @@ const liveSections = new Set(
     .map((t) => t.match(/^section:\s*["']?([a-z-]+)/m)?.[1]),
 );
 
+// <lastmod> for the sitemap: the date each page's facts were last checked, so Google can tell what changed.
+// Pages without a dated source of truth (about, methodology...) get no lastmod rather than a made-up one.
+const lastmod = new Map();
+const later = (a, b) => (!a || b > a ? b : a);
+let newestState = '';
+const stateDir = new URL('./src/data/states/', import.meta.url);
+for (const f of readdirSync(stateDir).filter((f) => f.endsWith('.json'))) {
+  const s = JSON.parse(readFileSync(new URL(f, stateDir), 'utf8'));
+  if (s.status !== 'verified') continue;
+  for (const sub of ['', 'annual-report/', 'registered-agent/']) lastmod.set(`/llc/${s.slug}/${sub}`, s.lastVerified);
+  newestState = later(newestState, s.lastVerified);
+}
+for (const p of ['/llc/', '/llc/cheapest-states/', '/compare/']) lastmod.set(p, newestState);
+let newestGuide = '';
+for (const f of readdirSync(guideDir).filter((f) => f.endsWith('.md'))) {
+  const t = readFileSync(new URL(f, guideDir), 'utf8');
+  const section = t.match(/^section:\s*["']?([a-z-]+)/m)?.[1];
+  const date = t.match(/^lastVerified:\s*["']?(\d{4}-\d{2}-\d{2})/m)?.[1];
+  if (section && date && /^status:\s*["']?verified/m.test(t)) {
+    lastmod.set(`/${section}/${f.replace(/\.md$/, '')}/`, date);
+    newestGuide = later(newestGuide, date);
+  }
+}
+for (const p of ['/guides/', '/non-resident/']) lastmod.set(p, newestGuide);
+// services.ts: each top-level entry is "  {\n    id: '<id>'" ... "checked: '<date>'".
+const servicesSrc = readFileSync(new URL('./src/data/services.ts', import.meta.url), 'utf8');
+let newestService = '';
+for (const block of servicesSrc.split(/\n  \{\n/).slice(1)) {
+  const id = block.match(/^    id: '([a-z0-9-]+)'/)?.[1];
+  const date = block.match(/checked: '(\d{4}-\d{2}-\d{2})'/)?.[1];
+  if (id && date) {
+    lastmod.set(`/services/${id}/`, date);
+    newestService = later(newestService, date);
+  }
+}
+if (newestService) lastmod.set('/services/', newestService);
+lastmod.set('/', [newestState, newestGuide, newestService].sort().at(-1));
+
 // https://astro.build/config
 export default defineConfig({
   site: SITE.url,
@@ -50,6 +88,13 @@ export default defineConfig({
         !/\/(privacy|terms|404)\/?$/.test(page) &&
         !(/\/guides\/$/.test(page) && liveSections.size === 0) &&
         !(/\/non-resident\/$/.test(page) && !liveSections.has('non-resident')),
+      serialize(item) {
+        const path = new URL(item.url).pathname;
+        // State comparisons are generated from state data, so they change when a state does.
+        const d = lastmod.get(path) ?? (path.startsWith('/compare/') ? newestState : undefined);
+        if (d) item.lastmod = d;
+        return item;
+      },
     }),
   ],
 });
