@@ -138,22 +138,22 @@ const jsonLd = [
         <div>
           <dt>State filing fee</dt>
           <dd>{usd(fee)}<Cite refs={cite(feeSrc)} /></dd>
-          <p>{f.document}{feesDiffer && ', cheapest filing method'}</p>
+          <dd class="note">{f.document}{feesDiffer && ', cheapest filing method'}</dd>
         </div>
         <div>
           <dt>{tileLabel}</dt>
           <dd>{tileValue}<Cite refs={cite(recurringSrc)} /></dd>
-          <p>{tileNote}</p>
+          <dd class="note">{tileNote}</dd>
         </div>
         <div>
           <dt>{primary ? 'Due' : 'Annual report'}</dt>
           <dd class="words">{primary ? shortDue(primary) : 'Not required'}</dd>
-          <p>{primary ? (primary.due.type === 'other' ? primary.name : `${primary.name}: ${dueSummary(primary)}`) : `${s.name} has no annual report for LLCs`}</p>
+          <dd class="note">{primary ? (primary.due.type === 'other' ? primary.name : `${primary.name}: ${dueSummary(primary)}`) : `${s.name} has no annual report for LLCs`}</dd>
         </div>
         <div>
           <dt>How to file</dt>
           <dd class="words">{methodsText(f.methods)}</dd>
-          <p>{f.processing[0] ? `${methodLabel[f.processing[0].method]}: ${lcFirst(f.processing[0].time)}` : `Filed with the ${s.agency.name}`}</p>
+          <dd class="note">{f.processing[0] ? `${methodLabel[f.processing[0].method]}: ${lcFirst(f.processing[0].time)}` : `Filed with the ${s.agency.name}`}</dd>
         </div>
       </dl>
     </div>

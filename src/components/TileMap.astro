@@ -23,7 +23,7 @@ const cells = Array.from({ length: MAP_COLS * MAP_ROWS }, (_, i) => bySlot.get(i
         !s ? (
           <span class="t blank" aria-hidden="true" />
         ) : on.has(s.slug) ? (
-          <a class="t on" href={`/llc/${s.slug}/`} title={`${s.name} LLC guide`} aria-label={`${s.name} LLC guide`}>
+          <a class="t on" href={`/llc/${s.slug}/`} title={`${s.name} LLC guide`} aria-label={`${s.abbr}: ${s.name} LLC guide`}>
             {s.abbr}
           </a>
         ) : (

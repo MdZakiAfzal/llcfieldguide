@@ -141,6 +141,7 @@ html.menu-open body::after { content: ''; position: fixed; inset: 0; z-index: 30
 .footer-grid .brand { margin-bottom: 14px; }
 .footer-legal { border-top: 1px solid var(--night-line); padding-top: 20px; padding-bottom: 36px; font-size: 0.83rem; }
 .footer-legal p { max-width: 90ch; }
+.footer-legal a { text-decoration: underline; text-underline-offset: 2px; }
 @media (max-width: 900px) { .footer-grid { grid-template-columns: 1fr 1fr 1fr; gap: 28px 24px; } .footer-brand { grid-column: 1 / -1; } }
 @media (max-width: 640px) {
   .footer-grid { grid-template-columns: 1fr 1fr; gap: 26px 20px; padding-top: 34px; padding-bottom: 26px; font-size: 0.88rem; }
@@ -188,7 +189,7 @@ html.menu-open body::after { content: ''; position: fixed; inset: 0; z-index: 30
 /* values use Inter semibold (sturdier than the condensed display serif); headings stay serif */
 .stats dd { margin: 6px 0 4px; font-family: var(--font); font-weight: 600; font-size: 1.95rem; line-height: 1.1; letter-spacing: -0.025em; font-variant-numeric: tabular-nums; }
 .stats dd.words { font-size: 1.2rem; line-height: 1.25; letter-spacing: -0.01em; margin-top: 10px; }
-.stats p { margin: 0; font-size: 0.85rem; color: var(--ink-2); line-height: 1.4; }
+.stats dd.note { margin: 0; font-family: inherit; font-weight: 400; font-size: 0.85rem; letter-spacing: 0; font-variant-numeric: normal; color: var(--ink-2); line-height: 1.4; }
 @media (max-width: 640px) {
   .stats { grid-template-columns: 1fr 1fr; margin-top: 16px; }
   .stats > div { padding: 12px 14px 11px; }
@@ -196,7 +197,7 @@ html.menu-open body::after { content: ''; position: fixed; inset: 0; z-index: 30
   .stats dt { font-size: 0.64rem; letter-spacing: 0.06em; }
   .stats dd { font-size: 1.5rem; }
   .stats dd.words { font-size: 0.98rem; line-height: 1.25; margin-top: 6px; }
-  .stats p { font-size: 0.75rem; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .stats dd.note { font-size: 0.75rem; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 }
 
 /* ---------- boxes ---------- */
@@ -394,8 +395,8 @@ details[open] summary { margin-bottom: 6px; }
 .tilemap { margin: 0; }
 .tilemap .tiles { display: grid; grid-template-columns: repeat(11, 1fr); gap: 5px; }
 .tilemap .t { aspect-ratio: 1; border-radius: 3px; display: flex; align-items: center; justify-content: center; font-size: clamp(0.55rem, 0.4rem + 0.35vw, 0.72rem); font-weight: 600; letter-spacing: 0.02em; text-decoration: none; }
-.tilemap.dark .t { background: #2a2a2a; color: #8a857c; }
-.tilemap.light .t { background: var(--paper); color: #8a857c; }
+.tilemap.dark .t { background: #2a2a2a; color: #9a958b; }
+.tilemap.light .t { background: var(--paper); color: #6b665e; }
 .tilemap .t.on { background: var(--red); color: #fff; }
 .tilemap a.t.on:hover { background: #fff; color: var(--red-text); outline: 2px solid var(--red); }
 /* empty grid cells stay invisible so the tiles keep the shape of the US (must come after the variant colours) */

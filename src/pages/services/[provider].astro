@@ -51,22 +51,22 @@ const jsonLd = [
       <div>
         <dt>Cheapest plan</dt>
         <dd>{amount(cheapest.price)}<Cite refs={cite(cheapest.src)} /></dd>
-        <p>{cheapest.name}, plus state fees</p>
+        <dd class="note">{cheapest.name}, plus state fees</dd>
       </div>
       <div>
         <dt>Year 1 with an agent</dt>
         <dd>{usd(s.cost.year1)}<Cite refs={cite(s.cost.src)} /></dd>
-        <p>Service fees, before state fees</p>
+        <dd class="note">Service fees, before state fees</dd>
       </div>
       <div>
         <dt>Each year after</dt>
         <dd>{usd(s.cost.year2)}</dd>
-        <p>What renews</p>
+        <dd class="note">What renews</dd>
       </div>
       <div>
         <dt>Founders outside the US</dt>
         <dd class="words">{s.nonUs.short}</dd>
-        <p>{s.nonUs.short === 'Not stated' ? "The pages we read don't say" : 'In its own words, below'}</p>
+        <dd class="note">{s.nonUs.short === 'Not stated' ? "The pages we read don't say" : 'In its own words, below'}</dd>
       </div>
     </dl>
   </PageHeader>

@@ -89,3 +89,14 @@ Styles are in `src/styles/global.css`. The breakpoints are 640px (phones), 880px
 - **Share images (1200×630):** generated at build for every page type (`src/pages/og/[...path].png.ts`, `src/lib/og.ts`): ink background, bookmark mark, wordmark, eyebrow, Instrument Serif title and fee chips from the data.
 - **Free illustrations** only where they explain something, recoloured to ink/red/sand.
 - **No** stock photos of handshakes or laptops, and nothing that looks official (seals, flags, capitol buildings).
+
+## Accessibility checks (Lighthouse)
+
+Every page scored 100 for accessibility after the December 4, 2026 fixes. Keep it there:
+
+- **Links inside running text need an underline,** not only a different colour (footer legal line, for example). Links in menus and lists don't.
+- **Small text needs 4.5:1 contrast,** even when it's decorative. The "coming soon" map tiles use `#9a958b` on the dark map and `#6b665e` on the light one.
+- **A link's accessible name must contain its visible text:** the map tiles read "WA: Washington LLC guide", not just "Washington LLC guide".
+- **Inside a `<dl>`, only `<dt>`, `<dd>` and wrapping `<div>`s:** the small line under a stat is a second `<dd class="note">`, not a `<p>`.
+
+To re-run: `npx lighthouse@12 <url> --chrome-flags="--headless=new" --view` (add `--preset=desktop` for desktop). Cloudflare's analytics script always shows up under "cache lifetimes" and "legacy JavaScript"; that file is Cloudflare's, not ours.
