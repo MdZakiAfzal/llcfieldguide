@@ -465,7 +465,7 @@ a.card:hover { border-color: var(--ink); color: var(--ink); transform: translate
 .cta-band p { margin: 8px 0 0; color: var(--on-night-2); }
 
 /* ================= guides ================= */
-.box.takeaways { background: transparent; border: 0; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--line); border-radius: 0; padding: 14px 0 8px; margin-top: 0; }
+.box.takeaways { background: transparent; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 0 0 8px; margin-top: 0; }
 .takeaways > strong { font-size: 0.74rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--red-text); }
 .takeaways ul { margin: 8px 0 0; padding-left: 1.1em; }
 .guide-body table { display: block; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--card); margin: 1em 0 1.4em; }

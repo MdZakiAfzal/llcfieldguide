@@ -63,7 +63,7 @@ Tokens live in `src/styles/global.css` (`:root`). Every text/background pair pas
 - **Big red serif step numerals** (01, 02, 03) for step-by-step sections.
 - **50-state tile map:** verified states lit red and linked. It updates automatically as states are verified.
 - **Sand note boxes with a red left rule** for changes and gotchas. Use them sparingly.
-- **Key points** open each guide as an unboxed list under a black rule (no fill), so the page doesn't start with a box.
+- **Key points** open each guide as a plain list with no box, fill or rule above it, so the page doesn't start with a box or a stray line. A thin line below separates them from the guide text.
 - **Affiliate disclosure:** one quiet line above the content, only on pages that contain an affiliate link (`Disclosure` with `show`; guides detect it automatically). "Not legal or tax advice" sits in each page's Sources section and the footer.
 - **Breadcrumbs** leave out the current page when it's the third level or deeper; the H1 right below names it.
 
