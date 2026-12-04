@@ -85,7 +85,7 @@ Full source of truth: `src/content.config.ts`. Shape:
                    "fees": [{ "method", "amount", "note" }],
                    "processing": [{ "method", "time" }],
                    "expedite": [{ "label", "amount", "time" }], "notes": [], "src" },
-    "nameReservation":  { "available", "fee", "duration", "src" },
+    "nameReservation":  { "available", "required", "fee", "duration", "src" },  // required: true (Alabama) adds it to the fee to form
     "registeredAgent":  { "physicalAddressRequired", "whoMayServe", "canBeOwnAgent",
                           "ownAgentConditions", "notes": [], "statute", "src" },
     "recurring": [                    // annual report, annual tax, biennial statement…
