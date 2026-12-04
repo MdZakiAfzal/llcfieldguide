@@ -36,6 +36,7 @@ How to do each routine: `08-operations.md`. Rules: `AGENTS.md`.
    - Order (`01-affiliate-programs.md`): ZenBusiness (Awin), Northwest (Awin or direct), doola (PartnerStack), Firstbase (PartnerStack), then Registered Agents Inc and Zenind (Awin).
    - The site already meets the bar those programs look for: real pages, About, disclosure and privacy.
 4. **New content: 2 pieces a week,** from the queue below. The owner reads each one before it goes live.
+   - **This week (Dec 4–10): ZenBusiness vs LegalZoom and Alabama,** chosen by the owner on Dec 4. Both are drafts on the dev server, waiting for the owner to read them. Next week's two start only after these are live.
 
 ## Content queue (proposed, the owner can reorder)
 
@@ -43,9 +44,9 @@ From `02-keyword-research.md`. ">100" means more than 100 US searches a month (A
 
 | # | Piece | Why | Notes |
 |---|---|---|---|
-| 1 | ZenBusiness vs LegalZoom | ">100, Easy"; buyers comparing two services | Data already in `src/data/services.ts`. Needs the provider-vs-provider template (F2 in `03-architecture.md`) |
-| 2 | Alabama (state, 3 pages) | "how much does an llc cost in alabama": ">100, Easy" | |
-| 3 | ZenBusiness vs Northwest | ">100, Easy"; registered agent buyers | Reuses the F2 template from #1 |
+| 1 | ZenBusiness vs LegalZoom | ">100, Easy"; buyers comparing two services | **Draft, Dec 4.** F2 template built |
+| 2 | Alabama (state, 3 pages) | "how much does an llc cost in alabama": ">100, Easy" | **In research, Dec 4** |
+| 3 | ZenBusiness vs Northwest | ">100, Easy"; registered agent buyers | Reuses the F2 template: only a new entry in `service-comparisons.ts` |
 | 4 | Louisiana (state) | On the P2 state list | |
 | 5 | US address for your LLC (non-resident) | Commercial: mail and virtual address services | Cite each service's own terms |
 | 6 | Kentucky or Oregon (state) | Autocomplete ("how to form an llc in kentucky"); "oregon llc filing fee" | |
@@ -53,6 +54,7 @@ From `02-keyword-research.md`. ">100" means more than 100 US searches a month (A
 
 ## Waiting on the owner
 
+- [ ] **Read the draft ZenBusiness vs LegalZoom page** at http://localhost:4321/compare/zenbusiness-vs-legalzoom/ (start the dev server with `npx astro dev --background` if it isn't running).
 - [ ] **Create the Kit account** with `hello@llcfieldguide.me` (newsletter, above).
 - [ ] **Apply to affiliate programs** (above).
 - [ ] **Read the pages published on Dec 4:**
@@ -99,6 +101,17 @@ From `02-keyword-research.md`. ">100" means more than 100 US searches a month (A
 | Dec 4, 2026 | Everything we do is documented in the repo so any AI agent can continue (`AGENTS.md`) |
 
 ## Log
+
+### December 4, 2026 (evening)
+- Owner chose this week's two pieces: ZenBusiness vs LegalZoom, and Alabama.
+- Built the provider-vs-provider template (F2): `/compare/<a>-vs-<b>/` from `services.ts` plus `service-comparisons.ts`. ZenBusiness vs LegalZoom is a draft.
+- Re-read both companies' pricing pages for it. ZenBusiness's plans page contradicts itself on the registered agent:
+  - its price table and most answers say $199 a year;
+  - one FAQ answer says "$99 for the first year, then renews at $199 a year".
+
+  We use $199 and note the $99 answer on `/services/zenbusiness/`. Re-check this at the monthly price check.
+- Draft states now build on the dev server (badge "Draft", noindex), like draft guides, so the owner can read a new state before it goes live.
+- Alabama research under way (`research/alabama.md`, `src/data/states/alabama.json` as a draft).
 
 ### December 4, 2026
 - **Formation services pages:** `/services/` and six company pages, every price cited to the company's own page.

@@ -1,179 +1,34 @@
 ---
 /**
- * TEMPLATE D: side-by-side state comparison, generated from verified data with every cell cited.
- * Pairs are curated in src/data/comparisons.ts.
+ * /compare/<slug>/ serves two kinds of page:
+ * - state comparisons (TEMPLATE D, src/components/StateComparison.astro), pairs in src/data/comparisons.ts;
+ *   a pair builds only when all its states are verified;
+ * - service comparisons (TEMPLATE F2, src/components/ServiceComparison.astro), pairs in
+ *   src/data/service-comparisons.ts; drafts build only on the dev server.
  */
 import type { GetStaticPaths } from 'astro';
 import { getCollection } from 'astro:content';
-import Base from '../../layouts/Base.astro';
-import PageHeader from '../../components/PageHeader.astro';
-import Cite from '../../components/Cite.astro';
-import SourceList from '../../components/SourceList.astro';
+import StateComparison from '../../components/StateComparison.astro';
+import ServiceComparisonPage from '../../components/ServiceComparison.astro';
 import { COMPARISONS } from '../../data/comparisons';
-import { citer } from '../../lib/cite';
-import { sourceCollector, formationFeeSrc, recurringSrc } from '../../lib/multi';
-import { usd, formationFee, yearlyStateCost, recurringSummary, recurringBreakdown, dueSummary, methodsText, methodLabel, longDate, agentOptional } from '../../lib/format';
+import { SERVICE_COMPARISONS, type ServiceComparison } from '../../data/service-comparisons';
 import type { StateData } from '../../content.config';
-import { SITE } from '../../config/site';
 
 export const getStaticPaths = (async () => {
   const verified = new Map((await getCollection('states', (s) => s.data.status === 'verified')).map((e) => [e.data.slug, e.data]));
-  return COMPARISONS.filter((c) => c.states.every((x) => verified.has(x))).map((c) => ({
+  const states = COMPARISONS.filter((c) => c.states.every((x) => verified.has(x))).map((c) => ({
     params: { slug: c.slug },
-    props: { states: c.states.map((x) => verified.get(x)!) },
+    props: { kind: 'states' as const, states: c.states.map((x) => verified.get(x)!) },
   }));
+  const services = SERVICE_COMPARISONS.filter((c) => c.status === 'verified' || import.meta.env.DEV).map((c) => ({
+    params: { slug: c.slug },
+    props: { kind: 'services' as const, comparison: c },
+  }));
+  return [...states, ...services];
 }) satisfies GetStaticPaths;
 
-const { states } = Astro.props as { states: StateData[] };
-const col = sourceCollector();
-type Cell = { text: string; src: string[] };
-const row = (label: string, fn: (s: StateData) => { text: string; src?: string[] }) => ({
-  label,
-  cells: states.map((s): Cell => {
-    const v = fn(s);
-    return { text: v.text, src: col.add(s, v.src) };
-  }),
-});
-
-const rows = [
-  row('Fee to form', (s) => ({ text: usd(formationFee(s)), src: formationFeeSrc(s) })),
-  row('Formation document', (s) => ({ text: `${s.llc.formation.document}${s.llc.formation.formId ? ` (${s.llc.formation.formId})` : ''}`, src: s.llc.formation.src.slice(0, 1) })),
-  row('How to file', (s) => ({ text: methodsText(s.llc.formation.methods), src: s.llc.formation.src.slice(0, 1) })),
-  row('Processing time', (s) => {
-    const p = s.llc.formation.processing[0];
-    return p ? { text: `${methodLabel[p.method]}: ${p.time.charAt(0).toLowerCase()}${p.time.slice(1)}`, src: p.src ?? s.llc.formation.src } : { text: 'Not listed' };
-  }),
-  row('Ongoing state fees', (s) => ({ text: recurringSummary(s), src: recurringSrc(s) })),
-  row('Annual filing due', (s) => {
-    const o = recurringBreakdown(s).fixed[0];
-    return o ? { text: dueSummary(o), src: o.src.slice(0, 1) } : { text: 'No annual report', src: s.llc.recurringNote?.src };
-  }),
-  row('Late penalty', (s) => {
-    const o = s.llc.recurring.find((x) => x.late);
-    return o?.late ? { text: o.late, src: o.src.slice(0, 1) } : { text: 'Not listed' };
-  }),
-  row('Owners named in the formation filing', (s) => ({ text: s.llc.privacy.membersListedInFormation ? 'Yes' : 'No', src: s.llc.privacy.src.slice(0, 2) })),
-  row('Newspaper publication', (s) => ({ text: s.llc.publication.required ? 'Required' : 'Not required', src: s.llc.publication.src.slice(0, 1) })),
-  row('Registered agent', (s) => {
-    const ra = s.llc.registeredAgent;
-    const base = !agentOptional(s) ? `Required, ${s.name} street address` : 'Optional';
-    const own = ra.canBeOwnAgent ? `. You can serve yourself ${ra.ownAgentConditions ?? ''}`.trimEnd() : '. You can’t serve yourself';
-    return { text: `${base}${own}.`.replace('..', '.'), src: ra.src.slice(0, 2) };
-  }),
-  row('Name reservation', (s) => {
-    const n = s.llc.nameReservation;
-    return n?.available && n.fee !== undefined ? { text: `${usd(n.fee)}${n.duration ? ` for ${n.duration}` : ''}`, src: n.src.slice(0, 1) } : { text: 'Not listed' };
-  }),
-  row('Registering an out-of-state LLC', (s) => {
-    const fr = s.llc.foreignRegistration;
-    return fr ? { text: usd(fr.fee), src: fr.src.slice(0, 1) } : { text: 'Not listed' };
-  }),
-  row('Fees in some cases', (s) => {
-    const c = recurringBreakdown(s).conditional;
-    return c.length ? { text: c.map((o) => `${o.name}, only if ${o.fee.appliesIf}`).join('; '), src: c.map((o) => o.src[0]) } : { text: 'None' };
-  }),
-];
-
-// At-a-glance facts, computed from the same data.
-const byForm = [...states].sort((a, b) => formationFee(a) - formationFee(b));
-const byYear = [...states].sort((a, b) => yearlyStateCost(a) - yearlyStateCost(b));
-const glanceForm = { s: byForm[0], src: col.add(byForm[0], formationFeeSrc(byForm[0])) };
-const glanceYear = { s: byYear[0], src: col.add(byYear[0], recurringSrc(byYear[0])) };
-const named = states.filter((s) => s.llc.privacy.membersListedInFormation);
-const pub = states.filter((s) => s.llc.publication.required);
-
-const sources = col.list();
-const cite = citer(sources);
-const names = states.map((s) => s.name);
-const title = `${names.join(' vs ')} LLC`;
-const newest = states.map((s) => s.lastVerified).sort().at(-1)!;
-const year = newest.slice(0, 4);
-const url = new URL(Astro.url.pathname, Astro.site ?? SITE.url).href;
-const crumbs = [
-  { label: 'Home', href: '/' },
-  { label: 'Compare', href: '/compare/' },
-  { label: title, href: Astro.url.pathname },
-];
-const jsonLd = [
-  { '@context': 'https://schema.org', '@type': 'Article', headline: `${title} (${year})`, dateModified: newest, mainEntityOfPage: url, publisher: { '@type': 'Organization', name: SITE.publisher, url: SITE.url }, citation: sources.map((x) => x.url) },
-  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.label, item: new URL(c.href, SITE.url).href })) },
-];
+type Props = { kind: 'states'; states: StateData[] } | { kind: 'services'; comparison: ServiceComparison };
+const props = Astro.props as Props;
 ---
 
-<Base
-  title={`${title} (${year}): Fees and Rules Compared`}
-  description={`${names.join(', ').replace(/, ([^,]*)$/, ' and $1')} LLCs side by side: fee to form, yearly fees, deadlines, privacy and registered agent rules, each cited to the official source.`}
-  jsonLd={jsonLd}
-  ogType="article"
-  ogImage={`/og${Astro.url.pathname.replace(/\/$/, '')}.png`}
->
-  <PageHeader
-    slot="hero"
-    crumbs={crumbs}
-    eyebrow="Compare states"
-    title={`${title} (${year})`}
-    lede="The state fees and rules side by side, from our verified data. Every cell cites the official source."
-  >
-    <p class="meta"><span class="badge">Latest check {longDate(newest)}</span></p>
-  </PageHeader>
-
-  <div class="prose">
-    <div class="box takeaways">
-      <strong>At a glance</strong>
-      <ul>
-        <li>Cheapest to form: <a href={`/llc/${glanceForm.s.slug}/`}>{glanceForm.s.name}</a>, {usd(formationFee(glanceForm.s))}.<Cite refs={cite(glanceForm.src)} /></li>
-        <li>Lowest ongoing state fees: <a href={`/llc/${glanceYear.s.slug}/`}>{glanceYear.s.name}</a>, {recurringSummary(glanceYear.s)}.<Cite refs={cite(glanceYear.src)} /></li>
-        <li>Owners named in the formation filing: {named.length ? named.map((s) => s.name).join(' and ') : `none of these states`}.</li>
-        <li>Newspaper publication required: {pub.length ? pub.map((s) => s.name).join(' and ') : 'none of these states'}.</li>
-      </ul>
-    </div>
-    <p>
-      The cheapest state isn't automatically the right one. If you'll do business in another state, you may also have to
-      register there. Check the full guides below, and talk to a professional if your situation is complicated. This is
-      general information, not legal or tax advice.
-    </p>
-  </div>
-
-  <h2 id="table">Side by side</h2>
-  <div class="table-wrap compare">
-    <table class="stack kv">
-      <thead><tr><th></th>{states.map((s) => <th><a href={`/llc/${s.slug}/`}>{s.name}</a></th>)}</tr></thead>
-      <tbody>
-        {rows.map((r) => (
-          <tr>
-            <th scope="row">{r.label}</th>
-            {r.cells.map((c, i) => <td data-label={states[i].name}><span>{c.text.charAt(0).toUpperCase() + c.text.slice(1)}{c.src.length > 0 && <Cite refs={cite(c.src)} />}</span></td>)}
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  </div>
-  <p class="muted">"Not listed" means it isn't in our verified data for that state.</p>
-
-  <h2 id="guides">Full guides</h2>
-  <div class="cards">
-    {states.map((s) => (
-      <a class="card" href={`/llc/${s.slug}/`}>
-        <h3>{s.name}</h3>
-        <span class="badge">Verified {longDate(s.lastVerified)}</span>
-        <span class="go" style="display:block">How to form an LLC in {s.name} →</span>
-      </a>
-    ))}
-  </div>
-
-  <div class="prose">
-    <SourceList sources={sources} lastVerified={newest} />
-  </div>
-</Base>
-
-<style>
-  @media (min-width: 641px) { .compare table { min-width: 640px; } }
-  .compare tbody th { width: 22%; font-size: 0.88rem; color: var(--ink-2); font-weight: 600; }
-  .compare thead th { font-family: var(--font-head); font-size: 1.35rem; text-transform: none; letter-spacing: 0; color: var(--ink); font-weight: 400; }
-  .compare thead th a { color: var(--ink); text-decoration: none; }
-  .compare td { font-size: 0.92rem; }
-  @media (max-width: 640px) {
-    .compare tbody th { width: auto; color: var(--ink); font-size: 1.25rem; font-weight: 400; }
-    .compare td { font-size: 0.9rem; }
-  }
-</style>
+{props.kind === 'states' ? <StateComparison states={props.states} /> : <ServiceComparisonPage comparison={props.comparison} />}

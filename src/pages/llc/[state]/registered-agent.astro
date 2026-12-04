@@ -18,8 +18,10 @@ import Toc from '../../../components/Toc.astro';
 import type { StateData } from '../../../content.config';
 
 export const getStaticPaths = (async () => {
-  const all = (await getCollection('states', (s) => s.data.status === 'verified')).map((e) => e.data);
-  return all.map((s) => ({ params: { state: s.slug }, props: { s, all } }));
+  // Drafts build only on the dev server; the cross-state table lists verified states, plus the page's own draft.
+  const entries = (await getCollection('states', (s) => s.data.status === 'verified' || import.meta.env.DEV)).map((e) => e.data);
+  const verified = entries.filter((s) => s.status === 'verified');
+  return entries.map((s) => ({ params: { state: s.slug }, props: { s, all: s.status === 'verified' ? verified : [...verified, s] } }));
 }) satisfies GetStaticPaths;
 
 const { s, all } = Astro.props as { s: StateData; all: StateData[] };
@@ -27,6 +29,7 @@ const ra = s.llc.registeredAgent;
 const cite = citer(s.sources);
 const year = s.lastVerified.slice(0, 4);
 const stale = isStale(s.lastVerified);
+const draft = s.status === 'draft';
 const notes = ra.notes.map((n) => noteParts(n, ra.src));
 const agentFees = s.llc.otherFees.filter((x) => /agent/i.test(x.item));
 const others = [...all].sort((a, b) => a.name.localeCompare(b.name));
@@ -49,10 +52,10 @@ const jsonLd = [
 ];
 ---
 
-<Base title={title} description={description} jsonLd={jsonLd} ogType="article" ogImage={`/og/llc/${s.slug}.png`}>
+<Base title={title} description={description} jsonLd={jsonLd} ogType="article" noindex={draft} ogImage={`/og/llc/${s.slug}.png`}>
   <PageHeader slot="hero" crumbs={crumbs} eyebrow={`${s.name} · Registered agent`} title={`Registered agent rules in ${s.name} (${year})`}>
     <p class="meta">
-      <span class={stale ? 'badge stale' : 'badge'}>{stale ? 'Re-verification due' : 'Verified'}</span>{' '}
+      <span class={draft || stale ? 'badge stale' : 'badge'}>{draft ? 'Draft' : stale ? 'Re-verification due' : 'Verified'}</span>{' '}
       Checked against official {s.name} sources on <time datetime={s.lastVerified}>{longDate(s.lastVerified)}</time>.
     </p>
   </PageHeader>

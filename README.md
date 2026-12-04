@@ -35,6 +35,7 @@ src/pages/llc/cheapest-states.astro, src/pages/compare/ ← rankings and curated
 src/content/guides/<slug>.md     ← long-form guides (see docs/06-guide-format.md)
 src/lib/figures.ts               ← guide figures (charts/diagrams in HTML+CSS), placed with {{fig:<id>}} in a guide
 src/data/services.ts             ← formation services: plans, prices, renewals, sources (/services/ pages)
+src/data/service-comparisons.ts  ← provider-vs-provider pages (/compare/<a>-vs-<b>/): pair-specific rows, differences, FAQ
 src/lib/affiliate.ts             ← turns provider links into /go/<id>/ sponsored links once a program is active
 src/pages/tools/                 ← client-side tools (cost calculator)
 src/lib/format.ts                ← money/date/due-date formatting, cost helpers

@@ -50,6 +50,9 @@ for (const block of servicesSrc.split(/\n  \{\n/).slice(1)) {
   }
 }
 if (newestService) lastmod.set('/services/', newestService);
+// service-comparisons.ts: each entry has "slug: '<slug>'" ... "checked: '<date>'". Only verified ones are built.
+const pairsSrc = readFileSync(new URL('./src/data/service-comparisons.ts', import.meta.url), 'utf8');
+for (const m of pairsSrc.matchAll(/slug: '([a-z0-9-]+)',[\s\S]*?checked: '(\d{4}-\d{2}-\d{2})'/g)) lastmod.set(`/compare/${m[1]}/`, m[2]);
 lastmod.set('/', [newestState, newestGuide, newestService].sort().at(-1));
 
 // https://astro.build/config

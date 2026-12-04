@@ -17,7 +17,8 @@ import { SITE } from '../../../config/site';
 import Toc from '../../../components/Toc.astro';
 
 export const getStaticPaths = (async () => {
-  const states = await getCollection('states', (s) => s.data.status === 'verified');
+  // Drafts build only on the dev server, so the owner can read a new state before it goes live.
+  const states = await getCollection('states', (s) => s.data.status === 'verified' || import.meta.env.DEV);
   return states.map((entry) => ({ params: { state: entry.data.slug }, props: { entry } }));
 }) satisfies GetStaticPaths;
 
@@ -28,6 +29,7 @@ const rec = llc.recurring;
 const cite = citer(s.sources);
 const year = s.lastVerified.slice(0, 4);
 const stale = isStale(s.lastVerified);
+const draft = s.status === 'draft';
 const hasReport = rec.some((o) => o.fee.basis !== 'conditional');
 const names = rec.map((o) => o.name);
 const reinstatement = llc.otherFees.filter((x) => /reinstat/i.test(x.item));
@@ -59,10 +61,10 @@ const jsonLd = [
 ];
 ---
 
-<Base title={title} description={description} jsonLd={jsonLd} ogType="article" ogImage={`/og/llc/${s.slug}.png`}>
+<Base title={title} description={description} jsonLd={jsonLd} ogType="article" noindex={draft} ogImage={`/og/llc/${s.slug}.png`}>
   <PageHeader slot="hero" crumbs={crumbs} eyebrow={`${s.name} · Annual requirements`} title={h1}>
     <p class="meta">
-      <span class={stale ? 'badge stale' : 'badge'}>{stale ? 'Re-verification due' : 'Verified'}</span>{' '}
+      <span class={draft || stale ? 'badge stale' : 'badge'}>{draft ? 'Draft' : stale ? 'Re-verification due' : 'Verified'}</span>{' '}
       Checked against official {s.name} sources on <time datetime={s.lastVerified}>{longDate(s.lastVerified)}</time>.
     </p>
   </PageHeader>

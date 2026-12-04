@@ -21,12 +21,14 @@ import { SITE } from '../../../config/site';
 import Toc from '../../../components/Toc.astro';
 
 export const getStaticPaths = (async () => {
-  const states = await getCollection('states', (s) => s.data.status === 'verified');
+  // Drafts build only on the dev server, so the owner can read a new state before it goes live.
+  const states = await getCollection('states', (s) => s.data.status === 'verified' || import.meta.env.DEV);
   return states.map((entry) => ({ params: { state: entry.data.slug }, props: { entry } }));
 }) satisfies GetStaticPaths;
 
 const { entry } = Astro.props;
-const allStates = (await getCollection('states', (x) => x.data.status === 'verified')).map((e) => e.data);
+// Other states for rankings and charts: verified ones, plus this page's own state when it's a draft.
+const allStates = (await getCollection('states', (x) => x.data.status === 'verified' || x.data.slug === entry.data.slug)).map((e) => e.data);
 const s = entry.data;
 const llc = s.llc;
 const f = llc.formation;
@@ -52,6 +54,7 @@ const formationNotes = f.notes.map((n) => noteParts(n, f.src));
 const raNotes = ra.notes.map((n) => noteParts(n, ra.src));
 const lcFirst = (x: string) => x.charAt(0).toLowerCase() + x.slice(1);
 const stale = isStale(s.lastVerified);
+const draft = s.status === 'draft';
 const raRequired = !agentOptional(s);
 const officeNote = !raRequired && ra.physicalAddressRequired ? ` You still need a registered office at a ${s.name} street address.` : '';
 
@@ -124,14 +127,14 @@ const jsonLd = [
 ];
 ---
 
-<Base title={title} description={description} jsonLd={jsonLd} ogType="article" ogImage={`/og/llc/${s.slug}.png`}>
+<Base title={title} description={description} jsonLd={jsonLd} ogType="article" noindex={draft} ogImage={`/og/llc/${s.slug}.png`}>
   <header slot="hero" class="page-head">
     <div class="wrap">
       <Breadcrumbs items={crumbs} />
       <p class="eyebrow">{s.name} · LLC formation guide</p>
       <h1>How to Form an LLC in {s.name} ({year})</h1>
       <p class="meta">
-        <span class={stale ? 'badge stale' : 'badge'}>{stale ? 'Re-verification due' : 'Verified'}</span>{' '}
+        <span class={draft || stale ? 'badge stale' : 'badge'}>{draft ? 'Draft' : stale ? 'Re-verification due' : 'Verified'}</span>{' '}
         Fees and rules checked against official {s.name} sources on <time datetime={s.lastVerified}>{longDate(s.lastVerified)}</time>.
       </p>
       <dl class="stats">

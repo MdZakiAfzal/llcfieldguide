@@ -187,7 +187,9 @@ export const SERVICES: Service[] = [
     watch: [
       { text: 'Pro renews every year at $199 (state fees don\'t apply to the renewal) and Premium at $299.', src: ['zb-plans'] },
       { text: "Starter's free year of Worry-Free Compliance is optional and renews at $199 a year.", src: ['zb-plans'] },
-      { text: 'The Business Website Builder trial renews at $15 a month after 30 days unless you cancel.', src: ['zb-plans'] },
+      { text: 'The Business Website Builder trial is preselected at checkout (you can remove it) and renews at $15 a month after 30 days unless you cancel.', src: ['zb-plans'] },
+      { text: 'One answer on ZenBusiness\'s plans page says registered agent service is "$99 for the first year, then renews at $199 a year", billed after your LLC is approved. Its price table and its other answers say $199 a year, which is the figure we use. Check your invoice.', src: ['zb-plans'] },
+      { text: 'Starter is submitted to the state within 7 to 10 business days; a 1-business-day rush is $79 more.', src: ['zb-plans'] },
       { text: "Processing times don't include the Secretary of State's own processing time.", src: ['zb-plans'] },
     ],
     sources: [
@@ -236,7 +238,7 @@ export const SERVICES: Service[] = [
     ],
     sources: [
       { id: 'lz-pricing', title: 'LLC pricing', publisher: 'LegalZoom', url: 'https://www.legalzoom.com/business/business-formation/llc-pricing.html', accessed: '2026-12-04', kind: P },
-      { id: 'lz-ra', title: 'Registered agent services', publisher: 'LegalZoom', url: 'https://www.legalzoom.com/business/business-operations/registered-agent-overview.html', accessed: '2026-12-03', kind: P },
+      { id: 'lz-ra', title: 'Registered agent services', publisher: 'LegalZoom', url: 'https://www.legalzoom.com/business/business-operations/registered-agent-overview.html', accessed: '2026-12-04', kind: P },
     ],
     checked: '2026-12-04',
   },

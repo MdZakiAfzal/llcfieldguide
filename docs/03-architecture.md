@@ -56,10 +56,10 @@ Why `/llc/wyoming/annual-report/` rather than `/wyoming-llc-annual-report/`: nes
 | A | State formation guide | `src/pages/llc/[state]/index.astro` | state JSON + notes | "how to form / how much does an llc cost in X" |
 | B | Annual report | `src/pages/llc/[state]/annual-report.astro` | `llc.recurring` | "X llc annual report fee / due date" |
 | C | Registered agent | `src/pages/llc/[state]/registered-agent.astro` | `llc.registeredAgent` + providers | "can I be my own registered agent in X" |
-| D | State comparison | `src/pages/compare/[slug].astro` | 2–3 state JSONs + MD verdict | "wyoming vs delaware llc" |
+| D | State comparison | `src/pages/compare/[slug].astro` → `src/components/StateComparison.astro` | 2–3 state JSONs (`comparisons.ts`) | "wyoming vs delaware llc" |
 | E | Article / guide | `src/pages/non-resident/[slug].astro` | Markdown + frontmatter `sources[]` | non-resident, EIN, 5472 |
 | F1 | Provider pricing page | `src/pages/services/[provider].astro` | `services.ts` | "zenbusiness review / pricing" |
-| F2 | Provider comparison (not built yet) | to decide: `/compare/<a>-vs-<b>/` | `services.ts` + MD verdict | "zenbusiness vs bizee" |
+| F2 | Provider comparison | `src/pages/compare/[slug].astro` → `src/components/ServiceComparison.astro` | `services.ts` + `service-comparisons.ts` (pair-specific rows, differences, FAQ) | "zenbusiness vs legalzoom" |
 | G | Hub tables | `/llc/`, `/services/` | all states / `services.ts` | "llc fees by state" |
 | H | Tools | `/tools/*` | build-time JSON | calculator / quiz / calendar |
 

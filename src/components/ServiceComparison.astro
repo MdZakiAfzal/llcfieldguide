@@ -1,0 +1,160 @@
+---
+/**
+ * TEMPLATE F2: one formation service against another, at /compare/<slug>/.
+ * Shared facts come from src/data/services.ts; pair-specific rows, prose and FAQ from src/data/service-comparisons.ts.
+ * Published prices only: no ratings, no winner, no "we tried it".
+ */
+import Base from '../layouts/Base.astro';
+import PageHeader from './PageHeader.astro';
+import SourceList from './SourceList.astro';
+import Disclosure from './Disclosure.astro';
+import { serviceBySlug, type Service } from '../data/services';
+import type { ServiceComparison } from '../data/service-comparisons';
+import { ACTIVE, providerLink } from '../lib/affiliate';
+import { citer } from '../lib/cite';
+import { withCitations, stripCitations, escapeHtml } from '../lib/guide';
+import { usd, longDate } from '../lib/format';
+import { SITE } from '../config/site';
+
+const { comparison: c } = Astro.props as { comparison: ServiceComparison };
+const A = serviceBySlug(c.a);
+const B = serviceBySlug(c.b);
+if (!A || !B) throw new Error(`Unknown service in comparison ${c.slug}`);
+const pair: Service[] = [A, B];
+
+const sources = [...A.sources, ...B.sources, ...(c.extraSources ?? [])];
+const cite = citer(sources);
+const rich = (html: string) => withCitations(html, (ids) => cite(ids));
+const tok = (ids: string[] = []) => (ids.length ? ` [[${ids.join(', ')}]]` : '');
+const lc = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
+
+const draft = c.status === 'draft';
+const checked = [c.checked, A.checked, B.checked].sort().at(-1)!;
+const year = checked.slice(0, 4);
+const affiliate = pair.some((s) => ACTIVE.some((p) => p.id === s.id));
+const threeYears = (s: Service) => s.cost.year1 + 2 * s.cost.year2;
+const outsideUs = (s: Service) => (s.nonUs.short === 'Not stated' ? 'Not stated on the pages we read.' : `${escapeHtml(s.nonUs.text)}${tok(s.nonUs.src)}`);
+
+/** Table rows: label, then one HTML cell per company. Shared rows first, then the pair's own. */
+const rows: [string, string, string][] = [
+  ['Plans', ...(pair.map((s) => s.plans.map((p) => `<strong>${escapeHtml(p.name)}</strong>: ${escapeHtml(p.price)} (${escapeHtml(lc(p.billing))})${tok(p.src)}`).join('<br />')) as [string, string])],
+  ['Year 1 with a registered agent', ...(pair.map((s) => `${usd(s.cost.year1)}: ${escapeHtml(s.cost.plan)} plus the agent${tok(s.cost.src)}`) as [string, string])],
+  ['Each year after', ...(pair.map((s) => `${usd(s.cost.year2)}${tok(s.cost.src)}`) as [string, string])],
+  ['Registered agent', ...(pair.map((s) => `${escapeHtml(s.agent.text)}${tok(s.agent.src)}`) as [string, string])],
+  ['EIN', ...(pair.map((s) => `${escapeHtml(s.ein.text)}${tok(s.ein.src)}`) as [string, string])],
+  ['US business address', ...(pair.map((s) => `${escapeHtml(s.address.short)}${tok(s.address.src)}`) as [string, string])],
+  ...c.rows,
+  ['Founders outside the US', ...(pair.map(outsideUs) as [string, string])],
+];
+
+const bothSilentOnNonUs = pair.every((s) => s.nonUs.short === 'Not stated');
+const glance = [
+  `Cheapest setup with a registered agent: ${A.name} ${usd(A.cost.year1)} in year 1 and ${usd(A.cost.year2)} a year after; ${B.name} ${usd(B.cost.year1)} and ${usd(B.cost.year2)}.${tok([...A.cost.src, ...B.cost.src])}`,
+  `Over three years that's ${usd(threeYears(A))} with ${A.name} and ${usd(threeYears(B))} with ${B.name}, in service fees. State fees are extra and the same whichever you use.`,
+  bothSilentOnNonUs ? `Founders outside the US: neither company's pricing pages say whether they serve you.` : '',
+].filter(Boolean);
+
+const names = `${A.name} vs ${B.name}`;
+const title = `${names} (${year}): LLC Prices and Plans Compared`;
+const description = `${names} for forming an LLC: ${usd(A.cost.year1)} vs ${usd(B.cost.year1)} in year 1 with a registered agent. Plans, renewals, EIN and annual reports, from each company's own pages.`;
+const path = `/compare/${c.slug}/`;
+const url = new URL(path, SITE.url).href;
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Compare', href: '/compare/' },
+  { label: names, href: path },
+];
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'Article', headline: title, description, dateModified: checked, mainEntityOfPage: url, publisher: { '@type': 'Organization', name: SITE.publisher, url: SITE.url }, citation: sources.map((s) => s.url) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.label, item: new URL(x.href, SITE.url).href })) },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: c.faq.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: stripCitations(x.a.replace(/<[^>]+>/g, '')) } })),
+  },
+];
+---
+
+<Base title={title} description={description} jsonLd={jsonLd} ogType="article" noindex={draft} ogImage={`/og/compare/${c.slug}.png`}>
+  <PageHeader
+    slot="hero"
+    crumbs={crumbs}
+    eyebrow="Compare services"
+    title={`${names} (${year})`}
+    lede="What each charges to form an LLC and every year after, what the plans include and what renews, from both companies' own pages."
+  >
+    <p class="meta">
+      <span class={draft ? 'badge stale' : 'badge'}>{draft ? 'Draft' : 'Published prices'}</span>{' '}
+      Read on both companies' pages on <time datetime={checked}>{longDate(checked)}</time>. We haven't tested either service.
+    </p>
+  </PageHeader>
+
+  <div class="prose">
+    {draft && <div class="box note"><strong>Draft.</strong> Only visible on the local dev server until it's verified.</div>}
+    <Disclosure show={affiliate} />
+
+    <div class="box takeaways">
+      <strong>At a glance</strong>
+      <ul>{glance.map((g) => <li set:html={rich(g)} />)}</ul>
+    </div>
+
+    <p>
+      You don't need either company to form an LLC. You can file with the state yourself and pay only the state fee
+      (<a href="/llc/">fees by state</a>), and if your state lets you be your own registered agent, you skip that cost
+      too (<a href="/guides/registered-agent-cost/">what agents cost</a>). What both companies sell is the filing work plus
+      extras. Below is what each one's own pages say. Prices change, so check the total at checkout.
+    </p>
+  </div>
+
+  <h2 id="table">Side by side</h2>
+  <div class="table-wrap compare">
+    <table class="stack kv">
+      <thead><tr><th></th>{pair.map((s) => <th><a href={`/services/${s.id}/`}>{s.name}</a></th>)}</tr></thead>
+      <tbody>
+        {rows.map(([label, ...cells]) => (
+          <tr>
+            <th scope="row">{label}</th>
+            {cells.map((cell, i) => <td data-label={pair[i].name}><span set:html={rich(cell)} /></td>)}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="muted small">Service fees only; state fees are extra. "Not stated" means the pages we read don't say either way.</p>
+
+  <div class="prose">
+    <p class="cta-row">
+      {pair.map((s) => {
+        const l = providerLink(s.id, s.site);
+        return <a class="btn" href={l.href} rel={l.rel} target={l.target}>{s.name}'s current prices ↗</a>;
+      })}
+    </p>
+
+    <h2 id="differences">Where they differ</h2>
+    <ul>{c.differences.map((d) => <li set:html={rich(d)} />)}</ul>
+
+    <p>
+      Each company's full plans and renewals: <a href={`/services/${A.id}/`}>{A.name}</a>, <a href={`/services/${B.id}/`}>{B.name}</a>.
+      All six services side by side: <a href="/services/">formation services compared</a>.
+    </p>
+
+    <h2 id="faq">Frequently asked questions</h2>
+    {c.faq.map((x) => <details><summary>{x.q}</summary><p set:html={rich(x.a)} /></details>)}
+
+    <SourceList sources={sources} lastVerified={checked} />
+  </div>
+</Base>
+
+<style>
+  @media (min-width: 641px) { .compare table { min-width: 640px; } }
+  .compare tbody th { width: 22%; font-size: 0.88rem; color: var(--ink-2); font-weight: 600; }
+  .compare thead th { font-family: var(--font-head); font-size: 1.35rem; text-transform: none; letter-spacing: 0; color: var(--ink); font-weight: 400; }
+  .compare thead th a { color: var(--ink); text-decoration: none; }
+  .compare td { font-size: 0.92rem; vertical-align: top; }
+  @media (max-width: 640px) {
+    .compare tbody th { width: auto; color: var(--ink); font-size: 1.25rem; font-weight: 400; }
+    .compare td { font-size: 0.9rem; }
+  }
+  .small { font-size: 0.82rem; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 10px 14px; margin: 1.4em 0 0.4em; }
+</style>

@@ -33,7 +33,8 @@ Pace: **2 new pieces a week**. A new state counts as one piece.
 3. **Build it as a draft.**
    - A state: README, "Adding or re-verifying a state", with `"status": "draft"`.
    - A guide: `06-guide-format.md`, with `status: draft`.
-   - Draft states aren't built at all. Draft guides show only on the dev server.
+   - A service comparison: an entry in `src/data/service-comparisons.ts` with `status: 'draft'` (facts come from `src/data/services.ts`).
+   - Drafts of every kind build only on the dev server, with a "Draft" badge and `noindex`. Production builds skip them.
 4. **Check it yourself.**
    - Every number is cited.
    - For a state, run `npm run data:checklist <slug>` and tick each line against its URL.
@@ -41,7 +42,7 @@ Pace: **2 new pieces a week**. A new state counts as one piece.
    - Look at the page at phone width (390px) and desktop width (1280px).
 5. **The owner reads it.** Give them the exact pages:
    - start the dev server with `astro dev --background`;
-   - for a state, which has no draft view, send screenshots or the file.
+   - send the links, e.g. `http://localhost:4321/llc/<slug>/` (plus `annual-report/` and `registered-agent/`) or `http://localhost:4321/compare/<slug>/`.
 
    Wait for their OK and apply their edits.
 6. **Publish.**
