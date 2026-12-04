@@ -15,7 +15,7 @@ import SourceList from '../../../components/SourceList.astro';
 import Disclosure from '../../../components/Disclosure.astro';
 import CompareStrip from '../../../components/CompareStrip.astro';
 import { citer, noteParts } from '../../../lib/cite';
-import { usd, longDate, monthYear, dueSummary, feeLabel, freqText, formationFee, recurringBreakdown, recurringSummary, shortDue, isStale, methodLabel, methodsText, agentOptional } from '../../../lib/format';
+import { usd, longDate, monthYear, dueSummary, feeLabel, freqText, formationFee, filingFee, requiredReservationFee, an, recurringBreakdown, recurringSummary, shortDue, isStale, methodLabel, methodsText, agentOptional } from '../../../lib/format';
 import { FEDERAL_SOURCES, EIN } from '../../../data/federal';
 import { SITE } from '../../../config/site';
 import Toc from '../../../components/Toc.astro';
@@ -44,6 +44,10 @@ const faq = notesEntry?.data.faq ?? [];
 
 const year = s.lastVerified.slice(0, 4);
 const fee = formationFee(s);
+const filing = filingFee(s);
+/** Fee for a name reservation the state requires before filing (Alabama); 0 elsewhere. */
+const reservation = requiredReservationFee(s);
+const nr = llc.nameReservation;
 const feesDiffer = new Set(f.fees.map((x) => x.amount)).size > 1;
 // Most specific citation available for each fact; falls back to the group's sources.
 const cheapest = f.fees.reduce((a, b) => (b.amount < a.amount ? b : a));
@@ -56,7 +60,7 @@ const lcFirst = (x: string) => x.charAt(0).toLowerCase() + x.slice(1);
 const stale = isStale(s.lastVerified);
 const draft = s.status === 'draft';
 const raRequired = !agentOptional(s);
-const officeNote = !raRequired && ra.physicalAddressRequired ? ` You still need a registered office at a ${s.name} street address.` : '';
+const officeNote = !raRequired && ra.physicalAddressRequired ? ` You still need a registered office at ${an(s.name)} ${s.name} street address.` : '';
 
 // Recurring costs: what every LLC pays vs. fees that only apply in some cases.
 const rb = recurringBreakdown(s);
@@ -139,9 +143,9 @@ const jsonLd = [
       </p>
       <dl class="stats">
         <div>
-          <dt>State filing fee</dt>
-          <dd>{usd(fee)}<Cite refs={cite(feeSrc)} /></dd>
-          <dd class="note">{f.document}{feesDiffer && ', cheapest filing method'}</dd>
+          <dt>{reservation ? 'State fees to form' : 'State filing fee'}</dt>
+          <dd>{usd(fee)}<Cite refs={cite(feeSrc, reservation ? nr?.src : [])} /></dd>
+          <dd class="note">{reservation ? `${usd(filing)} to file + ${usd(reservation)} name reservation` : <>{f.document}{feesDiffer && ', cheapest filing method'}</>}</dd>
         </div>
         <div>
           <dt>{tileLabel}</dt>
@@ -168,7 +172,8 @@ const jsonLd = [
 
       <p>
         To form an LLC in {s.name}, you file {/^Articles\b/.test(f.document) ? '' : 'a '}<strong>{f.document}</strong> with the {s.agency.name}.{' '}
-        The state fee is <strong>{usd(fee)}</strong>{feesDiffer && ' (lowest filing method)'}.<Cite refs={cite(feeSrc)} />{' '}
+        The state fee is <strong>{usd(filing)}</strong>{feesDiffer && ' (lowest filing method)'}.<Cite refs={cite(feeSrc)} />{' '}
+        {reservation > 0 && <>{s.name} also requires you to reserve the name before you file, for <strong>{usd(reservation)}</strong>.<Cite refs={cite(nr?.src)} />{' '}</>}
         {rb.fixed.length > 0 ? (
           <>
             After that, the state charges{' '}
@@ -220,14 +225,14 @@ const jsonLd = [
               </tr>
             ))}
             {llc.nameReservation?.available && llc.nameReservation.fee !== undefined && (
-              <tr><td>Name reservation (optional){llc.nameReservation.duration && <><br /><small>Holds the name for {llc.nameReservation.duration}</small></>}<Cite refs={cite(llc.nameReservation.src)} /></td><td>Optional</td><td class="num">{usd(llc.nameReservation.fee)}</td></tr>
+              <tr><td>Name reservation ({nr?.required ? 'required before you file' : 'optional'}){llc.nameReservation.duration && <><br /><small>Holds the name for {llc.nameReservation.duration}</small></>}<Cite refs={cite(llc.nameReservation.src)} /></td><td>{nr?.required ? 'Once, before you file' : 'Optional'}</td><td class="num">{usd(llc.nameReservation.fee)}</td></tr>
             )}
             {f.expedite.map((x) => (
               <tr><td>{x.label} (optional)<br /><small>{x.time}</small><Cite refs={cite(x.src ?? f.src)} /></td><td>Optional</td><td class="num">{usd(x.amount)}</td></tr>
             ))}
           </tbody>
           <tfoot>
-            <tr><td colspan="3">Minimum state fees: {usd(fee)} to form, then {recurringSummary(s)}</td></tr>
+            <tr><td colspan="3">Minimum state fees: {usd(fee)} to form{reservation > 0 && ' (with the name reservation)'}, then {recurringSummary(s)}</td></tr>
           </tfoot>
         </table>
       </div>
@@ -235,7 +240,7 @@ const jsonLd = [
 
       {raRequired ? (
         <p class="muted">
-          Registered agent: $0 if you (or someone you trust) serve as your own agent at a {s.name} street address. Otherwise
+          Registered agent: $0 if you (or someone you trust) serve as your own agent at {an(s.name)} {s.name} street address. Otherwise
           a commercial registered agent charges a yearly fee set by the company, not the state.
         </p>
       ) : (
@@ -250,7 +255,11 @@ const jsonLd = [
             Search existing business names
             {s.agency.businessSearchUrl ? <> on the <a href={s.agency.businessSearchUrl} rel="nofollow noopener" target="_blank">{s.agency.name} business search</a></> : <> with the {s.agency.name}</>}.{' '}
             {llc.nameReservation?.available && llc.nameReservation.fee !== undefined && (
-              <>If you aren't ready to file, you can reserve a name for {usd(llc.nameReservation.fee)}{llc.nameReservation.duration && ` (holds it for ${llc.nameReservation.duration})`}.<Cite refs={cite(llc.nameReservation.src)} /></>
+              nr?.required ? (
+                <>{s.name} requires you to reserve the name before you file: {usd(llc.nameReservation.fee)}{llc.nameReservation.duration && ` (holds it for ${llc.nameReservation.duration})`}.<Cite refs={cite(llc.nameReservation.src)} /></>
+              ) : (
+                <>If you aren't ready to file, you can reserve a name for {usd(llc.nameReservation.fee)}{llc.nameReservation.duration && ` (holds it for ${llc.nameReservation.duration})`}.<Cite refs={cite(llc.nameReservation.src)} /></>
+              )
             )}
           </p>
         </li>
@@ -267,7 +276,7 @@ const jsonLd = [
             {f.formUrl && <>{' '}Paper form: <a href={f.formUrl} rel="nofollow noopener" target="_blank">{f.formId ?? f.document} (official PDF)</a>.</>}
           </p>
           {f.processing.length > 0 && (
-            <p>Processing time: {f.processing.map((p) => `${methodLabel[p.method].toLowerCase()}, ${lcFirst(p.time)}`).join('; ')}.<Cite refs={cite(procSrc)} /></p>
+            <p>Processing time: {f.processing.map((p) => `${methodLabel[p.method].toLowerCase()}, ${lcFirst(p.time).replace(/\.$/, '')}`).join('; ')}.<Cite refs={cite(procSrc)} /></p>
           )}
           {formationNotes.map((n) => <p>{n.text}<Cite refs={cite(n.src)} /></p>)}
         </li>
@@ -288,7 +297,7 @@ const jsonLd = [
             If you don't, for example as an owner living outside the US with no SSN or ITIN, apply by fax or mail using Form
             SS-4. By fax the IRS says you'll generally get the EIN {EIN.international.faxTurnaround}.<Cite refs={cite(['irs-ss4'])} />{' '}
             The IRS phone line for international applicants is meant for businesses formed outside the US, so plan on fax or
-            mail for a {s.name} LLC.<Cite refs={cite(['irs-irm-ein'])} />{' '}
+            mail for {an(s.name)} {s.name} LLC.<Cite refs={cite(['irs-irm-ein'])} />{' '}
             Step by step: <a href="/non-resident/ein-without-ssn/">how to get an EIN without an SSN</a>.
           </p>
         </li>

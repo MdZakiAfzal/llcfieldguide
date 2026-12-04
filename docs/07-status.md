@@ -45,7 +45,7 @@ From `02-keyword-research.md`. ">100" means more than 100 US searches a month (A
 | # | Piece | Why | Notes |
 |---|---|---|---|
 | 1 | ZenBusiness vs LegalZoom | ">100, Easy"; buyers comparing two services | **Draft, Dec 4.** F2 template built |
-| 2 | Alabama (state, 3 pages) | "how much does an llc cost in alabama": ">100, Easy" | **In research, Dec 4** |
+| 2 | Alabama (state, 3 pages) | "how much does an llc cost in alabama": ">100, Easy" | **Draft, Dec 4.** Two checks left before publishing (below) |
 | 3 | ZenBusiness vs Northwest | ">100, Easy"; registered agent buyers | Reuses the F2 template: only a new entry in `service-comparisons.ts` |
 | 4 | Louisiana (state) | On the P2 state list | |
 | 5 | US address for your LLC (non-resident) | Commercial: mail and virtual address services | Cite each service's own terms |
@@ -54,6 +54,7 @@ From `02-keyword-research.md`. ">100" means more than 100 US searches a month (A
 
 ## Waiting on the owner
 
+- [ ] **Read the draft Alabama pages:** http://localhost:4321/llc/alabama/, `/llc/alabama/annual-report/` and `/llc/alabama/registered-agent/`.
 - [ ] **Read the draft ZenBusiness vs LegalZoom page** at http://localhost:4321/compare/zenbusiness-vs-legalzoom/ (start the dev server with `npx astro dev --background` if it isn't running).
 - [ ] **Create the Kit account** with `hello@llcfieldguide.me` (newsletter, above).
 - [ ] **Apply to affiliate programs** (above).
@@ -111,7 +112,14 @@ From `02-keyword-research.md`. ">100" means more than 100 US searches a month (A
 
   We use $199 and note the $99 answer on `/services/zenbusiness/`. Re-check this at the monthly price check.
 - Draft states now build on the dev server (badge "Draft", noindex), like draft guides, so the owner can read a new state before it goes live.
-- Alabama research under way (`research/alabama.md`, `src/data/states/alabama.json` as a draft).
+- **Alabama built as a draft:** `src/data/states/alabama.json`, with quotes in `research/alabama.md`. The lead re-checked every fee and tax rule against the official files.
+  - Alabama requires a name reservation before filing. A new `nameReservation.required` field adds it to the fee to form, so Alabama shows **$225**: $200 filing plus the $25 reservation.
+  - Alabama has no annual report for LLCs. Its business privilege tax applies only when it comes to more than $100.
+- **Before publishing Alabama, an agent with browser access must:**
+  - read Code of Alabama §10A-1-5.31 on alaleg.gov to confirm the "be your own agent" condition. The site's data feed refuses automated requests, so we don't use it.
+  - check that the business search link (arc-sos.state.al.us) loads.
+  - Details are at the end of `research/alabama.md`.
+- **Template fixes, live:** "an Arizona/Illinois/Indiana/Ohio street address" (was "a"); no double period after processing times; the `/llc/` table column now reads "Fee to form".
 
 ### December 4, 2026
 - **Formation services pages:** `/services/` and six company pages, every price cited to the company's own page.

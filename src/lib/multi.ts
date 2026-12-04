@@ -26,7 +26,8 @@ export function sourceCollector() {
 export const formationFeeSrc = (s: StateData) => {
   const f = s.llc.formation;
   const cheapest = f.fees.reduce((a, b) => (b.amount < a.amount ? b : a));
-  return cheapest.src ?? f.src;
+  // A required name reservation is part of the fee to form, so cite it too.
+  return [...(cheapest.src ?? f.src), ...(s.llc.nameReservation?.required ? s.llc.nameReservation.src : [])];
 };
 
 /** Primary source of each recurring obligation (or the "no annual report" note). */

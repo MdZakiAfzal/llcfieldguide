@@ -88,7 +88,14 @@ export function recurringSummary(s: StateData): string {
 }
 
 /** Cheapest standard formation fee across filing methods. */
-export const formationFee = (s: StateData) => Math.min(...s.llc.formation.fees.map((f) => f.amount));
+/** Cheapest fee to file the formation document itself. */
+export const filingFee = (s: StateData) => Math.min(...s.llc.formation.fees.map((f) => f.amount));
+/** Name reservation fee when the state requires one before you file (Alabama does), else 0. */
+export const requiredReservationFee = (s: StateData) => (s.llc.nameReservation?.required ? (s.llc.nameReservation.fee ?? 0) : 0);
+/** Least you pay the state to form the LLC: the cheapest filing plus any required name reservation. Rankings, tables and the calculator use this. */
+export const formationFee = (s: StateData) => filingFee(s) + requiredReservationFee(s);
+/** "a" or "an" before a state name, by sound (Utah takes "a"). */
+export const an = (word: string) => (/^[AEIO]/i.test(word) ? 'an' : 'a');
 
 /** Minimum state cost per year to keep the LLC in good standing (biennial fees averaged; conditional fees excluded). */
 export const yearlyStateCost = (s: StateData) =>

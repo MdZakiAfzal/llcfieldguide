@@ -1,0 +1,568 @@
+{
+  "slug": "alabama",
+  "name": "Alabama",
+  "abbr": "AL",
+  "status": "draft",
+  "lastVerified": "2026-12-04",
+  "sources": [
+    {
+      "id": "al-sos-business-entities",
+      "title": "Business Entities",
+      "publisher": "Alabama Secretary of State",
+      "url": "https://www.sos.alabama.gov/business-entities",
+      "accessed": "2026-12-04",
+      "kind": "agency-page"
+    },
+    {
+      "id": "al-sos-llcs",
+      "title": "LLCs: Organizing Your Domestic Limited Liability Company or Registering Your Foreign Limited Liability Company",
+      "publisher": "Alabama Secretary of State",
+      "url": "https://www.sos.alabama.gov/business-entities/llcs",
+      "accessed": "2026-12-04",
+      "kind": "agency-page"
+    },
+    {
+      "id": "al-sos-business-forms",
+      "title": "Business Forms (Business Entities Downloads)",
+      "publisher": "Alabama Secretary of State",
+      "url": "https://www.sos.alabama.gov/business-entities/business-downloads",
+      "accessed": "2026-12-04",
+      "kind": "agency-page"
+    },
+    {
+      "id": "al-sos-fee-schedule",
+      "title": "Fee Schedule (revised August 23, 2023)",
+      "publisher": "Alabama Secretary of State",
+      "url": "https://www.sos.alabama.gov/sites/default/files/form-files/FeeSchedule.pdf",
+      "accessed": "2026-12-04",
+      "kind": "fee-schedule"
+    },
+    {
+      "id": "al-sos-be-fees-2021",
+      "title": "Business Entities Division Fees (effective January 1, 2021), including online prices",
+      "publisher": "Alabama Secretary of State",
+      "url": "https://www.sos.alabama.gov/sites/default/files/2022-01/2021FeeSchedule.pdf",
+      "accessed": "2026-12-04",
+      "kind": "fee-schedule"
+    },
+    {
+      "id": "al-sos-brochure",
+      "title": "Domestic Entities: Business Entities brochure (2022)",
+      "publisher": "Alabama Secretary of State",
+      "url": "https://www.sos.alabama.gov/sites/default/files/Business-Entities/Domestic%20Business%20Entities%20Brochure%202022.pdf",
+      "accessed": "2026-12-04",
+      "kind": "instructions"
+    },
+    {
+      "id": "al-sos-formation-form",
+      "title": "Domestic Limited Liability Company (LLC) Certificate of Formation (form and instructions)",
+      "publisher": "Alabama Secretary of State",
+      "url": "https://www.sos.alabama.gov/sites/default/files/2026-03/DomesticLLCFormation.pdf",
+      "accessed": "2026-12-04",
+      "kind": "form"
+    },
+    {
+      "id": "al-sos-name-reservation-form",
+      "title": "Name Reservation Request Form for Domestic Entities",
+      "publisher": "Alabama Secretary of State",
+      "url": "https://www.sos.alabama.gov/sites/default/files/2022-09/domesticEntityNameReservation.pdf",
+      "accessed": "2026-12-04",
+      "kind": "form"
+    },
+    {
+      "id": "al-sos-name-renewal-form",
+      "title": "Name Reservation Renewal Request Form (Domestic or Foreign)",
+      "publisher": "Alabama Secretary of State",
+      "url": "https://www.sos.alabama.gov/sites/default/files/2022-09/nameReservationRenewal.pdf",
+      "accessed": "2026-12-04",
+      "kind": "form"
+    },
+    {
+      "id": "al-sos-foreign-llc-form",
+      "title": "Foreign Limited Liability Company (LLC) Application for Registration (form and instructions)",
+      "publisher": "Alabama Secretary of State",
+      "url": "https://www.sos.alabama.gov/sites/default/files/2022-09/ForeignLLCRegistration.pdf",
+      "accessed": "2026-12-04",
+      "kind": "form"
+    },
+    {
+      "id": "al-sos-amendment-form",
+      "title": "Domestic Limited Liability Company (LLC) Certificate of Amendment",
+      "publisher": "Alabama Secretary of State",
+      "url": "https://www.sos.alabama.gov/sites/default/files/2022-09/DomesticLLCAmendment.pdf",
+      "accessed": "2026-12-04",
+      "kind": "form"
+    },
+    {
+      "id": "al-sos-reinstatement-form",
+      "title": "Domestic Limited Liability Company (LLC) Certificate of Reinstatement",
+      "publisher": "Alabama Secretary of State",
+      "url": "https://www.sos.alabama.gov/sites/default/files/2022-09/DomesticLLCReinstatement.pdf",
+      "accessed": "2026-12-04",
+      "kind": "form"
+    },
+    {
+      "id": "al-sos-dissolution-form",
+      "title": "Domestic Limited Liability Company (LLC) Articles of Dissolution",
+      "publisher": "Alabama Secretary of State",
+      "url": "https://www.sos.alabama.gov/sites/default/files/2022-09/DomesticLLCDissolution.pdf",
+      "accessed": "2026-12-04",
+      "kind": "form"
+    },
+    {
+      "id": "al-sos-coe-form",
+      "title": "Application for Certificate of Existence of Registered Entities",
+      "publisher": "Alabama Secretary of State",
+      "url": "https://www.sos.alabama.gov/sites/default/files/2024-11/CertificateofExistence.pdf",
+      "accessed": "2026-12-04",
+      "kind": "form"
+    },
+    {
+      "id": "al-sos-change-agent-form",
+      "title": "Change of Registered Agent or Registered Office by Entity",
+      "publisher": "Alabama Secretary of State",
+      "url": "https://www.sos.alabama.gov/sites/default/files/2022-09/ChangeRegisteredAgent.pdf",
+      "accessed": "2026-12-04",
+      "kind": "form"
+    },
+    {
+      "id": "al-sos-online-services",
+      "title": "Secretary of State Online Services",
+      "publisher": "Alabama Secretary of State (Alabama.gov online services)",
+      "url": "https://www.alabamainteractive.org/sos/welcome.action",
+      "accessed": "2026-12-04",
+      "kind": "agency-page"
+    },
+    {
+      "id": "al-sos-online-fees",
+      "title": "Secretary of State Online Services: fees for name reservations and domestic and foreign filings",
+      "publisher": "Alabama Secretary of State (Alabama.gov online services)",
+      "url": "https://www.alabamainteractive.org/sos/introduction_input.action",
+      "accessed": "2026-12-04",
+      "kind": "fee-schedule"
+    },
+    {
+      "id": "al-sos-entity-records",
+      "title": "Business Entity Records",
+      "publisher": "Alabama Secretary of State",
+      "url": "https://www.sos.alabama.gov/government-records/business-entity-records",
+      "accessed": "2026-12-04",
+      "kind": "agency-page"
+    },
+    {
+      "id": "al-dor-bpt",
+      "title": "Alabama Business Privilege Tax",
+      "publisher": "Alabama Department of Revenue",
+      "url": "https://www.revenue.alabama.gov/individual-corporate/alabama-business-privilege-tax-and-corporate-share-tax/",
+      "accessed": "2026-12-04",
+      "kind": "agency-page"
+    },
+    {
+      "id": "al-dor-ppt-instructions",
+      "title": "Form PPT Instructions, Alabama Business Privilege Tax Return (2026)",
+      "publisher": "Alabama Department of Revenue",
+      "url": "https://www.revenue.alabama.gov/wp-content/uploads/2026/01/26fpptinstr.pdf",
+      "accessed": "2026-12-04",
+      "kind": "instructions"
+    },
+    {
+      "id": "al-dor-ppt-form",
+      "title": "Form PPT, Alabama Business Privilege Tax Return (2026)",
+      "publisher": "Alabama Department of Revenue",
+      "url": "https://www.revenue.alabama.gov/wp-content/uploads/2026/01/26fppt.pdf",
+      "accessed": "2026-12-04",
+      "kind": "form"
+    },
+    {
+      "id": "al-dor-bpt-quick-ref",
+      "title": "Quick Preparation Reference for TY 2026 Alabama Business Privilege Tax Forms (Form CPT and Form PPT)",
+      "publisher": "Alabama Department of Revenue",
+      "url": "https://www.revenue.alabama.gov/wp-content/uploads/2026/01/26quickrefcptpptinst.pdf",
+      "accessed": "2026-12-04",
+      "kind": "instructions"
+    },
+    {
+      "id": "al-dor-bptin-form",
+      "title": "Form BPT-IN, Alabama Business Privilege Tax Initial Privilege Tax Return (2026)",
+      "publisher": "Alabama Department of Revenue",
+      "url": "https://www.revenue.alabama.gov/wp-content/uploads/2026/01/26fbptin.pdf",
+      "accessed": "2026-12-04",
+      "kind": "form"
+    },
+    {
+      "id": "al-dor-bptin-instructions",
+      "title": "Form BPT-IN Instructions, Initial Business Privilege Tax Return (2026)",
+      "publisher": "Alabama Department of Revenue",
+      "url": "https://www.revenue.alabama.gov/wp-content/uploads/2026/01/26bptininstr.pdf",
+      "accessed": "2026-12-04",
+      "kind": "instructions"
+    },
+    {
+      "id": "al-dor-faq-who-files",
+      "title": "What taxpayers must file an Alabama Business Privilege Tax return? (with related Business Privilege Tax FAQs)",
+      "publisher": "Alabama Department of Revenue",
+      "url": "https://www.revenue.alabama.gov/faqs/what-taxpayers-must-file-an-alabama-business-privilege-tax-return/",
+      "accessed": "2026-12-04",
+      "kind": "faq"
+    },
+    {
+      "id": "al-dor-faq-compliance",
+      "title": "How do I obtain a Certificate of Compliance from Alabama Department of Revenue?",
+      "publisher": "Alabama Department of Revenue",
+      "url": "https://www.revenue.alabama.gov/faqs/how-do-i-obtain-a-certificate-of-compliance-from-alabama-department-of-revenue/",
+      "accessed": "2026-12-04",
+      "kind": "faq"
+    }
+  ],
+  "agency": {
+    "name": "Alabama Secretary of State, Business Entities Division",
+    "url": "https://www.sos.alabama.gov/business-entities",
+    "onlineFilingUrl": "https://www.alabamainteractive.org/sos/introduction_input.action",
+    "businessSearchUrl": "https://arc-sos.state.al.us/CGI/CORPNAME.MBR/INPUT",
+    "src": [
+      "al-sos-business-entities",
+      "al-sos-online-services",
+      "al-sos-online-fees",
+      "al-sos-entity-records"
+    ]
+  },
+  "llc": {
+    "statute": {
+      "citation": "Code of Alabama 1975, Title 10A, Chapter 5A (limited liability companies); formation under Section 10A-5A-2.01",
+      "url": "https://alaleg.gov/code-of-alabama?section=10A-5A-2.01",
+      "src": [
+        "al-sos-formation-form"
+      ]
+    },
+    "formation": {
+      "document": "Certificate of Formation",
+      "formUrl": "https://www.sos.alabama.gov/sites/default/files/2026-03/DomesticLLCFormation.pdf",
+      "methods": [
+        "online",
+        "mail"
+      ],
+      "fees": [
+        {
+          "method": "online",
+          "amount": 208,
+          "note": "The $200 state fee ($100 Secretary of State fee plus $100 county fee) plus $8 for the state's Alabama.gov portal, paid by Visa, Mastercard, Discover or American Express",
+          "src": [
+            "al-sos-online-fees",
+            "al-sos-be-fees-2021"
+          ]
+        },
+        {
+          "method": "mail",
+          "amount": 200,
+          "note": "Pay by check, money order or credit card. Paying by card on the paper form adds a convenience fee of 3% of the total plus $2.",
+          "src": [
+            "al-sos-formation-form",
+            "al-sos-fee-schedule",
+            "al-sos-llcs"
+          ]
+        }
+      ],
+      "processing": [
+        {
+          "method": "online",
+          "time": "Filed as soon as you complete it",
+          "src": [
+            "al-sos-formation-form",
+            "al-sos-brochure",
+            "al-sos-online-fees"
+          ]
+        }
+      ],
+      "expedite": [],
+      "notes": [
+        {
+          "text": "Online, the name reservation is $28 and the certificate prints right away. On paper, attach the name reservation certificate to your Certificate of Formation.",
+          "src": [
+            "al-sos-online-fees",
+            "al-sos-be-fees-2021",
+            "al-sos-llcs",
+            "al-sos-formation-form"
+          ]
+        },
+        {
+          "text": "When you file online, you print the filed documents yourself: they aren't mailed, and they stay available to download for 15 days.",
+          "src": [
+            "al-sos-formation-form",
+            "al-sos-brochure",
+            "al-sos-online-fees"
+          ]
+        },
+        {
+          "text": "Of the $200 state fee, the Secretary of State pays $100 to the county treasurer of the county where your registered agent's office is located, so the form asks for that county.",
+          "src": [
+            "al-sos-formation-form",
+            "al-sos-online-fees"
+          ]
+        },
+        {
+          "text": "On paper, mail two copies of the Certificate of Formation with a self-addressed, stamped envelope. The form must be typed and isn't accepted by email.",
+          "src": [
+            "al-sos-formation-form"
+          ]
+        },
+        {
+          "text": "You can set a delayed effective date, no later than the 90th day after the Certificate is signed.",
+          "src": [
+            "al-sos-formation-form"
+          ]
+        },
+        {
+          "text": "Forming the LLC makes it subject to Alabama's business privilege tax, filed with the Department of Revenue. A new LLC files an initial return (Form BPT-IN) within two and a half months only if its first-year tax comes to more than $100.",
+          "src": [
+            "al-dor-bpt",
+            "al-dor-bptin-instructions"
+          ]
+        }
+      ],
+      "src": [
+        "al-sos-llcs",
+        "al-sos-formation-form",
+        "al-sos-fee-schedule",
+        "al-sos-brochure"
+      ]
+    },
+    "nameReservation": {
+      "available": true,
+      "fee": 25,
+      "src": [
+        "al-sos-name-reservation-form",
+        "al-sos-fee-schedule"
+      ],
+      "required": true
+    },
+    "registeredAgent": {
+      "physicalAddressRequired": true,
+      "whoMayServe": "Your registered agent can be an individual or a business entity located in Alabama. The registered office must be an Alabama street address, not a PO box, and it must be the same as the street address of the agent's business. You can name only one agent.",
+      "canBeOwnAgent": true,
+      "ownAgentConditions": "if you're located in Alabama and have an Alabama street address for the registered office",
+      "notes": [
+        {
+          "text": "Changing your registered agent or registered office costs $100, and the new agent must sign a consent on the form. An amendment to the Certificate of Formation can't be used to change the agent.",
+          "src": [
+            "al-sos-change-agent-form",
+            "al-sos-fee-schedule",
+            "al-sos-brochure"
+          ]
+        },
+        {
+          "text": "The Secretary of State publishes a list of registered agents in answer to a frequent question, but doesn't endorse or recommend them.",
+          "src": [
+            "al-sos-business-forms"
+          ]
+        },
+        {
+          "text": "An agent who resigns files a Notice of Registered Agent Resignation; there's no fee.",
+          "src": [
+            "al-sos-brochure"
+          ]
+        }
+      ],
+      "src": [
+        "al-sos-formation-form",
+        "al-sos-change-agent-form"
+      ]
+    },
+    "recurring": [
+      {
+        "id": "business-privilege-tax",
+        "name": "Business Privilege Tax (Form PPT)",
+        "agency": "Alabama Department of Revenue",
+        "frequency": "annual",
+        "fee": {
+          "amount": 0,
+          "basis": "conditional",
+          "appliesIf": "the tax, figured on the LLC's Alabama net worth, comes to more than $100",
+          "formula": "The tax is the LLC's taxable Alabama net worth, taken from its balance sheet at the end of the previous tax year, times a rate set by its federal taxable income apportioned to Alabama: $0.25 per $1,000 of net worth if that income is under $1, $1.00 if under $200,000, $1.25 if under $500,000, $1.50 if under $2,500,000 and $1.75 above that. The maximum is $15,000, or $500 for an electing family LLC. For taxable years beginning after December 31, 2023, tax of $100 or less is fully exempt and you don't file a return. A single-member LLC owned by an individual figures and files its own return; one whose owner itself pays the Alabama business privilege tax is exempt. An LLC taxed as a corporation files Form CPT instead."
+        },
+        "due": {
+          "type": "other"
+        },
+        "dueText": "The same date as your LLC's federal income tax return, or the next business day if that falls on a weekend or state holiday. An automatic extension to file matches your federal extension, but it doesn't extend the time to pay: the full tax is due by the original due date.",
+        "dueShort": "Your federal return's due date",
+        "firstDue": "If your LLC's first-year tax comes to more than $100, file Form BPT-IN and pay within two and a half months after the LLC is formed; there's no extension. The first-year tax uses the lowest rate, $0.25 per $1,000 of taxable Alabama net worth, prorated for the days left in the tax year.",
+        "late": "Filing late costs 10% of the tax or $50, whichever is greater. Paying late costs 1% of the tax due for each month it stays unpaid, up to 25%, plus interest.",
+        "consequence": "The tax stays due for every year the LLC is registered with the Secretary of State, whether or not it does business, until it's dissolved. Unfiled returns or unpaid tax bring delinquency notices, penalties and interest. The Department of Revenue issues a Certificate of Compliance ($13.30) only after it confirms every required return is filed and the tax paid; if your LLC skipped returns under the $100 exemption, it may first ask for a signed affidavit (Form BPT-NFR) that the tax was $100 or less.",
+        "howToFile": "File and pay online in My Alabama Taxes. The Department of Revenue mails each new LLC a letter with a Sign On ID and Access Code, normally 4 to 6 weeks after it registers with the Secretary of State. You can also file on paper; you can mail a check or money order with Form BPT-V only if you owe less than $750.",
+        "filingUrl": "https://myalabamataxes.alabama.gov/",
+        "src": [
+          "al-dor-bpt",
+          "al-dor-ppt-instructions",
+          "al-dor-ppt-form",
+          "al-dor-bpt-quick-ref",
+          "al-dor-bptin-instructions",
+          "al-dor-bptin-form",
+          "al-dor-faq-who-files",
+          "al-dor-faq-compliance",
+          "al-sos-brochure"
+        ]
+      }
+    ],
+    "recurringNote": {
+      "text": "Alabama LLCs don't file an annual report with the Secretary of State; its fee schedule lists an annual report only for corporations. The yearly state filing is the Department of Revenue's business privilege tax return, and an LLC whose tax comes to $100 or less doesn't file it.",
+      "src": [
+        "al-sos-fee-schedule",
+        "al-sos-business-entities",
+        "al-dor-bpt",
+        "al-dor-ppt-instructions"
+      ]
+    },
+    "privacy": {
+      "membersListedInFormation": false,
+      "details": "The Certificate of Formation asks for the LLC's name, its registered agent and registered office, and a statement that the LLC has at least one member. Members and managers aren't named. The organizer or attorney-in-fact signs it, and the form gives the preparer's name and address.",
+      "src": [
+        "al-sos-formation-form"
+      ]
+    },
+    "publication": {
+      "required": false,
+      "details": "The Secretary of State lists two documents to create an LLC: a name reservation and a Certificate of Formation. The LLC exists from the date the Secretary of State receives the Certificate, or a delayed date you set; no newspaper notice is involved.",
+      "src": [
+        "al-sos-brochure",
+        "al-sos-formation-form"
+      ]
+    },
+    "operatingAgreement": {
+      "requiredByStatute": false,
+      "details": "An operating agreement isn't filed with the Secretary of State, which lists only a name reservation and a Certificate of Formation as the documents needed to create an LLC.",
+      "src": [
+        "al-sos-brochure"
+      ]
+    },
+    "foreignRegistration": {
+      "document": "Application for Registration",
+      "fee": 150,
+      "note": "$156 in total when filed online through Alabama.gov. Reserve the name with the Alabama Secretary of State first and attach the certificate. The registered agent must be physically located in Alabama. The fee schedule also lists a late filing penalty of $150 per year.",
+      "src": [
+        "al-sos-llcs",
+        "al-sos-fee-schedule",
+        "al-sos-online-fees",
+        "al-sos-foreign-llc-form"
+      ]
+    },
+    "otherFees": [
+      {
+        "item": "Name reservation (online)",
+        "amount": 28,
+        "note": "$27 with a yearly Alabama.gov subscription; the certificate prints immediately",
+        "src": [
+          "al-sos-online-fees",
+          "al-sos-brochure"
+        ]
+      },
+      {
+        "item": "Name reservation renewal",
+        "amount": 25,
+        "note": "Renews for one year; file only in the 90 days before the reservation expires",
+        "src": [
+          "al-sos-name-renewal-form",
+          "al-sos-fee-schedule"
+        ]
+      },
+      {
+        "item": "Amendment to Certificate of Formation",
+        "amount": 100,
+        "src": [
+          "al-sos-fee-schedule",
+          "al-sos-amendment-form"
+        ]
+      },
+      {
+        "item": "Amended and Restated Certificate of Formation",
+        "amount": 100,
+        "src": [
+          "al-sos-fee-schedule"
+        ]
+      },
+      {
+        "item": "Change of registered agent or registered office",
+        "amount": 100,
+        "src": [
+          "al-sos-fee-schedule",
+          "al-sos-change-agent-form"
+        ]
+      },
+      {
+        "item": "Certificate of existence (mail)",
+        "amount": 25,
+        "note": "Processed within 24 to 48 hours of receipt",
+        "src": [
+          "al-sos-coe-form",
+          "al-sos-fee-schedule"
+        ]
+      },
+      {
+        "item": "Certificate of existence (online)",
+        "amount": 28,
+        "note": "Paid by credit card and printed immediately",
+        "src": [
+          "al-sos-coe-form",
+          "al-sos-be-fees-2021"
+        ]
+      },
+      {
+        "item": "Certificate of Compliance (Department of Revenue)",
+        "amount": 13.3,
+        "note": "$10 fee plus a $3.30 service charge. This is Alabama's good standing certificate for taxes; a foreign LLC needs one to withdraw.",
+        "src": [
+          "al-dor-faq-compliance",
+          "al-dor-bpt",
+          "al-sos-coe-form"
+        ]
+      },
+      {
+        "item": "Certificate of Reinstatement",
+        "amount": 100,
+        "note": "Attach a certified copy of the Certificate of Formation",
+        "src": [
+          "al-sos-reinstatement-form"
+        ]
+      },
+      {
+        "item": "Articles of Dissolution",
+        "amount": 100,
+        "src": [
+          "al-sos-fee-schedule",
+          "al-sos-dissolution-form"
+        ]
+      },
+      {
+        "item": "Copies of documents",
+        "amount": 2,
+        "note": "Per page; $3.50 per page online",
+        "src": [
+          "al-sos-fee-schedule",
+          "al-sos-be-fees-2021"
+        ]
+      },
+      {
+        "item": "Certification of documents",
+        "amount": 10,
+        "src": [
+          "al-sos-fee-schedule"
+        ]
+      },
+      {
+        "item": "Returned check",
+        "amount": 30,
+        "src": [
+          "al-sos-fee-schedule"
+        ]
+      }
+    ]
+  },
+  "changes": [
+    {
+      "date": "2024-01-01",
+      "summary": "Act 2022-252 took effect for taxable years beginning after December 31, 2023: business privilege tax of $100 or less is fully exempt, and an LLC whose tax comes to $100 or less no longer files a return. Before that, every LLC filed one each year.",
+      "src": [
+        "al-dor-bpt",
+        "al-dor-faq-who-files"
+      ]
+    }
+  ]
+}

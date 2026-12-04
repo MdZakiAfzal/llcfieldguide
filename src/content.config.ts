@@ -114,7 +114,7 @@ const stateSchema = z
       }),
 
       nameReservation: z
-        .object({ available: z.boolean(), fee: money.optional(), duration: z.string().optional(), src })
+        .object({ available: z.boolean(), required: z.boolean().optional(), fee: money.optional(), duration: z.string().optional(), src })
         .optional(),
 
       registeredAgent: z.object({
