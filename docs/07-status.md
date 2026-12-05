@@ -1,6 +1,6 @@
 # Status and next steps
 
-**Last updated: December 4, 2026.** Update this file at the end of every working session:
+**Last updated: December 5, 2026.** Update this file at the end of every working session:
 - change the date;
 - add what you did to the log at the bottom;
 - rewrite "Next up" and "Waiting on the owner".
@@ -21,10 +21,9 @@ How to do each routine: `08-operations.md`. Rules: `AGENTS.md`.
 
 ## Next up, in order
 
-1. **Finish indexing.** An agent does this on Dec 5, in the owner's browser.
-   - **Google:** request indexing for the 8 pages Google doesn't know yet (list below).
-   - Then inspect the 27 unchecked pages and request any that aren't indexed, as quota allows (about 10 requests a day). Carry the rest to the next day.
-   - **Bing:** submit the remaining 12 URLs (list below).
+1. **Indexing: done (Dec 5).** Every live URL is indexed by Google or in its priority crawl queue, and all 112 were submitted to Bing.
+   - Check again around Dec 12: inspect the 10 pages requested on Dec 5 (list below). Request again only if one is still "unknown to Google".
+   - From now on, new pages get indexed with the routine in `08-operations.md`.
 2. **Newsletter.** The owner first, then an agent.
    - **Owner:** create a free Kit account with `hello@llcfieldguide.me`. Don't use the existing Kit account, which belongs to another site. Tell the agent when it exists.
    - **Agent:** build a sign-up form in the site's style, with double opt-in. Place it in the footer, at the end of guides and on annual report pages, where a deadline reminder fits naturally.
@@ -66,7 +65,29 @@ From `02-keyword-research.md`. ">100" means more than 100 US searches a month (A
 - [ ] Optional: delete the GitHub repo `MdZakiAfzal.github.io` that the nc.me sign-up created, or its `CNAME` file. It still redirects `mdzakiafzal.github.io` to this domain. Phones on some mobile carriers showed a "not secure" warning on Dec 4 because the carrier's DNS still pointed there; that clears on its own.
 - [ ] Optional: a photo for the About page.
 
-## Indexing status (December 4, 2026)
+## Search Console: first data (December 5, 2026)
+
+The Performance report covers Dec 2–3 only, because Search Console runs about two days behind:
+- **8 impressions, 0 clicks, average position 28.**
+- **Queries:** "ssn" (3 impressions, position 6.3), "how to check my itin status online" (1, position 9), "start llc wyoming" (1, position 90).
+- **Pages:** `/non-resident/ein-without-ssn/` (4 impressions, position 7), `/non-resident/form-us-llc/` (1, position 4), home (1, position 6), `/llc/wyoming/` (1, position 90), `/non-resident/best-state-non-resident/` (1, position 96).
+- **Indexing → Pages report:** still "Processing data".
+- **Too early to act on.** Review weekly. Make content changes only once a page has a few weeks of impressions.
+- **Watch:** "how to check my itin status online" found the EIN guide at position 9. If more ITIN-status searches show up, consider a short section or guide on checking ITIN status (IRS sources only).
+
+## Indexing status (December 5, 2026)
+
+**Google:**
+- **Requested on Dec 5 (10, today's quota):**
+  - `/llc/massachusetts/`, `/llc/massachusetts/annual-report/`, `/llc/massachusetts/registered-agent/`
+  - `/llc/new-jersey/`, `/llc/tennessee/`
+  - `/llc/minnesota/annual-report/`, `/llc/minnesota/registered-agent/`
+  - `/llc/missouri/annual-report/`, `/llc/north-carolina/annual-report/`, `/llc/new-mexico/annual-report/`
+- **Already indexed:** every other annual report and registered agent page checked on Dec 5, plus `/services/` and `/services/zenbusiness/`. The services pages were found from the sitemap within a day.
+
+**Bing:** the last 12 URLs were submitted on Dec 5 ("Success: 12 URLs submitted"), so all 112 are submitted.
+
+## Indexing status (December 4, 2026, superseded above)
 
 **Google** (URL inspection, 85 of 112 pages checked before the daily inspection cap):
 - **77 indexed already,** found through the sitemap without requests.

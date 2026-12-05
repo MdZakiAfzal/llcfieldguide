@@ -64,6 +64,8 @@ Pace: **2 new pieces a week**. A new state counts as one piece.
 
   So request indexing for a page while you're inspecting it. Don't inspect everything first and request afterwards.
 - **To inspect a URL**, type it into the search bar at the top of Search Console. Direct inspect links with an `id=` parameter returned a 404.
+- **When you inspect many URLs in a row,** confirm each result shows the URL you typed. If the search box didn't take the new URL, the previous result stays on screen and looks the same.
+- **A request takes about 40 seconds:** Google runs a live test before it shows "Indexing requested".
 - **Pages report** (Indexing → Pages) shows what's indexed and why the rest isn't. It lags a few days behind URL inspection.
 - **Sitemap dates:** each page's `<lastmod>` comes from its `lastVerified` or `checked` date (`astro.config.mjs`). Change those dates only when you've actually re-checked the facts.
 
