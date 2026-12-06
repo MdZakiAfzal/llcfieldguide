@@ -92,6 +92,22 @@ Pace: **2 new pieces a week**. A new state counts as one piece.
 - **Guides:** edit the markdown and its `sources` `accessed` dates. Update `lastVerified` after a full re-check.
 - **Afterwards:** build, check links, push, then run `npm run indexnow -- <changed paths>`.
 
+## Page speed: reading the numbers
+
+- **Cloudflare Web Analytics → Web vitals is not a page-speed score while traffic is tiny.**
+  - It records every browser that runs its beacon, including automated headless Chrome on servers that its bot filter misses.
+  - On Dec 7, 2026, 7 of the 9 page views in 24 hours came from desktop Chrome on Linux, with no referrer, from 6 different countries. Their first paint took about 8 seconds, so the dashboard showed 75% "poor" LCP.
+  - The one Windows visitor's page loaded in 1.7 seconds.
+  - To see people only, add the filter "Operating system is not Linux". Judge field data only once there are hundreds of real visits.
+- **Check speed with Lighthouse on the live page** (mobile, slow-4G simulation; command under "Before every push").
+  - Dec 7, 2026 results: home LCP 1.8 s (score 99); `/guides/` LCP 1.9 s (score 98).
+  - Google counts LCP under 2.5 s as good.
+- **What Google uses for ranking** is real Chrome users' data (the Chrome UX Report, shown in Search Console → Core Web Vitals), once a site has enough traffic. It ignores Cloudflare's numbers.
+- **Tried and rejected on Dec 7, 2026: inlining the stylesheet** (`build.inlineStylesheets: 'always'`).
+  - Lighthouse LCP went from 1.4 to 1.2 s on `/guides/`, with no change on the home page or a state page.
+  - Every page got about 8 KB heavier (gzipped), and the stylesheet would no longer be cached between pages. Not worth it.
+  - The page weight is already small: one 8 KB stylesheet and two preloaded fonts with `font-display: swap`.
+
 ## Every month
 
 - **Service prices:** re-read each company's own pricing pages, for both `/services/` and the registered agent cost guide.

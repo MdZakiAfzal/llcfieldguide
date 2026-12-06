@@ -1,6 +1,6 @@
 # Status and next steps
 
-**Last updated: December 6, 2026.** Update this file at the end of every working session:
+**Last updated: December 7, 2026.** Update this file at the end of every working session:
 - change the date;
 - add what you did to the log at the bottom;
 - rewrite "Next up" and "Waiting on the owner".
@@ -141,6 +141,13 @@ The Performance report covers Dec 2–3 only, because Search Console runs about 
 | Dec 4, 2026 | Everything we do is documented in the repo so any AI agent can continue (`AGENTS.md`) |
 
 ## Log
+
+### December 7, 2026
+- The owner saw 75% "poor" LCP in Cloudflare Web Analytics. Checked it:
+  - 7 of 9 page views were automated Linux desktop Chrome with no referrer;
+  - live Lighthouse on mobile: home 1.8 s, `/guides/` 1.9 s (good).
+- Tested inlining the stylesheet and rejected it: the gain was small and pages got heavier.
+- Notes are in `08-operations.md` under "Page speed: reading the numbers". No site changes.
 
 ### December 6, 2026
 - Read Search Console again (data for Dec 2–4) after the owner asked whether an average position around 60 means we chose the wrong niche. Recorded the breakdown and a March 2027 checkpoint under "Search Console: December 6, 2026 read". No site changes.
