@@ -63,6 +63,8 @@ Pace: **2 new pieces a week**. A new state counts as one piece.
   - a **separate daily cap on URL inspections**, which we hit after about 85 on Dec 4, 2026.
 
   So request indexing for a page while you're inspecting it. Don't inspect everything first and request afterwards.
+- **Which Google account:** in the owner's Chrome, the property is on the second signed-in Google account. The default account gets "you don't have access to this property", so open Search Console links with `/u/1/` in the path or `&authuser=1` at the end.
+- **Reading average position:** it's a mean over every impression, weighted by impressions. As Google starts showing a new site for broad searches (positions 50–100), the average gets worse even when no page has dropped. Read positions per query and per page instead.
 - **To inspect a URL**, type it into the search bar at the top of Search Console. Direct inspect links with an `id=` parameter returned a 404.
 - **When you inspect many URLs in a row,** confirm each result shows the URL you typed. If the search box didn't take the new URL, the previous result stays on screen and looks the same.
 - **A request takes about 40 seconds:** Google runs a live test before it shows "Indexing requested".

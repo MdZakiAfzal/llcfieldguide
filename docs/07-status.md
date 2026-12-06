@@ -1,6 +1,6 @@
 # Status and next steps
 
-**Last updated: December 5, 2026.** Update this file at the end of every working session:
+**Last updated: December 6, 2026.** Update this file at the end of every working session:
 - change the date;
 - add what you did to the log at the bottom;
 - rewrite "Next up" and "Waiting on the owner".
@@ -65,6 +65,24 @@ From `02-keyword-research.md`. ">100" means more than 100 US searches a month (A
 - [ ] Optional: delete the GitHub repo `MdZakiAfzal.github.io` that the nc.me sign-up created, or its `CNAME` file. It still redirects `mdzakiafzal.github.io` to this domain. Phones on some mobile carriers showed a "not secure" warning on Dec 4 because the carrier's DNS still pointed there; that clears on its own.
 - [ ] Optional: a photo for the About page.
 
+## Search Console: December 6, 2026 read (data for Dec 2–4)
+
+- **Totals:** 89 impressions, 1 click, average position 51.1.
+- **By day:** Dec 3 had 8 impressions (position 28); Dec 4 had 81 (position 53.4). The average fell because Google started showing state pages for broad searches, not because anything dropped.
+- **Pages already in the top 10:**
+  - `/llc/arizona/`: position 2.5, and the first click;
+  - `/non-resident/ein-without-ssn/`: position 7;
+  - `/llc/delaware/registered-agent/`: position 8.5.
+- **Queries:** 48 different ones.
+  - 3 are in the top 10: "ssn" (6.3), "how to check my itin status online" (9), and a New Mexico LLC lookup (2).
+  - 6 are at positions 11–50, for example "virginia registered agent" (31) and "annual report arizona" (48).
+  - 39 are at positions 51–100. These are broad searches such as "registered agent" (70), "delaware llc" (95) and "llc new york" (59).
+- **Biggest drag:** `/guides/what-is-a-registered-agent/`, with 12 impressions at position 67.5 for "registered agent" searches. Big sites hold that term, and we don't expect to rank for it soon.
+- **The owner asked on Dec 6 whether we chose the wrong niche.** Answer: too early to tell. Judge it at the checkpoint below, not on the average position.
+- **Niche checkpoint: early March 2027, about 90 days live.** Look at the last 4 weeks against the 4 before.
+  - **Good:** impressions rising, and a fair share of the state annual-report and registered-agent pages and the non-resident guides reaching positions 1–20.
+  - **Worry:** impressions flat for 6–8 weeks, or those long-tail pages still past position 50.
+
 ## Search Console: first data (December 5, 2026)
 
 The Performance report covers Dec 2–3 only, because Search Console runs about two days behind:
@@ -123,6 +141,9 @@ The Performance report covers Dec 2–3 only, because Search Console runs about 
 | Dec 4, 2026 | Everything we do is documented in the repo so any AI agent can continue (`AGENTS.md`) |
 
 ## Log
+
+### December 6, 2026
+- Read Search Console again (data for Dec 2–4) after the owner asked whether an average position around 60 means we chose the wrong niche. Recorded the breakdown and a March 2027 checkpoint under "Search Console: December 6, 2026 read". No site changes.
 
 ### December 4, 2026 (evening)
 - Owner chose this week's two pieces: ZenBusiness vs LegalZoom, and Alabama.
